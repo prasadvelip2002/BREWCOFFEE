@@ -88,23 +88,28 @@ export const processRazorpayPayment = async ({
       (import.meta.env["VITE_RAZORPAY_KEY_ID"] as string) ||
       "rzp_live_Tng3rrjcSfesuW";
 
-    // If Razorpay SDK loaded and we have a real (non-simulated) key & order
-    const isSimulatedOrder = Boolean(razorpayOrderId?.startsWith("order_sim_"));
+    // Load Razorpay Checkout modal whenever SDK & key are present.
+    // Omit simulated order_sim_* IDs when KeySecret isn't configured yet so Razorpay Standard Checkout still opens.
+    const hasRealOrderId = Boolean(razorpayOrderId && !razorpayOrderId.startsWith("order_sim_"));
     if (
       loaded &&
       window.Razorpay &&
       envKey &&
-      !envKey.startsWith("rzp_test_placeholder") &&
-      !isSimulatedOrder
+      !envKey.startsWith("rzp_test_placeholder")
     ) {
+      const logoUrl =
+        typeof window !== "undefined"
+          ? `${window.location.origin}/apple-touch-icon.jpg`
+          : "/apple-touch-icon.jpg";
+
       const options: RazorpayOptions = {
         key: envKey,
         amount: Math.round(amount * 100), // amount in paise
         currency: "INR",
         name: "Brew and Bunch Filter Coffee",
         description: `Order #${orderNumber} — Fresh Roasted AAA Grade Filter Coffee`,
-        image: "/favicon.svg",
-        ...(razorpayOrderId ? { order_id: razorpayOrderId } : {}),
+        image: logoUrl,
+        ...(hasRealOrderId && razorpayOrderId ? { order_id: razorpayOrderId } : {}),
         handler: (response: RazorpaySuccessResponse) => {
           onSuccess(response);
         },
@@ -132,6 +137,9 @@ export const processRazorpayPayment = async ({
       };
 
       const razorpayInstance = new window.Razorpay(options);
+      razorpayInstance.on("payment.failed", (resp) => {
+        if (onError) onError(resp);
+      });
       razorpayInstance.open();
     } else {
       // In development / demo when live credentials are not set, simulate realistic gateway confirmation
