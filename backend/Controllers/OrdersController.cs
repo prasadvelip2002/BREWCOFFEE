@@ -96,7 +96,11 @@ namespace BrewCoffee.Api.Controllers
             decimal shippingFee = (subtotal >= 499 || isTrialOnly) ? 0 : 50;
             decimal total = Math.Max(0, subtotal - couponDiscount + shippingFee);
 
-            var estDate = DateTime.UtcNow.AddDays(4).ToString("ddd, d MMM");
+            var cleanPin = (req.Address.Pincode ?? string.Empty).Trim();
+            var isBangaloreSameDay = cleanPin.Length == 6 && cleanPin.StartsWith("560", StringComparison.Ordinal);
+            var estDate = isBangaloreSameDay
+                ? "Today (Same-Day Bangalore Delivery)"
+                : DateTime.UtcNow.AddDays(4).ToString("ddd, d MMM");
             Guid? parsedUserId = Guid.TryParse(req.UserId, out var uId) ? uId : null;
             var cleanMethod = (req.PaymentMethod ?? "cod").Trim().ToLowerInvariant();
             var initialPaymentStatus = cleanMethod == "cod"

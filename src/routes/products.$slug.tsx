@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/BrewCoffee/PageShell";
 import { ProductGalleryViewer } from "@/components/ecommerce/ProductGalleryViewer";
+import { PincodeChecker } from "@/components/BrewCoffee/PincodeChecker";
 import { PRODUCTS } from "@/data/products";
 import { useShop } from "@/context/ShopContext";
 import {
@@ -370,6 +371,9 @@ function ProductDetailPage() {
                 <Zap className="size-4" /> Buy Now
               </button>
             </div>
+
+            {/* Bangalore Same-Day Delivery Check */}
+            <PincodeChecker />
 
             {/* Tasting Profile & Estate Specs */}
             <div className="grid gap-6 sm:grid-cols-2 rounded-2xl border border-border bg-card p-6">

@@ -11,14 +11,18 @@ import {
   Tag,
   Check,
   Truck,
+  Gift,
 } from "lucide-react";
 import { AVAILABLE_COUPONS } from "@/data/products";
+import { PincodeChecker } from "@/components/BrewCoffee/PincodeChecker";
 
 export function CartDrawer() {
   const {
     cart,
     selectedCartItems,
     selectedItemsCount,
+    qualifyingPacksCount,
+    hasFreeDipBagsGift,
     isCartOpen,
     setIsCartOpen,
     updateQuantity,
@@ -35,9 +39,7 @@ export function CartDrawer() {
     appliedCoupon,
     applyCoupon,
     removeCoupon,
-    user,
-    setIsAuthModalOpen,
-    setIsCheckoutOpen,
+    proceedToCheckout,
   } = useShop();
 
   const [couponInput, setCouponInput] = useState("");
@@ -63,13 +65,7 @@ export function CartDrawer() {
   };
 
   const handleProceedToCheckout = () => {
-    if (selectedItemsCount === 0) return;
-    setIsCartOpen(false);
-    if (!user) {
-      setIsAuthModalOpen(true);
-      return;
-    }
-    setIsCheckoutOpen(true);
+    proceedToCheckout();
   };
 
   return (
@@ -123,6 +119,22 @@ export function CartDrawer() {
                   className="h-full bg-accent transition-all duration-500 rounded-full"
                   style={{ width: `${progressToFreeShipping}%` }}
                 />
+              </div>
+
+              {/* Buy 2 Packs -> Free Black Coffee Dip Bags Promo */}
+              <div
+                className={`mt-2.5 flex items-center gap-2 rounded-xl px-3 py-2 text-[0.72rem] border ${
+                  hasFreeDipBagsGift
+                    ? "border-emerald-500/35 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-semibold"
+                    : "border-accent/35 bg-accent/10 text-foreground"
+                }`}
+              >
+                <Gift className="size-4 shrink-0 text-accent" />
+                <span>
+                  {hasFreeDipBagsGift
+                    ? "Unlocked: FREE Black Coffee Dip Bags (Worth ₹50) added to your order!"
+                    : `Add ${Math.max(1, 2 - qualifyingPacksCount)} more pack to get Black Coffee Dip Bags Worth ₹50 FREE!`}
+                </span>
               </div>
             </div>
           )}
@@ -303,6 +315,9 @@ export function CartDrawer() {
                     </div>
                   )}
                 </div>
+
+                {/* Bangalore Same-Day Pincode Checker */}
+                <PincodeChecker compact />
               </div>
             )}
           </div>

@@ -10,6 +10,7 @@ import {
   Calendar,
   X,
   PackageCheck,
+  Gift,
 } from "lucide-react";
 
 export function OrderSuccessModal() {
@@ -21,10 +22,19 @@ export function OrderSuccessModal() {
     window.print();
   };
 
+  const qualifiesForFreeDipBags =
+    activeOrder.items
+      .filter((i) => !i.weight.toLowerCase().includes("trial"))
+      .reduce((acc, i) => acc + i.quantity, 0) >= 2;
+
   const whatsappMessage = encodeURIComponent(
     `Hello Brew and Bunch! I have placed an order.\n\nOrder Number: ${activeOrder.orderNumber}\nAmount: ₹${activeOrder.total} (${activeOrder.paymentMethod.toUpperCase()})\nItems:\n${activeOrder.items
       .map((i) => `• ${i.name} (${i.weight}, ${i.grind}) x ${i.quantity}`)
-      .join("\n")}\n\nDeliver to: ${activeOrder.shippingAddress.fullName}, ${activeOrder.shippingAddress.city} - ${activeOrder.shippingAddress.pincode}.\nPlease share dispatch updates!`
+      .join("\n")}${
+      qualifiesForFreeDipBags
+        ? "\n• FREE Gift: Black Coffee Dip Bags (Worth ₹50)"
+        : ""
+    }\n\nDeliver to: ${activeOrder.shippingAddress.fullName}, ${activeOrder.shippingAddress.city} - ${activeOrder.shippingAddress.pincode}.\nPlease share dispatch updates!`
   );
 
   const whatsappUrl = `https://wa.me/919739691331?text=${whatsappMessage}`;
@@ -172,6 +182,16 @@ export function OrderSuccessModal() {
                   </div>
                 ))}
               </div>
+
+              {qualifiesForFreeDipBags && (
+                <div className="flex items-center justify-between rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-700 dark:text-emerald-300">
+                  <span className="inline-flex items-center gap-1.5 font-semibold">
+                    <Gift className="size-3.5 text-accent" />
+                    FREE Gift: Black Coffee Dip Bags (Worth ₹50)
+                  </span>
+                  <span className="font-bold">FREE</span>
+                </div>
+              )}
 
               {/* Price Breakdown */}
               <div className="pt-3 border-t border-border space-y-1.5 text-xs">

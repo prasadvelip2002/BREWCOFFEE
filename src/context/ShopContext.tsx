@@ -73,6 +73,7 @@ interface ShopContextType {
   setIsOrdersOpen: (open: boolean) => void;
   setActiveOrder: (order: Order | null) => void;
   setQuickViewProduct: (product: Product | null) => void;
+  proceedToCheckout: () => void;
   buyNow: (
     product: Product,
     variantWeight: string,
@@ -84,6 +85,8 @@ interface ShopContextType {
   // Computed
   totalItemsCount: number;
   selectedItemsCount: number;
+  qualifyingPacksCount: number;
+  hasFreeDipBagsGift: boolean;
   subtotal: number;
   mrpTotal: number;
   discount: number;
@@ -111,13 +114,13 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<UserProfile | null>(null);
 
   const [pendingPurchase, setPendingPurchase] = useState<{
-    mode: "cart" | "buyNow";
-    product: Product;
-    variantWeight: string;
-    grind: GrindType;
-    quantity: number;
-    openDrawer: boolean;
-    purchasePlan: "one-time" | "monthly";
+    mode: "cart" | "buyNow" | "checkout";
+    product?: Product;
+    variantWeight?: string;
+    grind?: GrindType;
+    quantity?: number;
+    openDrawer?: boolean;
+    purchasePlan?: "one-time" | "monthly";
   } | null>(null);
 
   const [theme, setTheme] = useState<"dark" | "light">("light");
@@ -394,17 +397,22 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     if (pendingPurchase) {
       const p = pendingPurchase;
       setPendingPurchase(null);
-      executeAddToCart(
-        p.product,
-        p.variantWeight,
-        p.grind,
-        p.quantity,
-        p.mode === "cart" ? p.openDrawer : false,
-        p.purchasePlan
-      );
-      if (p.mode === "buyNow") {
+      if (p.mode === "checkout") {
         setIsCartOpen(false);
         setIsCheckoutOpen(true);
+      } else if (p.product && p.variantWeight && p.grind) {
+        executeAddToCart(
+          p.product,
+          p.variantWeight,
+          p.grind,
+          p.quantity ?? 1,
+          p.mode === "cart" ? (p.openDrawer ?? true) : false,
+          p.purchasePlan ?? "one-time"
+        );
+        if (p.mode === "buyNow") {
+          setIsCartOpen(false);
+          setIsCheckoutOpen(true);
+        }
       }
     }
 
@@ -433,6 +441,10 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   const selectedCartItems = cart.filter((item) => item.selected !== false);
   const totalItemsCount = cart.reduce((acc, item) => acc + item.quantity, 0);
   const selectedItemsCount = selectedCartItems.reduce((acc, item) => acc + item.quantity, 0);
+  const qualifyingPacksCount = selectedCartItems
+    .filter((item) => !item.weight.toLowerCase().includes("trial"))
+    .reduce((acc, item) => acc + item.quantity, 0);
+  const hasFreeDipBagsGift = qualifyingPacksCount >= 2;
   const subtotal = selectedCartItems.reduce((acc, item) => acc + item.price * item.quantity, 0);
   const mrpTotal = selectedCartItems.reduce((acc, item) => acc + item.mrp * item.quantity, 0);
 
@@ -510,22 +522,19 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     openDrawer: boolean = true,
     purchasePlan: "one-time" | "monthly" = "one-time"
   ) => {
+    executeAddToCart(product, variantWeight, grind, quantity, openDrawer, purchasePlan);
+  };
+
+  const proceedToCheckout = () => {
+    if (selectedItemsCount === 0) return;
+    setIsCartOpen(false);
     if (!user) {
-      setPendingPurchase({
-        mode: "cart",
-        product,
-        variantWeight,
-        grind,
-        quantity,
-        openDrawer,
-        purchasePlan,
-      });
-      toast.info("Please sign in to add items to your cart");
+      setPendingPurchase({ mode: "checkout" });
+      toast.info("Sign in to complete your checkout");
       setIsAuthModalOpen(true);
       return;
     }
-
-    executeAddToCart(product, variantWeight, grind, quantity, openDrawer, purchasePlan);
+    setIsCheckoutOpen(true);
   };
 
   const buyNow = (
@@ -659,14 +668,16 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     const orderNumber = `BNB-${Date.now().toString().slice(-6)}-${Math.floor(100 + Math.random() * 900)}`;
     const now = new Date();
     
-    // Estimated delivery in 3 to 5 business days
+    const isBangaloreSameDay = /^560\d{3}$/.test(address.pincode.trim());
     const estDate = new Date();
     estDate.setDate(estDate.getDate() + 3);
-    const estimatedDeliveryDate = estDate.toLocaleDateString("en-IN", {
-      weekday: "short",
-      day: "numeric",
-      month: "short",
-    });
+    const estimatedDeliveryDate = isBangaloreSameDay
+      ? "Today (Same-Day Bangalore Delivery)"
+      : estDate.toLocaleDateString("en-IN", {
+          weekday: "short",
+          day: "numeric",
+          month: "short",
+        });
 
     const itemsToOrder = selectedCartItems.length > 0 ? selectedCartItems : cart;
 
@@ -780,8 +791,11 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
         setIsOrdersOpen,
         setActiveOrder,
         setQuickViewProduct,
+        proceedToCheckout,
         totalItemsCount,
         selectedItemsCount,
+        qualifyingPacksCount,
+        hasFreeDipBagsGift,
         subtotal,
         mrpTotal,
         discount,

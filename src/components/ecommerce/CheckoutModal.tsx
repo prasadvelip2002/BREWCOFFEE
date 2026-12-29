@@ -28,6 +28,7 @@ import {
   Trash2,
   Plus,
   Minus,
+  Gift,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -58,6 +59,7 @@ export function CheckoutModal() {
     cart,
     selectedCartItems,
     selectedItemsCount,
+    hasFreeDipBagsGift,
     isCheckoutOpen,
     setIsCheckoutOpen,
     savedAddress,
@@ -633,6 +635,19 @@ export function CheckoutModal() {
                   );
                 })}
               </div>
+
+              {/* Complimentary Dip Bags Gift Row when Buy-2 qualifies */}
+              {hasFreeDipBagsGift && (
+                <div className="flex items-center justify-between gap-2 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-3.5 py-2.5 text-xs text-emerald-700 dark:text-emerald-300">
+                  <span className="inline-flex items-center gap-2 font-semibold">
+                    <Gift className="size-4 shrink-0 text-accent" />
+                    Brew and Bunch Black Coffee Dip Bags (Bonus Gift)
+                  </span>
+                  <span className="font-bold">
+                    <span className="line-through opacity-60 mr-1.5">₹50</span>FREE
+                  </span>
+                </div>
+              )}
 
               {/* Price Details */}
               <div className="rounded-2xl border border-border bg-background p-4 space-y-2 text-xs">
