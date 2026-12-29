@@ -3,10 +3,10 @@ using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using BymoorCoffee.Api.Data;
-using BymoorCoffee.Api.Models;
+using BrewCoffee.Api.Data;
+using BrewCoffee.Api.Models;
 
-namespace BymoorCoffee.Api.Controllers
+namespace BrewCoffee.Api.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]

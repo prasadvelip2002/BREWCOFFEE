@@ -49,14 +49,14 @@ export function buildCustomerDispatchWhatsAppUrl(params: {
   const trackingUrl =
     params.customTrackingUrl ||
     getCourierTrackingUrl(params.courierPartner, params.trackingNumber) ||
-    `${typeof window !== "undefined" ? window.location.origin : "https://bymoorcoffee.com"}/orders`;
+    `${typeof window !== "undefined" ? window.location.origin : "https://brewandbunch.com"}/orders`;
 
   const courierLine = params.courierPartner ? `\nCourier Partner: ${params.courierPartner}` : "";
   const awbLine = params.trackingNumber ? `\nAWB Tracking ID: ${params.trackingNumber}` : "";
 
   const message =
     `Namaskara ${params.customerName}! ☕\n\n` +
-    `Your Bymoor Coffee order *#${params.orderNumber}* (₹${params.total}) is *${params.orderStatus}*!` +
+    `Your Brew and Bunch order *#${params.orderNumber}* (₹${params.total}) is *${params.orderStatus}*!` +
     courierLine +
     awbLine +
     `\nEstimated Delivery: ${params.estimatedDeliveryDate}` +

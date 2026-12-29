@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { PageShell } from "@/components/bymoor/PageShell";
+import { PageShell } from "@/components/BrewCoffee/PageShell";
 import { ProductGalleryViewer } from "@/components/ecommerce/ProductGalleryViewer";
 import { PRODUCTS } from "@/data/products";
 import { useShop } from "@/context/ShopContext";
@@ -36,10 +36,10 @@ export const Route = createFileRoute("/products/$slug")({
     const prod = PRODUCTS.find((p) => p.slug === params.slug);
     return {
       meta: [
-        { title: prod ? `${prod.name} | Bymoor Coffee` : "Coffee Blend | Bymoor Coffee" },
+        { title: prod ? `${prod.name} | Brew and Bunch` : "Coffee Blend | Brew and Bunch" },
         {
           name: "description",
-          content: prod?.description ?? "Authentic Chikmagalur estate coffee by Bymoor Coffee.",
+          content: prod?.description ?? "Authentic South Indian Filter Coffee Powder by Brew and Bunch.",
         },
       ],
     };
@@ -427,7 +427,7 @@ function ProductDetailPage() {
                       ))}
                     </div>
                     <p className="text-xs text-muted-foreground mt-1">
-                      Based on verified Chikmagalur roast orders
+                      Based on verified Brew and Bunch orders
                     </p>
                   </div>
                 </div>
@@ -544,7 +544,7 @@ function ProductDetailPage() {
         <div className="mt-20 border-t border-border pt-12">
           <div className="flex items-center justify-between mb-8">
             <h2 className="font-display text-2xl sm:text-3xl font-bold">
-              More From Chikmagalur Estates
+              More From Brew and Bunch
             </h2>
             <Link to="/recipes" className="text-xs font-semibold text-accent hover:underline">
               How to Brew Filter Coffee →

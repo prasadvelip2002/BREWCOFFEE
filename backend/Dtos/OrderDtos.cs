@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
-namespace BymoorCoffee.Api.Dtos
+namespace BrewCoffee.Api.Dtos
 {
     public class CreateOrderItemDto
     {

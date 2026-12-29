@@ -57,7 +57,12 @@ interface ShopContextType {
     paymentId?: string
   ) => Order;
   updateLocalOrderStatus: (orderId: string, status: Order["status"]) => void;
-  login: (email: string, name?: string, phone?: string) => void;
+  login: (
+    email: string,
+    name?: string,
+    phone?: string,
+    options?: { id?: string; skipApiSync?: boolean }
+  ) => void;
   logout: () => void;
   toggleTheme: () => void;
   setIsCartOpen: (open: boolean) => void;
@@ -90,63 +95,20 @@ interface ShopContextType {
 
 const ShopContext = createContext<ShopContextType | undefined>(undefined);
 
-const CART_STORAGE_KEY = "bymoor_cart_v1";
-const WISHLIST_STORAGE_KEY = "bymoor_wishlist_v1";
-const ADDRESS_STORAGE_KEY = "bymoor_address_v1";
-const ORDERS_STORAGE_KEY = "bymoor_orders_v1";
-const USER_STORAGE_KEY = "bymoor_user_v2";
-const THEME_STORAGE_KEY = "bymoor_theme_v2";
+const CART_STORAGE_KEY = "brewandbunch_cart_v1";
+const WISHLIST_STORAGE_KEY = "brewandbunch_wishlist_v1";
+const ADDRESS_STORAGE_KEY = "brewandbunch_address_v1";
+const ORDERS_STORAGE_KEY = "brewandbunch_orders_v1";
+const USER_STORAGE_KEY = "brewandbunch_user_v2";
+const THEME_STORAGE_KEY = "brewandbunch_theme_v2";
 
 export function ShopProvider({ children }: { children: React.ReactNode }) {
-  const [cart, setCart] = useState<CartItem[]>(() => {
-    if (typeof window === "undefined") return [];
-    try {
-      const saved = localStorage.getItem(CART_STORAGE_KEY);
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
-    }
-  });
-
-  const [wishlist, setWishlist] = useState<string[]>(() => {
-    if (typeof window === "undefined") return [];
-    try {
-      const saved = localStorage.getItem(WISHLIST_STORAGE_KEY);
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
-    }
-  });
-
-  const [savedAddress, setSavedAddress] = useState<DeliveryAddress | null>(() => {
-    if (typeof window === "undefined") return null;
-    try {
-      const saved = localStorage.getItem(ADDRESS_STORAGE_KEY);
-      return saved ? JSON.parse(saved) : null;
-    } catch {
-      return null;
-    }
-  });
-
-  const [orders, setOrders] = useState<Order[]>(() => {
-    if (typeof window === "undefined") return [];
-    try {
-      const saved = localStorage.getItem(ORDERS_STORAGE_KEY);
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
-    }
-  });
-
-  const [user, setUser] = useState<UserProfile | null>(() => {
-    if (typeof window === "undefined") return null;
-    try {
-      const saved = localStorage.getItem(USER_STORAGE_KEY);
-      return saved ? JSON.parse(saved) : null;
-    } catch {
-      return null;
-    }
-  });
+  const hasHydratedRef = useRef(false);
+  const [cart, setCart] = useState<CartItem[]>([]);
+  const [wishlist, setWishlist] = useState<string[]>([]);
+  const [savedAddress, setSavedAddress] = useState<DeliveryAddress | null>(null);
+  const [orders, setOrders] = useState<Order[]>([]);
+  const [user, setUser] = useState<UserProfile | null>(null);
 
   const [pendingPurchase, setPendingPurchase] = useState<{
     mode: "cart" | "buyNow";
@@ -158,16 +120,42 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     purchasePlan: "one-time" | "monthly";
   } | null>(null);
 
-  const [theme, setTheme] = useState<"dark" | "light">(() => {
-    if (typeof window === "undefined") return "light";
+  const [theme, setTheme] = useState<"dark" | "light">("light");
+
+  // Hydrate persisted client state after mount so SSR and initial client HTML match 100%.
+  useEffect(() => {
     try {
-      const saved = localStorage.getItem(THEME_STORAGE_KEY);
-      if (saved === "light" || saved === "dark") return saved;
-      return "light"; // Bright Levista-inspired light storefront default
-    } catch {
-      return "light";
+      const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+      if (savedTheme === "dark" || savedTheme === "light") {
+        setTheme(savedTheme);
+      }
+
+      const savedCart = localStorage.getItem(CART_STORAGE_KEY);
+      if (savedCart) setCart(JSON.parse(savedCart));
+
+      const savedWish = localStorage.getItem(WISHLIST_STORAGE_KEY);
+      if (savedWish) setWishlist(JSON.parse(savedWish));
+
+      const savedUserRaw = localStorage.getItem(USER_STORAGE_KEY);
+      const parsedUser = savedUserRaw ? (JSON.parse(savedUserRaw) as UserProfile) : null;
+      if (parsedUser) setUser(parsedUser);
+
+      const emailSuffix = parsedUser?.email ? `_${parsedUser.email.toLowerCase()}` : "";
+      const savedAddr =
+        (emailSuffix ? localStorage.getItem(`${ADDRESS_STORAGE_KEY}${emailSuffix}`) : null) ||
+        localStorage.getItem(ADDRESS_STORAGE_KEY);
+      if (savedAddr) setSavedAddress(JSON.parse(savedAddr));
+
+      const savedOrders =
+        (emailSuffix ? localStorage.getItem(`${ORDERS_STORAGE_KEY}${emailSuffix}`) : null) ||
+        localStorage.getItem(ORDERS_STORAGE_KEY);
+      if (savedOrders) setOrders(JSON.parse(savedOrders));
+    } catch (e) {
+      console.error(e);
+    } finally {
+      hasHydratedRef.current = true;
     }
-  });
+  }, []);
 
   const [appliedCoupon, setAppliedCoupon] = useState<Coupon | null>(null);
   const [catalogProducts, setCatalogProducts] = useState<Product[]>(PRODUCTS);
@@ -221,10 +209,10 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     if (typeof window === "undefined") return;
     const currentUrl = window.location.pathname + window.location.search;
     if (hasOpenOverlay) {
-      if (!window.history.state?.__bymoorOverlay) {
+      if (!window.history.state?.__bnbOverlay) {
         overlaySentinelPathRef.current = currentUrl;
         window.history.pushState(
-          { ...(window.history.state ?? {}), __bymoorOverlay: true },
+          { ...(window.history.state ?? {}), __bnbOverlay: true },
           ""
         );
       }
@@ -234,7 +222,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
 
     if (
       !closingFromPopstateRef.current &&
-      window.history.state?.__bymoorOverlay &&
+      window.history.state?.__bnbOverlay &&
       overlaySentinelPathRef.current === currentUrl
     ) {
       overlaySentinelPathRef.current = null;
@@ -298,7 +286,9 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
       } else {
         document.documentElement.classList.remove("dark");
       }
-      localStorage.setItem(THEME_STORAGE_KEY, theme);
+      if (hasHydratedRef.current) {
+        localStorage.setItem(THEME_STORAGE_KEY, theme);
+      }
     } catch (e) {
       console.error(e);
     }
@@ -306,6 +296,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
 
   // Sync to localStorage
   useEffect(() => {
+    if (!hasHydratedRef.current) return;
     try {
       localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
     } catch (e) {
@@ -314,6 +305,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   }, [cart]);
 
   useEffect(() => {
+    if (!hasHydratedRef.current) return;
     try {
       localStorage.setItem(WISHLIST_STORAGE_KEY, JSON.stringify(wishlist));
     } catch (e) {
@@ -322,6 +314,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   }, [wishlist]);
 
   useEffect(() => {
+    if (!hasHydratedRef.current) return;
     if (savedAddress) {
       try {
         const key = user?.email
@@ -335,6 +328,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   }, [savedAddress, user?.email]);
 
   useEffect(() => {
+    if (!hasHydratedRef.current) return;
     try {
       const key = user?.email
         ? `${ORDERS_STORAGE_KEY}_${user.email.toLowerCase()}`
@@ -346,6 +340,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   }, [orders, user?.email]);
 
   useEffect(() => {
+    if (!hasHydratedRef.current) return;
     try {
       if (user) {
         localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(user));
@@ -361,11 +356,16 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     setTheme((prev) => (prev === "dark" ? "light" : "dark"));
   };
 
-  const login = (email: string, name?: string, phone?: string) => {
+  const login = (
+    email: string,
+    name?: string,
+    phone?: string,
+    options?: { id?: string; skipApiSync?: boolean }
+  ) => {
     const cleanEmail = email.trim().toLowerCase();
     const defaultName = cleanEmail.split("@")[0] ?? "User";
     const newUser: UserProfile = {
-      id: `usr_${Date.now()}`,
+      id: options?.id || `usr_${Date.now()}`,
       name: name || defaultName,
       email: cleanEmail,
       phone: phone?.trim() || undefined,
@@ -408,12 +408,14 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
       }
     }
 
-    // Persist customer profile to PostgreSQL backend asynchronously
-    void syncUserLoginToApi(cleanEmail, newUser.name, newUser.phone).then((res) => {
-      if (res?.id) {
-        setUser((prev) => (prev && prev.email === cleanEmail ? { ...prev, id: res.id! } : prev));
-      }
-    });
+    // Persist customer profile to PostgreSQL backend asynchronously only for Google/OAuth flows
+    if (!options?.skipApiSync) {
+      void syncUserLoginToApi(cleanEmail, newUser.name, newUser.phone).then((res) => {
+        if (res?.id) {
+          setUser((prev) => (prev && prev.email === cleanEmail ? { ...prev, id: res.id! } : prev));
+        }
+      });
+    }
   };
 
   const logout = () => {
@@ -654,7 +656,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     paymentMethod: "razorpay" | "razorpay_link" | "cod",
     paymentId?: string
   ): Order => {
-    const orderNumber = `BYM-${Date.now().toString().slice(-6)}-${Math.floor(100 + Math.random() * 900)}`;
+    const orderNumber = `BNB-${Date.now().toString().slice(-6)}-${Math.floor(100 + Math.random() * 900)}`;
     const now = new Date();
     
     // Estimated delivery in 3 to 5 business days

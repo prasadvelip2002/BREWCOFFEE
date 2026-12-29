@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { PageShell } from "@/components/bymoor/PageShell";
+import { PageShell } from "@/components/BrewCoffee/PageShell";
 import {
   ProductsSection,
   type CategoryFilter,
@@ -8,12 +8,12 @@ import {
 import {
   BlendRatioGuide,
   MarketplaceBadges,
-} from "@/components/bymoor/ReferenceHighlights";
+} from "@/components/BrewCoffee/ReferenceHighlights";
 import { TrustBadges } from "@/components/ecommerce/TrustBadges";
-import bymoorNatureVisual from "@/assets/customer/bymoor-nature-visual.jpg";
-import bymoorTrioStudio from "@/assets/products/bymoor-trio-studio.jpg";
-import popupStall from "@/assets/customer/popup-stall.jpeg";
-import instantJarStudio from "@/assets/products/instant-jar-studio.jpg";
+import estateAromaHills from "@/assets/customer/estate-aroma-hills.jpg";
+import brewBunchCafeStore from "@/assets/customer/brew-bunch-cafe-store.jpg";
+import brewBunchTrioStudio from "@/assets/products/brew-bunch-trio-studio.jpg";
+import brewBunchDipBags from "@/assets/products/brew-bunch-dip-bags.jpg";
 import {
   ArrowRight,
   ChevronLeft,
@@ -47,53 +47,53 @@ interface ShopSlide {
 
 const SHOP_SLIDES: ShopSlide[] = [
   {
-    eyebrow: "CHIKMAGALUR'S FINEST ESTATE COFFEE",
-    title: "Bring Richness to Your Everyday Cup",
+    eyebrow: "AAA GRADE SEEDS · 80:20 BLEND",
+    title: "Estate Aroma Filter Coffee Powder",
     subtitle:
-      "Handpicked under thick silver-oak shade in Chikkamagaluru. Classic 80:20, 70:30 & 100% Pure Arabica filter blends.",
+      "Hand-selected AAA grade seeds blended 80% coffee + 20% chicory for rich estate aroma and smooth golden decoction.",
     ctaLabel: "Shop Filter Coffee",
     ctaCategory: "signature",
-    badge: "Festive Offer: Flat 35% OFF",
-    caption: "Bymoor 500g Aroma-Lock Filter Pouches",
-    image: bymoorNatureVisual,
+    badge: "Same-Day Bangalore Delivery",
+    caption: "Brew and Bunch Estate Aroma 80:20",
+    image: estateAromaHills,
     fit: "cover",
     objectPos: "object-center",
   },
   {
-    eyebrow: "ROASTED FRESH IN SMALL BATCHES",
-    title: "Strong. Smooth. Soulful Filter Kaapi",
+    eyebrow: "SIP THE BREW, TASTE THE BUNCH",
+    title: "Estate Aroma, Classic 70:30 & Iyer",
     subtitle:
-      "Slow-roasted for a thick golden decoction and velvety crema. Delivered fresh in aroma-lock zipper pouches.",
+      "Buy 2 packs and get Black Coffee Dip Bags worth ₹50 FREE! Freshly packed royal navy aroma-lock pouches.",
     ctaLabel: "Explore All Blends",
     ctaCategory: "all",
-    badge: "Free Shipping Above ₹499",
-    caption: "Roasted Small-Batch Estate Range",
-    image: bymoorTrioStudio,
+    badge: "Free Dip Bags on 2 Packs",
+    caption: "Royal Navy Filter Coffee Range",
+    image: brewBunchTrioStudio,
     fit: "studio",
   },
   {
-    eyebrow: "CONNECTING SOULS, CREATING MEMORIES",
-    title: "Live Tasting Bars & Neighbourhood Pop-Ups",
+    eyebrow: "BANGALORE'S FAVORITE FILTER COFFEE",
+    title: "Now Available Across Cafés & Homes",
     subtitle:
-      "Hand-poured Chikkamagaluru filter kaapi in traditional brass davara-tumblers—crafted for homes, cafés, and community events.",
-    ctaLabel: "Explore Franchise & Events",
+      "Start your day & say bye-bye to sleep with real South Indian filter coffee delivered fresh across Bengaluru.",
+    ctaLabel: "Explore Cafés & Hubs",
     ctaTo: "/franchise",
-    badge: "Fresh Estate Pop-Ups",
-    caption: "Bymoor Live Tasting Counter",
-    image: popupStall,
+    badge: "@brew.bunch",
+    caption: "Brew and Bunch Café Showcase",
+    image: brewBunchCafeStore,
     fit: "cover",
-    objectPos: "object-[center_30%]",
+    objectPos: "object-center",
   },
   {
-    eyebrow: "INSTANT CRYSTALS & COLD BREW",
-    title: "Café-Style Coffee in 10 Seconds",
+    eyebrow: "DIP & SIP · ZERO MACHINE NEEDED",
+    title: "Black Coffee Dip Bags in 3 Minutes",
     subtitle:
-      "100% pure freeze-dried Chikmagalur Arabica crystals and overnight cold brew steep bags for work & travel.",
-    ctaLabel: "Shop Instant & Cold Brew",
-    ctaCategory: "instant",
-    badge: "New Estate Launch",
-    caption: "Freeze-Dried Crystal Glass Jar",
-    image: instantJarStudio,
+      "Single-serve 100% pure coffee steep bags for your office desk, workouts, and travel mornings.",
+    ctaLabel: "Shop Black Coffee Dip Bags",
+    ctaCategory: "cold-brew",
+    badge: "New Launch",
+    caption: "Brew and Bunch Black Coffee Dip Bags",
+    image: brewBunchDipBags,
     fit: "studio",
   },
 ];
@@ -108,11 +108,11 @@ export const Route = createFileRoute("/shop")({
   },
   head: () => ({
     meta: [
-      { title: "Shop Chikmagalur Filter Coffee, Instant & Brassware | Bymoor Coffee" },
+      { title: "Shop Filter Coffee, Dip Bags & Brassware | Brew and Bunch" },
       {
         name: "description",
         content:
-          "Browse all Bymoor Coffee blends: 80:20 Royal Reserve, 100% Pure Arabica, Specialty Grade AAA, Freeze-Dried Instant, Cold Brew & Brass Filter Sets.",
+          "Browse all Brew and Bunch blends: Estate Aroma 80:20, Classic 70:30, Iyer Blend, Black Coffee Dip Bags, Pure Arabica & Brass Filter Sets.",
       },
     ],
   }),

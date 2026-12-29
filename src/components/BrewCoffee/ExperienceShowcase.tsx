@@ -1,10 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Coffee } from "lucide-react";
-import popupStall from "@/assets/customer/popup-stall.jpeg";
-import teamBymoor from "@/assets/customer/team-bymoor.jpeg";
-import singlePack1 from "@/assets/customer/single-pack1.png";
-import packHills from "@/assets/customer/pack-hills.jpeg";
-import packCloseup from "@/assets/customer/pack-closeup.jpeg";
+import estateAromaHills from "@/assets/customer/estate-aroma-hills.jpg";
+import brewBunchCafeStore from "@/assets/customer/brew-bunch-cafe-store.jpg";
+import brewBunchNatureBanner from "@/assets/customer/brew-bunch-nature-banner.jpg";
+import brewBunchClassicStudio from "@/assets/products/brew-bunch-classic-studio.jpg";
+import brewBunchIyerStudio from "@/assets/products/brew-bunch-iyer-studio.jpg";
+import brewBunchDipBags from "@/assets/products/brew-bunch-dip-bags.jpg";
 
 interface GalleryMoment {
   src: string;
@@ -14,8 +15,8 @@ interface GalleryMoment {
 
 const COLUMN_ONE: GalleryMoment[] = [
   {
-    src: popupStall,
-    alt: "Bymoor Coffee live pop-up stall serving traditional filter kaapi",
+    src: brewBunchCafeStore,
+    alt: "Brew and Bunch Estate Aroma Filter Coffee featured in bustling Bangalore café",
     aspect: "aspect-[4/4]",
   },
   {
@@ -24,8 +25,8 @@ const COLUMN_ONE: GalleryMoment[] = [
     aspect: "aspect-[4/5]",
   },
   {
-    src: singlePack1,
-    alt: "Bymoor 500g Chikkamagaluru Filter Coffee pack",
+    src: brewBunchClassicStudio,
+    alt: "Brew and Bunch Classic 70:30 Filter Coffee Powder pouch",
     aspect: "aspect-[4/4]",
   },
   {
@@ -42,8 +43,8 @@ const COLUMN_TWO: GalleryMoment[] = [
     aspect: "aspect-[4/5]",
   },
   {
-    src: teamBymoor,
-    alt: "Team Bymoor Coffee crew in Chikkamagaluru hills",
+    src: estateAromaHills,
+    alt: "Brew and Bunch Estate Aroma 80:20 AAA Grade Seeds pack",
     aspect: "aspect-[4/4]",
   },
   {
@@ -52,8 +53,8 @@ const COLUMN_TWO: GalleryMoment[] = [
     aspect: "aspect-[4/5]",
   },
   {
-    src: packCloseup,
-    alt: "Bymoor Coffee 80:20 Arabica-Chicory pouches",
+    src: brewBunchDipBags,
+    alt: "Brew and Bunch Black Coffee Dip Bags single-serve sachets",
     aspect: "aspect-[4/4]",
   },
 ];
@@ -65,8 +66,8 @@ const COLUMN_THREE: GalleryMoment[] = [
     aspect: "aspect-[4/5]",
   },
   {
-    src: packHills,
-    alt: "Bymoor pouches against misty Chikkamagaluru hills",
+    src: brewBunchIyerStudio,
+    alt: "Brew and Bunch Iyer Blend Traditional South Indian filter coffee",
     aspect: "aspect-[4/4]",
   },
   {
@@ -75,8 +76,8 @@ const COLUMN_THREE: GalleryMoment[] = [
     aspect: "aspect-[4/5]",
   },
   {
-    src: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=700&q=80",
-    alt: "Steaming morning cup of black estate coffee",
+    src: brewBunchNatureBanner,
+    alt: "Brew and Bunch Estate Aroma and Classic packs in misty plantation",
     aspect: "aspect-[4/4]",
   },
 ];
@@ -120,20 +121,20 @@ export function ExperienceShowcase() {
           {/* Left Narrative Column */}
           <div className="lg:col-span-5 space-y-4">
             <span className="eyebrow inline-flex items-center gap-2 text-coffee dark:text-gold">
-              <Coffee className="size-3.5 text-primary dark:text-gold" /> EXPERIENCE BYMOOR
+              <Coffee className="size-3.5 text-primary dark:text-gold" /> EXPERIENCE BREW AND BUNCH
             </span>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-tight text-foreground leading-tight uppercase">
-              Take a Break With Us
+              Time to Sip. Say Bye-Bye to Sleep.
             </h2>
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-md">
-              Discover your favourite Bymoor Chikkamagaluru coffee at our weekend tasting bars, pop-up kiosks, and partner cafés. From a quick morning kaapi to a relaxed catch-up, find your moment over every cup.
+              Discover Brew and Bunch across Bangalore cafés, partner counters, and morning tables—serving Estate Aroma 80:20, Classic 70:30, Iyer Filter Kaapi, and Black Coffee Dip Bags.
             </p>
             <div className="pt-2 flex flex-wrap items-center gap-3">
               <Link
                 to="/franchise"
                 className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-xs sm:text-sm font-bold text-primary-foreground hover:opacity-90 transition-all shadow-sm"
               >
-                Explore Tasting Bars &amp; Cafés
+                Explore Bangalore Hubs &amp; Cafés
                 <ArrowRight className="size-4" />
               </Link>
               <span className="text-[0.7rem] text-muted-foreground font-medium">

@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { PageShell } from "@/components/bymoor/PageShell";
+import { PageShell } from "@/components/BrewCoffee/PageShell";
 import { FRANCHISE_MODELS, FALLBACK_OUTLETS } from "@/data/brandContent";
 import { fetchOutletsFromApi, submitInquiryToApi } from "@/lib/api";
-import popupStall from "@/assets/customer/popup-stall.jpeg";
-import teamBymoor from "@/assets/customer/team-bymoor.jpeg";
+import brewBunchCafeStore from "@/assets/customer/brew-bunch-cafe-store.jpg";
+import estateAromaHills from "@/assets/customer/estate-aroma-hills.jpg";
 import type { StoreOutletItem } from "@/types/ecommerce";
 import { toast } from "sonner";
 import {
@@ -21,11 +21,11 @@ import {
 export const Route = createFileRoute("/franchise")({
   head: () => ({
     meta: [
-      { title: "Franchise Opportunity & Store Locator | Bymoor Coffee" },
+      { title: "Franchise Opportunity & Store Locator | Brew and Bunch" },
       {
         name: "description",
         content:
-          "Partner with Bymoor Coffee to open an authentic Chikmagalur filter coffee kiosk or cafe, or locate a nearby Bymoor experience bar.",
+          "Partner with Brew and Bunch to open a South Indian filter coffee kiosk or café, or locate a nearby Brew and Bunch outlet.",
       },
     ],
   }),
@@ -72,10 +72,10 @@ function FranchisePage() {
             <Store className="size-3.5" /> Franchise &amp; Outlet Network
           </span>
           <h1 className="mt-3 font-display text-4xl sm:text-5xl font-bold">
-            Bring Authentic <span className="text-gold-gradient">Chikmagalur Kaapi</span> to Your City
+            Bring Authentic <span className="text-gold-gradient">Brew and Bunch Kaapi</span> to Your City
           </h1>
           <p className="mt-3 max-w-2xl mx-auto text-sm sm:text-base text-cream/75">
-            Inspired by timeless South Indian degree coffee culture—partner with Bymoor Coffee for high-margin kiosks, neighborhood cafes, and flagship roastery lounges.
+            Partner with Bangalore's fastest-growing filter coffee brand for high-margin kiosks, neighborhood cafés, and retail counters.
           </p>
         </div>
       </section>
@@ -146,25 +146,25 @@ function FranchisePage() {
           <div className="grid gap-6 md:grid-cols-2 items-center rounded-3xl border border-border bg-card overflow-hidden shadow-lg">
             <div className="grid grid-cols-2 gap-1 bg-border h-full min-h-[280px]">
               <img
-                src={popupStall}
-                alt="Bymoor Coffee Live Tasting Canopy & Pop-Up Counter"
+                src={brewBunchCafeStore}
+                alt="Brew and Bunch Café & Retail Counter"
                 loading="lazy"
                 className="size-full object-cover"
               />
               <img
-                src={teamBymoor}
-                alt="Team Bymoor Coffee Branded Apparel & Event Crew"
+                src={estateAromaHills}
+                alt="Brew and Bunch Estate Aroma Filter Coffee Powder"
                 loading="lazy"
-                className="size-full object-cover object-top"
+                className="size-full object-cover"
               />
             </div>
             <div className="p-8 space-y-4">
-              <span className="eyebrow text-accent">Real Kiosk &amp; Event Presence</span>
+              <span className="eyebrow text-accent">Real Café &amp; Retail Presence</span>
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-foreground">
-                Connecting Souls, Creating Memories — Live Pop-Up Blueprint
+                Sip the Brew, Taste the Bunch — Café &amp; Kiosk Blueprint
               </h2>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                From weekend carnival filter-kaapi stalls to permanent mall and high-street kiosks, partners receive official Bymoor branding, barista uniform kits, brass brewing hardware, and fresh estate-roasted coffee supply.
+                From weekend tasting pop-ups to permanent mall and high-street cafés, partners receive official Brew and Bunch branding, barista kits, brass brewing hardware, and fresh Estate Aroma 80:20, Classic 70:30, and Iyer supply.
               </p>
               <a
                 href="#franchise-form"
@@ -186,7 +186,7 @@ function FranchisePage() {
                 <MapPin className="size-3.5" /> Store &amp; Stockist Locator
               </span>
               <h2 className="mt-2 font-display text-3xl font-bold">
-                Find Bymoor Cafes &amp; Retail Counters
+                Find Brew and Bunch Cafés &amp; Stockists
               </h2>
             </div>
 
@@ -262,7 +262,7 @@ function FranchisePage() {
           <div className="rounded-[2rem] border border-accent/25 bg-card p-8 sm:p-10 shadow-lg">
             <span className="eyebrow text-accent">Franchise Enquiry</span>
             <h2 className="mt-2 font-display text-3xl font-bold">
-              Apply for a Bymoor Coffee Franchise
+              Apply for a Brew and Bunch Franchise
             </h2>
             <p className="mt-2 text-sm text-muted-foreground">
               Share your target city and preferred format. Our franchise onboarding team will share the full investment deck and ROI sheet.

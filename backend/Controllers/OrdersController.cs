@@ -4,12 +4,12 @@ using System.Text.Json;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using BymoorCoffee.Api.Data;
-using BymoorCoffee.Api.Dtos;
-using BymoorCoffee.Api.Models;
-using BymoorCoffee.Api.Services;
+using BrewCoffee.Api.Data;
+using BrewCoffee.Api.Dtos;
+using BrewCoffee.Api.Models;
+using BrewCoffee.Api.Services;
 
-namespace BymoorCoffee.Api.Controllers
+namespace BrewCoffee.Api.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
@@ -71,7 +71,7 @@ namespace BymoorCoffee.Api.Controllers
 
             var orderNumber = !string.IsNullOrWhiteSpace(req.OrderNumber)
                 ? req.OrderNumber.Trim()
-                : $"BYM-{DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString()[^6..]}-{new Random().Next(100, 999)}";
+                : $"BNB-{DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString()[^6..]}-{new Random().Next(100, 999)}";
             
             decimal subtotal = validatedItems.Sum(i => i.Price * i.Quantity);
             decimal mrpTotal = validatedItems.Sum(i => i.Mrp * i.Quantity);
@@ -83,8 +83,11 @@ namespace BymoorCoffee.Api.Controllers
                 couponDiscount = Math.Round(subtotal * 0.10m, MidpointRounding.AwayFromZero);
             else if (code == "FIRSTSIP" && subtotal >= 500)
                 couponDiscount = Math.Round(subtotal * 0.15m, MidpointRounding.AwayFromZero);
-            else if (code == "CHIKMAGALUR" && subtotal >= 999)
-                couponDiscount = Math.Round(subtotal * 0.20m, MidpointRounding.AwayFromZero);
+            else if (code == "BREWBUNCH" || code == "CHIKMAGALUR")
+            {
+                if (subtotal >= 999)
+                    couponDiscount = Math.Round(subtotal * 0.20m, MidpointRounding.AwayFromZero);
+            }
 
             decimal discount = itemDiscount + couponDiscount;
             bool isTrialOnly = validatedItems.Count > 0 && validatedItems.All(i =>
@@ -219,7 +222,7 @@ namespace BymoorCoffee.Api.Controllers
                 order.TrackingNumber = booking.TrackingNumber;
 
             order.OrderStatus = string.IsNullOrWhiteSpace(req.TargetStatus)
-                ? "Dispatched from Chikmagalur"
+                ? "Dispatched from Bangalore"
                 : req.TargetStatus.Trim();
 
             await _db.SaveChangesAsync();

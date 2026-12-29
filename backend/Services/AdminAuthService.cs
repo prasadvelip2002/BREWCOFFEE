@@ -9,7 +9,7 @@ using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace BymoorCoffee.Api.Services
+namespace BrewCoffee.Api.Services
 {
     public interface IAdminAuthService
     {
@@ -26,8 +26,8 @@ namespace BymoorCoffee.Api.Services
             var configuredSecret = config["Admin:JwtSecret"];
             if (string.IsNullOrWhiteSpace(configuredSecret))
             {
-                var fallbackPass = config["Admin:Password"] ?? "BymoorAdmin@2026";
-                configuredSecret = $"bymoor-admin-hmac-key::{fallbackPass}::chikmagalur";
+                var fallbackPass = config["Admin:Password"] ?? "BrewBunchAdmin@2026";
+                configuredSecret = $"brewandbunch-admin-hmac-key::{fallbackPass}::bangalore";
             }
             _secretKey = SHA256.HashData(Encoding.UTF8.GetBytes(configuredSecret));
         }

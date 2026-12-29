@@ -80,22 +80,22 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      { title: "Bymoor Coffee | Premium Chikmagalur Filter Coffee" },
+      { title: "Brew and Bunch | Filter Coffee Powder — Sip the Brew, Taste the Bunch" },
       {
         name: "description",
         content:
-          "Bymoor Coffee — Pure, Premium, Timeless. Strong, Smooth, Soulful authentic South Indian filter coffee from the misty hills of Chikkamagalur to your cup.",
+          "Brew and Bunch — Authentic South Indian Filter Coffee Powder (Estate Aroma 80:20, Classic 70:30, Iyer Blend & Black Coffee Dip Bags). AAA Grade Seeds with Same-Day Delivery in Bangalore.",
       },
-      { name: "author", content: "Bymoor Coffee" },
-      { property: "og:title", content: "Bymoor Coffee — Strong. Smooth. Soulful." },
+      { name: "author", content: "Brew and Bunch" },
+      { property: "og:title", content: "Brew and Bunch — Sip the Brew, Taste the Bunch." },
       {
         property: "og:description",
         content:
-          "From the Hills of Chikmagalur to Your Cup. 100% Arabica & traditional chicory blend for the perfect filter coffee brew.",
+          "Start your day & say bye bye to sleep with Brew and Bunch Filter Coffee Powder. Same-day delivery in Bangalore and pan-India shipping.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@bymoorcoffee" },
+      { name: "twitter:site", content: "@brew.bunch" },
     ],
     links: [
       {

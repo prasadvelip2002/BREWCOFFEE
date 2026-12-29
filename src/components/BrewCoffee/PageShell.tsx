@@ -1,8 +1,8 @@
 import React from "react";
 import { useShop } from "@/context/ShopContext";
-import { SiteNav } from "@/components/bymoor/SiteNav";
-import { Footer } from "@/components/bymoor/sections";
-import { WhatsAppFloat } from "@/components/bymoor/WhatsAppFloat";
+import { SiteNav } from "@/components/BrewCoffee/SiteNav";
+import { Footer } from "@/components/BrewCoffee/sections";
+import { WhatsAppFloat } from "@/components/BrewCoffee/WhatsAppFloat";
 import { CartDrawer } from "@/components/ecommerce/CartDrawer";
 import { WishlistDrawer } from "@/components/ecommerce/WishlistDrawer";
 import { CheckoutModal } from "@/components/ecommerce/CheckoutModal";

@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import {
-  Coffee,
   Flame,
   Heart,
   Leaf,
@@ -18,12 +17,14 @@ import {
 } from "lucide-react";
 import { submitInquiryToApi, subscribeNewsletterToApi } from "@/lib/api";
 import { toast } from "sonner";
-import singlePack1 from "@/assets/customer/single-pack1.png";
-import logoLight from "@/assets/customer/logo-light.jpeg";
-import teamBymoor from "@/assets/customer/team-bymoor.jpeg";
-import packHills from "@/assets/customer/pack-hills.jpeg";
-import packCloseup from "@/assets/customer/pack-closeup.jpeg";
-import popupStall from "@/assets/customer/popup-stall.jpeg";
+import estateAromaHills from "@/assets/customer/estate-aroma-hills.jpg";
+import brewBunchLogo from "@/assets/customer/brew-bunch-logo.jpg";
+import brewBunchCafeStore from "@/assets/customer/brew-bunch-cafe-store.jpg";
+import brewBunchNatureBanner from "@/assets/customer/brew-bunch-nature-banner.jpg";
+import brewBunchClassicStudio from "@/assets/products/brew-bunch-classic-studio.jpg";
+import brewBunchIyerStudio from "@/assets/products/brew-bunch-iyer-studio.jpg";
+import brewBunchDipBags from "@/assets/products/brew-bunch-dip-bags.jpg";
+import brewBunchTrioStudio from "@/assets/products/brew-bunch-trio-studio.jpg";
 import { Reveal } from "./Reveal";
 import { waLink } from "./WhatsAppFloat";
 
@@ -57,12 +58,12 @@ function SectionHeading({
 
 export function PromoBar() {
   const items = [
-    "Festive Offer: Flat 35% OFF — Limited Period!",
-    "From the Hills of Chikmagalur to Your Cup",
-    "Strong · Smooth · Soulful",
-    "Order on WhatsApp: 91085 53083 / 9632062109",
-    "Pure · Premium · Timeless Filter Coffee",
-    "100% Arabica Bean + Chicory Blend",
+    "Buy 2 Packs & Get Black Coffee Dip Bags Worth ₹50 FREE!",
+    "Same-Day Delivery in Bangalore · Order Now",
+    "Sip the Brew, Taste the Bunch!",
+    "Classic 70:30 ₹350 · Iyer Blend ₹450 · Estate Aroma 80:20",
+    "AAA Grade Seeds · Unlimited Hot Beverages",
+    "Order on WhatsApp: 97396 91331",
   ];
   return (
     <div className="overflow-hidden border-y border-primary/20 bg-primary py-3">
@@ -78,10 +79,10 @@ export function PromoBar() {
 }
 
 const stats = [
-  { value: "35% OFF", label: "Limited Festive Offer" },
-  { value: "100%", label: "Arabica Selection" },
-  { value: "Chikmagalur", label: "Single Mountain Origin" },
-  { value: "500g", label: "Fresh Aroma-Lock Pouch" },
+  { value: "Same Day", label: "Bangalore Door Delivery" },
+  { value: "AAA Grade", label: "Hand-Sorted Seeds" },
+  { value: "₹350 / ₹450", label: "Classic & Iyer 500g Packs" },
+  { value: "Free Gift", label: "Dip Bags on 2-Pack Orders" },
 ];
 
 export function About() {
@@ -91,37 +92,33 @@ export function About() {
         <Reveal>
           <div className="relative overflow-hidden rounded-[2rem] border border-sand/50 shadow-luxe bg-card">
             <img
-              src={teamBymoor}
-              alt="Team Bymoor Coffee in Chikkamagaluru"
+              src={brewBunchCafeStore}
+              alt="Brew and Bunch Estate Aroma Filter Coffee featured in Bangalore café"
               loading="lazy"
               width={1200}
-              height={1000}
-              className="aspect-[4/3] w-full object-cover object-top"
+              height={900}
+              className="aspect-[4/3] w-full object-cover"
             />
             <div className="bg-espresso px-5 py-3 text-xs font-semibold text-cream flex items-center justify-between">
-              <span>Team Bymoor · Chikkamagaluru</span>
-              <span className="text-gold">Connecting Souls, Creating Memories</span>
+              <span>Brew and Bunch · @brew.bunch</span>
+              <span className="text-gold">Sip the Brew, Taste the Bunch!</span>
             </div>
           </div>
         </Reveal>
 
         <Reveal delay={120}>
-          <span className="eyebrow text-secondary dark:text-gold">Our Heritage</span>
+          <span className="eyebrow text-secondary dark:text-gold">About Brew and Bunch</span>
           <h2 className="mt-4 font-display text-3xl leading-tight sm:text-4xl lg:text-5xl">
-            Under the thick shade of coffee gardens...
+            Start your day &amp; say bye-bye to sleep!
           </h2>
           <p className="mt-2 font-display text-lg italic text-secondary/85 dark:text-gold">
-            "Nature brews the finest moments. In every cup, a promise of togetherness."
+            "A filter coffee brand! Sip the brew, taste the bunch — unlimited hot beverages, time to sip!"
           </p>
           <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-            From the misty hills of Chikkamagalur comes a blend that brings people closer.
-            Bymoor Coffee is rooted in an unwavering dedication to authentic South Indian filter kaapi:
-            pure, premium, and timeless.
+            Born for true filter coffee lovers in Bangalore and across India, Brew and Bunch brings real, aromatic South Indian filter coffee powder straight from AAA grade highland estates to your kitchen.
           </p>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-            Handpicked under deep canopy shade, sun-dried on estate yards, and slow-roasted to
-            perfection, every batch delivers a rich aroma, velvety crema, and a taste that lingers
-            with warmth and soul.
+            From our signature Estate Aroma (80:20) and bold Classic (70:30) to traditional Iyer Blend and convenient Black Coffee Dip Bags, every royal-blue aroma-lock pouch is crafted for thick golden decoction and zero compromise.
           </p>
 
           <div className="mt-8 grid grid-cols-2 gap-3.5 sm:gap-5">
@@ -142,7 +139,7 @@ export function About() {
               to="/about"
               className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-xs sm:text-sm font-bold text-primary-foreground hover:opacity-90 transition-colors"
             >
-              Read Full Estate Story &amp; Meet Our Team →
+              Read Full Story &amp; Explore Our Craft →
             </Link>
           </div>
         </Reveal>
@@ -152,10 +149,10 @@ export function About() {
 }
 
 const reasons = [
-  { icon: Leaf, title: "Grown in Ideal Shade", text: "Thick canopy preserves delicate aromatic oils and natural sweetness." },
-  { icon: Mountain, title: "Rich Soil & Nutrition", text: "Mineral-packed Western Ghats earth nourishing every cherry." },
-  { icon: Flame, title: "Rich Aroma & Smooth Taste", text: "Master roasted for full-bodied golden decoction with zero harshness." },
-  { icon: Heart, title: "Tradition in Every Cup", text: "More than just coffee... it is a feeling of home and togetherness." },
+  { icon: Leaf, title: "AAA Grade Seeds", text: "Hand-selected extra-bold seeds grown in misty highland shade canopies." },
+  { icon: Mountain, title: "Estate Aroma & Crema", text: "80:20, 70:30, and Iyer blends crafted for thick, golden decoction." },
+  { icon: Flame, title: "Rich Aroma & Bold Kick", text: "Roasted fresh in small batches to start your day and say bye-bye to sleep." },
+  { icon: Heart, title: "Same-Day Bangalore", text: "Fast local Bangalore delivery plus pan-India fresh aroma-lock dispatch." },
 ];
 
 export function WhyUs() {
@@ -163,9 +160,9 @@ export function WhyUs() {
     <section id="why" className="bg-cream dark:bg-card py-20 lg:py-28 border-y border-border">
       <div className="mx-auto max-w-7xl px-5 lg:px-10">
         <SectionHeading
-          eyebrow="Why Choose Bymoor"
-          title="Strong. Smooth. Soulful."
-          sub="The four marks of authenticity behind every pack of Bymoor Filter Coffee."
+          eyebrow="Why Brew and Bunch"
+          title="Sip the Brew. Taste the Bunch."
+          sub="The four pillars behind every royal-blue Brew and Bunch filter coffee pouch."
         />
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {reasons.map((r, i) => (
@@ -187,37 +184,37 @@ export function WhyUs() {
 
 const products = [
   {
-    name: "Bymoor Premium Filter Coffee",
-    weight: "500 g",
+    name: "Brew and Bunch Estate Aroma",
+    weight: "500 g · 80:20",
     price: 390,
-    mrp: 600,
+    mrp: 560,
     rating: 4.9,
-    reviews: 148,
-    image: singlePack1,
-    badge: "Festive 35% OFF",
-    note: "Our flagship pouch. 100% Arabica Bean + 20% Chicory Blend. Strong, smooth & soulful.",
+    reviews: 248,
+    image: estateAromaHills,
+    badge: "AAA Grade Seeds",
+    note: "Coffee 80% + Chicory 20%. Rich highland aroma with smooth cocoa-caramel body.",
   },
   {
-    name: "Bymoor Classic Filter Coffee",
-    weight: "250 g",
-    price: 210,
-    mrp: 320,
-    rating: 4.8,
-    reviews: 92,
-    image: packHills,
-    badge: "Save 35%",
-    note: "Rich aroma and velvety body for your daily morning South Indian filter brew.",
+    name: "Brew and Bunch Classic",
+    weight: "500 g · 70:30",
+    price: 350,
+    mrp: 499,
+    rating: 4.9,
+    reviews: 312,
+    image: brewBunchClassicStudio,
+    badge: "Bestseller · ₹350",
+    note: "Coffee 70% + Chicory 30%. Bold morning filter brew to say bye-bye to sleep.",
   },
   {
-    name: "Bymoor Togetherness Family Pack",
-    weight: "1 kg (2 × 500g)",
-    price: 750,
-    mrp: 1150,
+    name: "Brew and Bunch Iyer Blend",
+    weight: "500 g · Heritage",
+    price: 450,
+    mrp: 620,
     rating: 5.0,
-    reviews: 115,
-    image: packCloseup,
-    badge: "Best Value · 35% OFF",
-    note: "Bring people closer. Double aroma-lock packs from the misty hills of Chikkamagalur.",
+    reviews: 186,
+    image: brewBunchIyerStudio,
+    badge: "Traditional Iyer · ₹450",
+    note: "Rich & strong traditional South Indian filter kaapi crafted for davara froth.",
   },
 ];
 
@@ -226,9 +223,9 @@ export function Products() {
     <section id="products" className="bg-background py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-5 lg:px-10">
         <SectionHeading
-          eyebrow="Our Signature Blends"
-          title="Strong. Smooth. Soulful."
-          sub="Take advantage of our Limited Festive Offer — Flat 35% OFF. Order in one tap on WhatsApp."
+          eyebrow="Our Signature Pouches"
+          title="Rich Aroma. Real Filter Coffee."
+          sub="Buy 2 packs and get Black Coffee Dip Bags worth ₹50 FREE! Same-day delivery across Bangalore."
         />
         <div className="mt-14 grid gap-8 md:grid-cols-3">
           {products.map((p, i) => (
@@ -269,12 +266,11 @@ export function Products() {
                   <div className="mt-5 flex items-baseline gap-3">
                     <span className="font-display text-3xl text-secondary dark:text-gold">₹{p.price}</span>
                     <span className="text-sm text-muted-foreground line-through">₹{p.mrp}</span>
-                    <span className="text-xs font-semibold text-accent">35% OFF</span>
                   </div>
                   <div className="mt-6 flex gap-3">
                     <a
                       href={waLink(
-                        `Hi Bymoor Coffee! I would like to order ${p.name} (${p.weight}) for ₹${p.price} (Festive Offer 35% OFF).`,
+                        `Hi Brew and Bunch! I would like to order ${p.name} (${p.weight}) for ₹${p.price}.`,
                       )}
                       target="_blank"
                       rel="noreferrer"
@@ -302,13 +298,12 @@ export function Products() {
 }
 
 const steps = [
-  { title: "Grown in Ideal Shade", text: "Under the thick canopy of native trees in the misty hills of Chikkamagalur." },
-  { title: "Selective Handpicking", text: "Harvesting only ripe, red cherries at peak natural sugar concentration." },
-  { title: "Estate Drying", text: "Slowly sun-dried on clean estate yards to preserve rich flavours." },
-  { title: "Soulful Roasting", text: "Carefully roasted to coax out notes of chocolate, caramel, and warm spices." },
-  { title: "Traditional Blend", text: "Masterfully blended with 20% fine chicory for authentic South Indian filter kaapi." },
-  { title: "Aroma-Lock Packaging", text: "Sealed immediately in premium matte pouches with zip-lock freshness." },
-  { title: "To Your Cup", text: "Delivered fresh to your doorstep across India within days." },
+  { title: "AAA Grade Seeds", text: "Handpicked extra-bold coffee cherries grown under misty highland tree canopies." },
+  { title: "Estate Sun Drying", text: "Slowly dried on clean estate yards to lock in natural sugars and aromatic oils." },
+  { title: "Small-Batch Roasting", text: "Precision roasted for dark chocolate, toasted almond, and warm caramel notes." },
+  { title: "Signature Blending", text: "Crafted into Estate Aroma 80:20, Classic 70:30, Iyer Blend, and 100% Pure coffee." },
+  { title: "Royal Navy Aroma Pouches", text: "Sealed immediately in zip-lock pouches with one-way freshness valves." },
+  { title: "Same-Day Bangalore Delivery", text: "Dispatched rapidly across Bengaluru and pan-India within 24 hours." },
 ];
 
 export function Journey() {
@@ -317,9 +312,9 @@ export function Journey() {
       <div className="mx-auto max-w-4xl px-5 lg:px-10">
         <SectionHeading
           light
-          eyebrow="The Bymoor Craft"
-          title="From the Hills of Chikmagalur to Your Cup"
-          sub="Seven deliberate steps honoring the heritage of true South Indian filter coffee."
+          eyebrow="The Brew and Bunch Craft"
+          title="From AAA Seeds to Your Morning Cup"
+          sub="Six deliberate steps honoring authentic South Indian filter coffee."
         />
         <ol className="relative mt-16 space-y-10 border-l border-accent/30 pl-8">
           {steps.map((s, i) => (
@@ -340,12 +335,12 @@ export function Journey() {
 }
 
 const benefits = [
-  "Premium Chikmagalur Mountain Origin",
-  "100% Arabica Bean + Chicory Blend",
-  "Rich aroma that awakens the senses",
-  "Thick, velvety golden decoction",
-  "Grown in ideal shade under thick tree cover",
-  "In every cup, a promise of togetherness",
+  "AAA Grade Highland Coffee Seeds",
+  "Estate Aroma 80:20 · Classic 70:30 · Iyer",
+  "Single-Serve Black Coffee Dip Bags",
+  "Same-Day Delivery in Bangalore",
+  "Rich aroma & thick golden decoction",
+  "Sip the brew, taste the bunch!",
 ];
 
 export function Difference() {
@@ -354,8 +349,8 @@ export function Difference() {
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 lg:grid-cols-2 lg:px-10">
         <Reveal>
           <img
-            src={singlePack1}
-            alt="Bymoor Coffee 500g Premium Chikkamagaluru Filter Coffee"
+            src={estateAromaHills}
+            alt="Brew and Bunch Estate Aroma 80:20 Filter Coffee Powder"
             loading="lazy"
             width={1000}
             height={1200}
@@ -363,15 +358,12 @@ export function Difference() {
           />
         </Reveal>
         <Reveal delay={120}>
-          <span className="eyebrow text-secondary dark:text-gold">The Bymoor Difference</span>
+          <span className="eyebrow text-secondary dark:text-gold">The Brew and Bunch Difference</span>
           <h2 className="mt-4 font-display text-3xl leading-tight sm:text-4xl lg:text-5xl">
-            More than just coffee... it's a feeling of home
+            Real filter coffee has arrived in your area
           </h2>
           <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-            From the misty hills of Chikkamagalur, Bymoor Coffee brings you an authentic filter
-            brew designed to spark brighter moments. Our beans ripen slowly in mineral-rich soil
-            and temperate hill breezes, resulting in an unforgettable cup that is strong, smooth,
-            and soulful.
+            Whether you crave a bold 70:30 cup before your morning commute, a balanced 80:20 Estate Aroma decoction with the family, or a 3-minute Black Coffee Dip Bag at your desk, Brew and Bunch delivers unmistakable freshness in every sip.
           </p>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2">
             {benefits.map((b) => (
@@ -392,18 +384,18 @@ export function Difference() {
 const testimonials = [
   {
     name: "Kavitha Shastry",
-    place: "Bengaluru, KA",
-    text: "The aroma of Bymoor Coffee when the decoction brews takes me right back to our ancestral home. Thick, smooth, and no bitter aftertaste!",
+    place: "Indiranagar, Bengaluru",
+    text: "Got same-day delivery in Bangalore! Estate Aroma 80:20 brews such a thick, fragrant decoction that fills the whole house.",
   },
   {
     name: "Venkatesh Murthy",
-    place: "Chennai, TN",
-    text: "Hands down the best Chikmagalur filter coffee we've tried. The 35% festive offer on the 500g pouch made it impossible to pass up.",
+    place: "Jayanagar, Bengaluru",
+    text: "Classic 70:30 at ₹350 is unbeatable for morning filter kaapi, and the free Black Coffee Dip Bags with 2 packs were a huge bonus.",
   },
   {
     name: "Siddharth Hegde",
-    place: "Mangaluru, KA",
-    text: "Ordered directly through WhatsApp. The beans are genuinely fresh and the packaging is luxurious. Truly pure and soulful.",
+    place: "Chennai, TN",
+    text: "The Iyer Blend tastes like authentic temple-town filter coffee. Rich crema, royal blue aroma-lock pouch, and super fresh roast.",
   },
 ];
 
@@ -415,8 +407,8 @@ export function Testimonials() {
       <div className="mx-auto max-w-5xl px-5 lg:px-10">
         <SectionHeading
           light
-          eyebrow="Good Coffee · Brighter Moments"
-          title="Loved across thousands of South Indian homes"
+          eyebrow="Sip the Brew · Taste the Bunch"
+          title="Loved across Bangalore & South Indian homes"
         />
         <div className="mt-14 grid gap-6 md:grid-cols-3">
           {testimonials.map((t, i) => (
@@ -447,10 +439,10 @@ export function Testimonials() {
 }
 
 const gallery = [
-  { src: packHills, alt: "Bymoor Coffee 500g Premium Chikkamagaluru Filter Coffee packs in the hills", span: "md:row-span-2" },
-  { src: popupStall, alt: "Bymoor Coffee live pop-up stall and brass filter kaapi tasting bar", span: "" },
-  { src: teamBymoor, alt: "Team Bymoor — Connecting Souls, Creating Memories", span: "" },
-  { src: packCloseup, alt: "Bymoor Coffee 80:20 Arabica-Chicory 500g fresh-lock pouches", span: "md:row-span-2" },
+  { src: estateAromaHills, alt: "Brew and Bunch Estate Aroma 80:20 Filter Coffee Powder with AAA Grade Seeds", span: "md:row-span-2" },
+  { src: brewBunchCafeStore, alt: "Brew and Bunch Estate Aroma Filter Coffee retail counter and café", span: "" },
+  { src: brewBunchDipBags, alt: "Brew and Bunch Black Coffee Dip Bags single-serve sachets", span: "" },
+  { src: brewBunchTrioStudio, alt: "Brew and Bunch royal navy pouch range — Estate Aroma, Classic & Iyer", span: "md:row-span-2" },
 ];
 
 export function Gallery() {
@@ -458,9 +450,9 @@ export function Gallery() {
     <section id="gallery" className="bg-background py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-5 lg:px-10">
         <SectionHeading
-          eyebrow="Gallery & Live Craft"
-          title="From Estate to Tumbler"
-          sub="Real Chikkamagaluru pouches, our community filter coffee stalls, and the people behind Bymoor Coffee."
+          eyebrow="Gallery & Brand Showcase"
+          title="From Café Counter to Morning Table"
+          sub="Explore our royal-blue Estate Aroma 80:20, Classic 70:30, Iyer Blend, and Black Coffee Dip Bags."
         />
         <div className="mt-14 grid auto-rows-[16rem] gap-5 md:grid-cols-3">
           {gallery.map((g, i) => (
@@ -477,34 +469,32 @@ export function Gallery() {
           ))}
         </div>
 
-        {/* Live Video Showcase */}
+        {/* Highlight Banner */}
         <Reveal delay={180} className="mt-12">
           <div className="overflow-hidden rounded-3xl border border-border bg-espresso text-cream shadow-luxe grid lg:grid-cols-5">
-            <div className="lg:col-span-3 aspect-video bg-black">
-              <video
-                controls
-                playsInline
-                preload="metadata"
-                poster={popupStall}
+            <div className="lg:col-span-3 aspect-video bg-black overflow-hidden">
+              <img
+                src={brewBunchNatureBanner}
+                alt="Brew and Bunch Estate Aroma & Classic Filter Coffee Pouches"
                 className="size-full object-cover"
-              >
-                <source src="/videos/bymoor-live.mp4" type="video/mp4" />
-              </video>
+                loading="lazy"
+              />
             </div>
             <div className="lg:col-span-2 p-7 sm:p-9 flex flex-col justify-center space-y-4">
-              <span className="eyebrow text-accent">Bymoor Live Video</span>
+              <span className="eyebrow text-accent">Special Bangalore Offer</span>
               <h3 className="font-display text-2xl sm:text-3xl font-bold leading-snug">
-                See Bymoor Coffee Brewed &amp; Shared Live
+                Buy 2 Packs &amp; Get Black Coffee Dip Bags Free
               </h3>
               <p className="text-sm text-cream/75 leading-relaxed">
-                Experience the aroma, community pop-up tastings, and authentic South Indian brass davara froth in action.
+                Pair Estate Aroma 80:20, Classic 70:30, or Iyer Filter Coffee and enjoy complimentary Black Coffee Dip Bags worth ₹50—plus Same-Day Delivery in Bangalore!
               </p>
               <div>
                 <Link
-                  to="/about"
+                  to="/shop"
+                  search={{}}
                   className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-xs font-bold text-accent-foreground hover:brightness-105 transition-all"
                 >
-                  Explore Full Story &amp; Gallery →
+                  Shop Combos &amp; Blends →
                 </Link>
               </div>
             </div>
@@ -517,24 +507,24 @@ export function Gallery() {
 
 const faqs = [
   {
-    q: "What makes Bymoor Filter Coffee special?",
-    a: "Bymoor Coffee is sourced directly from the shade-grown hills of Chikkamagalur. We blend premium 100% Arabica beans with 20% select chicory to produce the classic, velvety, thick decoction cherished in South Indian filter coffee culture.",
+    q: "What makes Brew and Bunch Filter Coffee special?",
+    a: "Brew and Bunch crafts small-batch filter coffee powders using AAA grade seeds in signature ratios—Estate Aroma (80:20), Classic (70:30), and traditional Iyer Blend—for rich aroma and thick golden decoction.",
   },
   {
-    q: "What is the Festive 35% OFF Offer?",
-    a: "For a limited period, all retail packs (including our 500g pouch and family packs) are offered at 35% off. Simply message us on WhatsApp or call 91085 53083 / 9632062109 to secure your festive discount.",
+    q: "Do you offer Same-Day Delivery in Bangalore?",
+    a: "Yes! Orders across Bengaluru qualify for Same-Day Delivery. Orders outside Bangalore are freshly packed and dispatched within 24 hours with 2–5 day pan-India delivery.",
   },
   {
-    q: "How should I brew Bymoor Coffee for the best decoction?",
-    a: "Use a traditional South Indian brass or stainless steel filter. Add 2-3 heaped teaspoons of Bymoor powder into the upper cup, lightly press with the disc, and pour boiling water. Allow 10-15 minutes for the thick decoction to collect. Mix with hot whole milk and jaggery or sugar, and froth back and forth in a davara-tumbler.",
+    q: "What is the Buy 2 Packs Free Dip Bags offer?",
+    a: "When you order our 2-pack combo or any 2 packs, you receive complimentary Brew and Bunch Black Coffee Dip Bags worth ₹50—perfect for quick black coffee at work or travel.",
   },
   {
-    q: "What is the shelf life and packaging?",
-    a: "Our coffee is packed in signature estate-green multi-layer pouches with airtight zip-locks that seal in the rich aroma. Best enjoyed within 6-9 months of roasting.",
+    q: "How should I brew Brew and Bunch Filter Coffee?",
+    a: "Use a traditional South Indian brass or stainless steel filter. Add 2–3 heaped teaspoons of Estate Aroma, Classic, or Iyer powder into the upper cup, lightly press, and pour hot water (93°C). Steep 12–15 minutes, then froth the decoction with steaming milk.",
   },
   {
-    q: "How do I order and how fast is delivery?",
-    a: "You can place your order instantly by clicking any WhatsApp button or calling +91 91085 53083 / +91 9632062109. Orders are dispatched within 24 hours with reliable door delivery across India in 2 to 5 days.",
+    q: "How do I choose between Estate Aroma 80:20, Classic 70:30, and Iyer?",
+    a: "Estate Aroma (80:20) is smooth and aromatic; Classic (70:30, ₹350) is strong and bold for a true morning wake-up cup; Iyer Blend (₹450) delivers rich traditional South Indian temple-style body.",
   },
 ];
 
@@ -587,7 +577,7 @@ export function Contact() {
     });
     setSubmitting(false);
     setSent(true);
-    toast.success("Enquiry received! Our Chikmagalur team will call you shortly.");
+    toast.success("Enquiry received! Our Bangalore team will call you shortly.");
   };
 
   return (
@@ -595,17 +585,17 @@ export function Contact() {
       <div className="mx-auto max-w-7xl px-5 lg:px-10">
         <SectionHeading
           eyebrow="Order & Enquiries"
-          title="Bring Bymoor to your home"
-          sub="Retail packs, festive gift boxes, and bulk cafe orders welcome."
+          title="Bring Brew and Bunch Home"
+          sub="Retail pouches, Black Coffee Dip Bags, festive gift boxes, and café supply welcome."
         />
         <div className="mt-14 grid gap-8 lg:grid-cols-2">
           <Reveal>
             <div className="space-y-4">
               {[
-                { icon: Phone, label: "Order & Support", value: "+91 91085 53083 · +91 96320 62109" },
-                { icon: Mail, label: "Email", value: "bymoorcoffee@gmail.com" },
-                { icon: MapPin, label: "Origin", value: "Chikkamagaluru, Karnataka, India" },
-                { icon: Truck, label: "Fast Delivery", value: "Pan-India Shipping · Dispatched in 24 hrs" },
+                { icon: Phone, label: "Order & Support", value: "+91 97396 91331" },
+                { icon: Mail, label: "Email", value: "hello@brewandbunch.com" },
+                { icon: MapPin, label: "Hub", value: "Bengaluru (Bangalore), Karnataka, India" },
+                { icon: Truck, label: "Fast Delivery", value: "Same-Day in Bangalore · Pan-India in 2–5 Days" },
               ].map((c) => (
                 <div
                   key={c.label}
@@ -621,8 +611,8 @@ export function Contact() {
                 </div>
               ))}
               <iframe
-                title="Chikkamagaluru location map"
-                src="https://www.google.com/maps?q=Chikkamagaluru%20Karnataka&output=embed"
+                title="Bengaluru location map"
+                src="https://www.google.com/maps?q=Bengaluru%20Karnataka&output=embed"
                 loading="lazy"
                 className="h-64 w-full rounded-2xl border border-accent/20"
               />
@@ -658,7 +648,7 @@ export function Contact() {
                     name="message"
                     rows={4}
                     maxLength={1000}
-                    placeholder="e.g. I want to order 2 packs of Bymoor 500g Filter Coffee with the 35% festive offer."
+                    placeholder="e.g. I want to order 2 packs of Estate Aroma 80:20 / Classic 70:30 with same-day Bangalore delivery."
                     className="mt-2 w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground outline-none placeholder:text-muted-foreground/60 focus:border-primary"
                   />
                 </label>
@@ -673,7 +663,7 @@ export function Contact() {
               <p className="mt-4 text-center text-xs text-muted-foreground">
                 Prefer instant order over WhatsApp?{" "}
                 <a
-                  href={waLink("Hello Bymoor Coffee! I would like to place an order.")}
+                  href={waLink("Hello Brew and Bunch! I would like to place an order.")}
                   target="_blank"
                   rel="noreferrer"
                   className="text-primary font-semibold underline"
@@ -704,16 +694,16 @@ export function Footer() {
 
   return (
     <footer className="border-t border-accent/20 bg-espresso pt-16 pb-8">
-      {/* Newsletter Capture Strip (Levista-style welcome perk) */}
+      {/* Newsletter Capture Strip */}
       <div className="mx-auto max-w-7xl px-5 lg:px-10 mb-14">
         <div className="rounded-3xl border border-accent/25 bg-cream/5 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div>
-            <p className="eyebrow text-accent">Fresh Harvest Dispatch</p>
+            <p className="eyebrow text-accent">Sip the Brew · Taste the Bunch</p>
             <h3 className="mt-1 font-display text-2xl font-bold text-cream">
-              Unlock 15% OFF Your First Roast (<span className="text-accent font-mono">FIRSTSIP</span>)
+              Unlock 15% OFF Your First Pack (<span className="text-accent font-mono">FIRSTSIP</span>)
             </h3>
             <p className="mt-1 text-xs sm:text-sm text-cream/65">
-              Join Chikmagalur coffee lovers for brewing notes, seasonal harvest drops, and festive offers.
+              Join Bangalore filter coffee lovers for fresh roast drops, free dip bag promos, and seasonal offers.
             </p>
           </div>
           {subscribed ? (
@@ -745,36 +735,35 @@ export function Footer() {
         <div className="lg:col-span-2">
           <div className="flex items-center gap-3">
             <img
-              src={logoLight}
-              alt="Bymoor Coffee Brand Emblem"
+              src={brewBunchLogo}
+              alt="Brew and Bunch Brand Emblem"
               className="size-12 rounded-2xl bg-white p-1 object-contain border border-accent/60 shadow-md"
             />
             <div>
               <p className="font-display text-2xl text-cream">
-                Bymoor <span className="text-gold-gradient font-normal">Coffee</span>
+                Brew and <span className="text-gold-gradient font-normal">Bunch</span>
               </p>
-              <p className="eyebrow text-accent text-[0.65rem]">Connecting Souls, Creating Memories</p>
+              <p className="eyebrow text-accent text-[0.65rem]">Sip the Brew, Taste the Bunch</p>
             </div>
           </div>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-cream/65">
-            Strong. Smooth. Soulful. Authentic South Indian filter coffee sourced from the
-            misty shade-grown hills of Chikkamagaluru to your cup.
+            A filter coffee brand to start your day &amp; say bye-bye to sleep! AAA grade coffee seeds, Same-Day Delivery in Bangalore, and unlimited hot beverages.
           </p>
           <div className="mt-4 flex flex-col gap-1 text-xs text-cream/80">
-            <span>📞 +91 91085 53083 · +91 96320 62109</span>
-            <span>✉️ bymoorcoffee@gmail.com</span>
+            <span>📞 +91 97396 91331</span>
+            <span>✉️ hello@brewandbunch.com</span>
           </div>
           <div className="mt-5 flex flex-wrap gap-3">
             <a
-              href="https://www.instagram.com/bymoorcoffee/"
+              href="https://www.instagram.com/brew.bunch/"
               target="_blank"
               rel="noreferrer"
               className="rounded-full border border-accent/40 bg-cream/5 px-4 py-2 text-xs font-medium text-cream hover:border-accent hover:text-accent"
             >
-              @bymoorcoffee
+              @brew.bunch
             </a>
             <a
-              href={waLink("Hi Bymoor Coffee!")}
+              href={waLink("Hi Brew and Bunch!")}
               target="_blank"
               rel="noreferrer"
               className="rounded-full border border-accent/40 bg-accent/15 px-4 py-2 text-xs font-semibold text-accent hover:bg-accent hover:text-accent-foreground"
@@ -787,17 +776,17 @@ export function Footer() {
           <p className="eyebrow text-accent">Shop Coffee</p>
           <ul className="mt-4 space-y-2 text-sm text-cream/70">
             <li><Link to="/shop" search={{}} className="hover:text-accent">All Blends &amp; Packs</Link></li>
-            <li><Link to="/shop" search={{ category: "signature" }} className="hover:text-accent">Filter Coffee Blends</Link></li>
-            <li><Link to="/shop" search={{ category: "instant" }} className="hover:text-accent">Estate Instant Coffee</Link></li>
-            <li><Link to="/shop" search={{ category: "cold-brew" }} className="hover:text-accent">Cold Brew Steep Bags</Link></li>
-            <li><Link to="/shop" search={{ category: "combos" }} className="hover:text-accent">Brass Filter Combos</Link></li>
+            <li><Link to="/shop" search={{ category: "signature" }} className="hover:text-accent">Filter Coffee Powder</Link></li>
+            <li><Link to="/shop" search={{ category: "cold-brew" }} className="hover:text-accent">Black Coffee Dip Bags</Link></li>
+            <li><Link to="/shop" search={{ category: "instant" }} className="hover:text-accent">Instant Coffee</Link></li>
+            <li><Link to="/shop" search={{ category: "combos" }} className="hover:text-accent">Combos &amp; Brass Sets</Link></li>
           </ul>
         </div>
         <div>
-          <p className="eyebrow text-accent">Chikmagalur &amp; Brews</p>
+          <p className="eyebrow text-accent">Bangalore &amp; Brews</p>
           <ul className="mt-4 space-y-2 text-sm text-cream/70">
             <li><Link to="/recipes" className="hover:text-accent">Brewing Recipes &amp; Journal</Link></li>
-            <li><Link to="/franchise" className="hover:text-accent">Cafe &amp; Store Locator</Link></li>
+            <li><Link to="/franchise" className="hover:text-accent">Café &amp; Store Locator</Link></li>
             <li><Link to="/orders" className="hover:text-accent">Track My Orders</Link></li>
             <li><Link to="/franchise" className="hover:text-accent">Franchise Opportunity</Link></li>
             <li><Link to="/wholesale" className="hover:text-accent">B2B / HORECA Supply</Link></li>
@@ -815,7 +804,7 @@ export function Footer() {
         </div>
       </div>
       <p className="mt-12 text-center text-xs text-cream/45">
-        © {new Date().getFullYear()} Bymoor Coffee. All rights reserved. Chikkamagaluru, Karnataka.
+        © {new Date().getFullYear()} Brew and Bunch. All rights reserved. Bengaluru, Karnataka.
       </p>
     </footer>
   );

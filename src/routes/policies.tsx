@@ -1,15 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PageShell } from "@/components/bymoor/PageShell";
+import { PageShell } from "@/components/BrewCoffee/PageShell";
 import { FileText, RefreshCw, ShieldCheck, Truck } from "lucide-react";
 
 export const Route = createFileRoute("/policies")({
   head: () => ({
     meta: [
-      { title: "Shipping, Refund, Privacy & Terms Policies | Bymoor Coffee" },
+      { title: "Shipping, Refund, Privacy & Terms Policies | Brew and Bunch" },
       {
         name: "description",
         content:
-          "Official pan-India shipping policy, return & refund guidelines, privacy policy, and terms of service for Bymoor Coffee Chikmagalur.",
+          "Official same-day Bangalore & pan-India shipping policy, return & refund guidelines, privacy policy, and terms of service for Brew and Bunch.",
       },
     ],
   }),
@@ -38,7 +38,7 @@ function PoliciesPage() {
               <Truck className="size-5 text-accent" /> Shipping &amp; Dispatch Policy
             </h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Every Bymoor Coffee pouch is freshly roasted and packed in Chikkamagaluru, Karnataka. Orders confirmed before 2:00 PM IST are roasted and dispatched within 24 business hours.
+              Every Brew and Bunch pouch is freshly roasted and packed for maximum aroma. Bangalore local orders placed before 2:00 PM IST qualify for Same-Day Delivery; pan-India orders ship within 24 business hours.
             </p>
             <ul className="list-disc pl-5 text-sm text-muted-foreground space-y-1.5">
               <li><strong>Free Pan-India Shipping:</strong> Automatically applied on all orders of ₹499 and above. Orders below ₹499 carry a flat ₹50 delivery fee.</li>
@@ -55,7 +55,7 @@ function PoliciesPage() {
               Because roasted coffee is a perishable food product, opened pouches cannot be returned. However, we stand behind every batch with a 100% freshness &amp; damage replacement guarantee:
             </p>
             <ul className="list-disc pl-5 text-sm text-muted-foreground space-y-1.5">
-              <li><strong>Order Cancellations:</strong> Orders can be cancelled free of charge before dispatch by contacting us on +91 91085 53083 or bymoorcoffee@gmail.com.</li>
+              <li><strong>Order Cancellations:</strong> Orders can be cancelled free of charge before dispatch by contacting us on +91 97396 91331 or hello@brewandbunch.com.</li>
               <li><strong>Damaged or Incorrect Items:</strong> Share an unboxing photo within 48 hours of delivery for a free immediate replacement or full refund.</li>
               <li><strong>Refund Timeline:</strong> Approved Razorpay UPI/Card refunds are processed within 5–7 business days back to your original payment source.</li>
             </ul>
@@ -66,7 +66,7 @@ function PoliciesPage() {
               <ShieldCheck className="size-5 text-accent" /> Privacy Policy
             </h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              We collect only the information necessary to roast, pack, ship, and support your coffee orders (name, delivery address, phone number, and email). All online payments are encrypted and processed securely through PCI-DSS compliant Razorpay gateways; Bymoor Coffee never stores your card or UPI PIN details.
+              We collect only the information necessary to roast, pack, ship, and support your coffee orders (name, delivery address, phone number, and email). All online payments are encrypted and processed securely through PCI-DSS compliant Razorpay gateways; Brew and Bunch never stores your card or UPI PIN details.
             </p>
           </article>
 
@@ -75,7 +75,7 @@ function PoliciesPage() {
               <FileText className="size-5 text-accent" /> Terms &amp; Conditions
             </h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              All product prices listed on Bymoor Coffee are inclusive of applicable GST in Indian Rupees (INR). Promotional coupon codes (such as FESTIVE35, FIRSTSIP, and CHIKMAGALUR) and Monthly Estate Refill discounts are subject to minimum order thresholds shown at checkout. For wholesale or franchise agreements, dedicated commercial terms apply upon written onboarding.
+              All product prices listed on Brew and Bunch are inclusive of applicable GST in Indian Rupees (INR). Promotional coupon codes (such as FESTIVE35, FIRSTSIP, and BREWBUNCH) and Monthly Estate Refill discounts are subject to minimum order thresholds shown at checkout. For wholesale or franchise agreements, dedicated commercial terms apply upon written onboarding.
             </p>
           </article>
         </div>

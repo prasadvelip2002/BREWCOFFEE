@@ -88,14 +88,21 @@ export const processRazorpayPayment = async ({
       (import.meta.env["VITE_RAZORPAY_KEY_ID"] as string) ||
       "rzp_live_Tng3rrjcSfesuW";
 
-    // If Razorpay SDK loaded and we have a key (or test key)
-    if (loaded && window.Razorpay && envKey && !envKey.startsWith("rzp_test_placeholder")) {
+    // If Razorpay SDK loaded and we have a real (non-simulated) key & order
+    const isSimulatedOrder = Boolean(razorpayOrderId?.startsWith("order_sim_"));
+    if (
+      loaded &&
+      window.Razorpay &&
+      envKey &&
+      !envKey.startsWith("rzp_test_placeholder") &&
+      !isSimulatedOrder
+    ) {
       const options: RazorpayOptions = {
         key: envKey,
         amount: Math.round(amount * 100), // amount in paise
         currency: "INR",
-        name: "Bymoor Coffee Chikmagalur",
-        description: `Order #${orderNumber} — Fresh Roasted Single Estate Coffee`,
+        name: "Brew and Bunch Filter Coffee",
+        description: `Order #${orderNumber} — Fresh Roasted AAA Grade Filter Coffee`,
         image: "/favicon.svg",
         ...(razorpayOrderId ? { order_id: razorpayOrderId } : {}),
         handler: (response: RazorpaySuccessResponse) => {
@@ -114,8 +121,8 @@ export const processRazorpayPayment = async ({
             typeof window !== "undefined"
               ? getComputedStyle(document.documentElement)
                   .getPropertyValue("--primary")
-                  .trim() || "#1F5E46"
-              : "#1F5E46",
+                  .trim() || "#122C63"
+              : "#122C63",
         },
         modal: {
           ondismiss: () => {

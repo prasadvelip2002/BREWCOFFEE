@@ -5,8 +5,8 @@ export function TrustBadges() {
   const badges = [
     {
       icon: Truck,
-      title: "PAN INDIA DELIVERY",
-      subtitle: "Fast & Secure Shipping",
+      title: "SAME-DAY BANGALORE DELIVERY",
+      subtitle: "Plus Fast Pan-India Shipping",
     },
     {
       icon: ShieldCheck,
@@ -15,13 +15,13 @@ export function TrustBadges() {
     },
     {
       icon: Award,
-      title: "ESTATE PREMIUM QUALITY",
-      subtitle: "Single Origin Shade-Grown",
+      title: "AAA GRADE SEEDS",
+      subtitle: "80:20, 70:30 & Iyer Blends",
     },
     {
       icon: Leaf,
       title: "FRESHLY ROASTED TO ORDER",
-      subtitle: "Small-Batch with Aroma Lock",
+      subtitle: "Rich Aroma & Aroma-Lock Pack",
     },
   ];
 

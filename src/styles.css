@@ -48,146 +48,146 @@
   --radius: 0.75rem;
 
   /* =========================================================================
-     BYMOOR COFFEE - BOTANICAL ESTATE BRAND (Light & Dark Master Palette)
+     BREW AND BUNCH - ROYAL ESTATE NAVY & HARVEST GOLD (Light & Dark Palette)
      ========================================================================= */
-  --forest: #183B2E;
-  --deep-green: #10271F;
-  --walnut: #493024;
-  --bronze: #B78A50;
-  --ivory: #F4EBDD;
+  --forest: #122C63;          /* Royal Estate Navy (Primary Brand Pouch Blue) */
+  --deep-green: #0A1B3F;      /* Deep Midnight Navy */
+  --walnut: #4A3022;          /* Roasted Coffee Brown */
+  --bronze: #C9973E;          /* Harvest Gold (Crest & Ribbon Accent) */
+  --ivory: #F6F1E7;           /* Warm Cream Parchment */
 
-  /* Semantic Component Aliases (mapped cleanly to Botanical Estate tokens) */
-  --espresso: #10271F;        /* Deep Green (Dark Footer & Strong Headings) */
-  --cream: #F4EBDD;           /* Ivory (Main Light Mode Background) */
-  --sand: #D8CBB7;            /* Warm Stone (Borders & Dividers) */
-  --coffee: #695344;          /* Walnut Muted (Body Copy / Subtitles) */
-  --blush: #EAE1D2;           /* Muted Ivory (Top Bar & Left Hero Base) */
-  --rose: #B78A50;            /* Warm Bronze (Highlights) */
-  --gold: #B78A50;            /* Bronze Gold (Icons / Accents) */
-  --gold-foreground: #10271F;
+  /* Semantic Component Aliases (mapped cleanly to Royal Estate Blue & Gold tokens) */
+  --espresso: #0A1B3F;        /* Midnight Navy (Dark Footer & Strong Headings) */
+  --cream: #F6F1E7;           /* Warm Cream (Main Light Mode Background) */
+  --sand: #D5CCB9;            /* Warm Stone (Borders & Dividers) */
+  --coffee: #5D4A3C;          /* Roast Muted (Body Copy / Subtitles) */
+  --blush: #E9EFF8;           /* Soft Mist Blue-Ivory (Top Bar & Left Hero Base) */
+  --rose: #C9973E;            /* Harvest Gold (Highlights) */
+  --gold: #C9973E;            /* Harvest Gold (Icons / Accents) */
+  --gold-foreground: #0A1B3F;
 
   /* Light Mode */
-  --background: #F4EBDD;
-  --foreground: #183B2E;
+  --background: #F6F1E7;
+  --foreground: #0E234E;
 
   --card: #FFFFFF;
-  --card-foreground: #183B2E;
+  --card-foreground: #0E234E;
 
   --popover: #FFFFFF;
-  --popover-foreground: #183B2E;
+  --popover-foreground: #0E234E;
 
-  --primary: #183B2E;
+  --primary: #122C63;
   --primary-foreground: #FFFFFF;
 
-  --secondary: #493024;
+  --secondary: #4A3022;
   --secondary-foreground: #FFFFFF;
 
-  --muted: #EAE1D2;
-  --muted-foreground: #695344;
+  --muted: #EAE3D5;
+  --muted-foreground: #5D4A3C;
 
-  --accent: #B78A50;
-  --accent-foreground: #10271F;
+  --accent: #C9973E;
+  --accent-foreground: #0A1B3F;
 
   --destructive: #B83A32;
   --destructive-foreground: #FFFFFF;
 
-  --border: #D8CBB7;
-  --input: #D8CBB7;
-  --ring: #B78A50;
+  --border: #D5CCB9;
+  --input: #D5CCB9;
+  --ring: #C9973E;
 
-  /* Gradients: feathered left-only fade on Hero so right-side video stays crystal clear */
+  /* Gradients: feathered left-only fade on Hero so right-side visual stays crystal clear */
   --gradient-hero: linear-gradient(
     90deg,
-    #EAE1D2 0%,
-    #F4EBDD 36%,
-    rgba(244, 235, 221, 0.82) 44%,
+    #E9EFF8 0%,
+    #F6F1E7 36%,
+    rgba(246, 241, 231, 0.84) 44%,
     transparent 56%
   );
 
   --gradient-estate: linear-gradient(
     135deg,
-    #10271F 0%,
-    #183B2E 55%,
-    #493024 100%
+    #0A1B3F 0%,
+    #122C63 55%,
+    #4A3022 100%
   );
 
   --gradient-gold: linear-gradient(
     135deg,
-    #B78A50 0%,
-    #D5AD70 100%
+    #C9973E 0%,
+    #E5BC6E 100%
   );
 
   /* Shadows */
-  --shadow-luxe: 0 10px 40px -10px rgba(16, 39, 31, 0.16);
-  --shadow-gold: 0 4px 20px rgba(183, 138, 80, 0.22);
+  --shadow-luxe: 0 10px 40px -10px rgba(10, 27, 63, 0.16);
+  --shadow-gold: 0 4px 20px rgba(201, 151, 62, 0.25);
 }
 
 .dark {
   /* Semantic Component Aliases (Dark Mode) */
-  --espresso: #10271F;        /* Deep Green (Dark Mode Main Background) */
-  --forest: #183B2E;          /* Forest Green (Cards & Elevated Surfaces) */
-  --cream: #F4EBDD;           /* Ivory Cream (Headings & Body Text) */
-  --sand: rgba(244, 235, 221, 0.14);
-  --coffee: #D5C3A6;          /* Warm Beige (Secondary Text) */
-  --blush: #183B2E;           /* Forest Surface (Top Bar & Left Hero Base) */
-  --rose: #D5AD70;            /* Light Bronze */
-  --gold: #B78A50;            /* Bronze Gold */
-  --gold-foreground: #10271F;
+  --espresso: #091530;        /* Deep Midnight Navy (Dark Mode Main Background) */
+  --forest: #122652;          /* Royal Navy (Cards & Elevated Surfaces) */
+  --cream: #F6F1E7;           /* Warm Cream (Headings & Body Text) */
+  --sand: rgba(246, 241, 231, 0.14);
+  --coffee: #D2DCEB;          /* Cool Mist Cream (Secondary Text) */
+  --blush: #122652;           /* Navy Surface (Top Bar & Left Hero Base) */
+  --rose: #E5BC6E;            /* Light Harvest Gold */
+  --gold: #C9973E;            /* Harvest Gold */
+  --gold-foreground: #091530;
 
   /* Dark Mode */
-  --background: #10271F;
-  --foreground: #F4EBDD;
+  --background: #091530;
+  --foreground: #F6F1E7;
 
-  --card: #183B2E;
-  --card-foreground: #F4EBDD;
+  --card: #122652;
+  --card-foreground: #F6F1E7;
 
-  --popover: #183B2E;
-  --popover-foreground: #F4EBDD;
+  --popover: #122652;
+  --popover-foreground: #F6F1E7;
 
-  --primary: #B78A50;
-  --primary-foreground: #10271F;
+  --primary: #C9973E;
+  --primary-foreground: #091530;
 
-  --secondary: #493024;
-  --secondary-foreground: #F4EBDD;
+  --secondary: #4A3022;
+  --secondary-foreground: #F6F1E7;
 
-  --muted: #24483A;
-  --muted-foreground: #D5C3A6;
+  --muted: #1A336B;
+  --muted-foreground: #D2DCEB;
 
-  --accent: #B78A50;
-  --accent-foreground: #10271F;
+  --accent: #C9973E;
+  --accent-foreground: #091530;
 
   --destructive: #D45A50;
   --destructive-foreground: #FFFFFF;
 
-  --border: rgba(244, 235, 221, 0.14);
-  --input: rgba(244, 235, 221, 0.18);
-  --ring: #B78A50;
+  --border: rgba(246, 241, 231, 0.14);
+  --input: rgba(246, 241, 231, 0.18);
+  --ring: #C9973E;
 
   /* Dark Mode Gradients */
   --gradient-hero: linear-gradient(
     90deg,
-    #10271F 0%,
-    #183B2E 36%,
-    rgba(24, 59, 46, 0.80) 44%,
+    #091530 0%,
+    #122652 36%,
+    rgba(18, 38, 82, 0.80) 44%,
     transparent 56%
   );
 
   --gradient-estate: linear-gradient(
     135deg,
-    #10271F 0%,
-    #183B2E 60%,
-    #493024 100%
+    #091530 0%,
+    #122652 60%,
+    #4A3022 100%
   );
 
   --gradient-gold: linear-gradient(
     135deg,
-    #B78A50 0%,
-    #D5AD70 100%
+    #C9973E 0%,
+    #E5BC6E 100%
   );
 
   /* Dark Mode Shadows */
-  --shadow-luxe: 0 10px 40px -10px rgba(0, 0, 0, 0.35);
-  --shadow-gold: 0 4px 20px rgba(183, 138, 80, 0.18);
+  --shadow-luxe: 0 10px 40px -10px rgba(0, 0, 0, 0.40);
+  --shadow-gold: 0 4px 20px rgba(201, 151, 62, 0.20);
 }
 
 /* ============================================================================

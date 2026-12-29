@@ -152,7 +152,7 @@ export interface Order {
   shippingFee: number;
   couponCode?: string | undefined;
   total: number;
-  status: "Order Confirmed" | "Roasting & Packing" | "Dispatched from Chikmagalur" | "Out for Delivery" | "Delivered";
+  status: "Order Confirmed" | "Roasting & Packing" | "Dispatched from Bangalore" | "Out for Delivery" | "Delivered";
   trackingNumber?: string | undefined;
   courierPartner?: string | undefined;
   estimatedDeliveryDate: string;

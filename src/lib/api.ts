@@ -11,10 +11,10 @@ import { PRODUCTS } from "@/data/products";
 import { FALLBACK_OUTLETS, SEEDED_REVIEWS } from "@/data/brandContent";
 
 const API_BASE = (import.meta.env["VITE_API_BASE_URL"] as string) || "http://localhost:5050/api";
-const LOCAL_INQUIRIES_KEY = "bymoor_inquiries_v1";
-const LOCAL_REVIEWS_KEY = "bymoor_reviews_v1";
-const LOCAL_CUSTOM_PRODUCTS_KEY = "bymoor_custom_products_v1";
-const ADMIN_SESSION_STORAGE_KEY = "bymoor_admin_session_v2";
+const LOCAL_INQUIRIES_KEY = "brewandbunch_inquiries_v1";
+const LOCAL_REVIEWS_KEY = "brewandbunch_reviews_v1";
+const LOCAL_CUSTOM_PRODUCTS_KEY = "brewandbunch_custom_products_v1";
+const ADMIN_SESSION_STORAGE_KEY = "brewandbunch_admin_session_v2";
 
 function getAdminAuthHeaders(): Record<string, string> {
   if (typeof window === "undefined") return {};
@@ -119,7 +119,7 @@ function mapBackendProduct(raw: BackendProductDto): Product {
     bodyScore: staticMatch?.bodyScore ?? 4,
     acidityScore: staticMatch?.acidityScore ?? 3,
     elevation: raw.elevation ?? staticMatch?.elevation ?? "4,200 ft",
-    origin: raw.origin ?? staticMatch?.origin ?? "Chikmagalur, Karnataka",
+    origin: raw.origin ?? staticMatch?.origin ?? "Bangalore & Chikmagalur, Karnataka",
     blendRatio: raw.blendRatio ?? staticMatch?.blendRatio ?? "80:20",
     variants: (() => {
       const baseVariants =
@@ -130,7 +130,7 @@ function mapBackendProduct(raw: BackendProductDto): Product {
           : staticMatch?.variants ?? [{ weight: "250 g", price: 249, mrp: 299 }];
 
       if (
-        raw.slug === "bymoor-royal-reserve-filter-coffee" &&
+        raw.slug === "brew-bunch-estate-aroma-80-20" &&
         !baseVariants.some((v) => v.weight.toLowerCase().includes("trial"))
       ) {
         baseVariants.push({ weight: "20 g Trial", price: 10, mrp: 20 });
@@ -624,7 +624,7 @@ export interface BackendOrderSummary {
 const VALID_ORDER_STATUSES: Order["status"][] = [
   "Order Confirmed",
   "Roasting & Packing",
-  "Dispatched from Chikmagalur",
+  "Dispatched from Bangalore",
   "Out for Delivery",
   "Delivered",
 ];
@@ -637,7 +637,7 @@ export function mapBackendOrderToOrder(raw: BackendOrderSummary): Order {
     pincode: "",
     flatHouse: "",
     streetArea: "",
-    city: "Chikkamagaluru",
+    city: "Bengaluru",
     state: "Karnataka",
     addressType: "home",
   };
@@ -754,8 +754,8 @@ export async function dispatchOrderOnApi(
       body: JSON.stringify({
         courierPartner: payload.courierPartner,
         trackingNumber: payload.trackingNumber,
-        targetStatus: payload.targetStatus ?? "Dispatched from Chikmagalur",
-        frontendBaseUrl: typeof window !== "undefined" ? window.location.origin : "https://bymoorcoffee.com",
+        targetStatus: payload.targetStatus ?? "Dispatched from Bangalore",
+        frontendBaseUrl: typeof window !== "undefined" ? window.location.origin : "https://brewandbunch.com",
       }),
     });
     const data = (await res.json().catch(() => ({}))) as {
@@ -879,7 +879,7 @@ export async function subscribeNewsletterToApi(email: string): Promise<InquiryIt
     email,
     phone: "-",
     planOrVolume: "FIRSTSIP (15% OFF)",
-    message: "Subscribed via Bymoor footer newsletter",
+    message: "Subscribed via Brew and Bunch footer newsletter",
   });
 }
 
@@ -971,15 +971,15 @@ export async function verifyAdminCredentialsOnApi(
     }
     return {
       authorized: true,
-      adminName: data.adminName ?? "Bymoor Store Admin",
+      adminName: data.adminName ?? "Brew and Bunch Admin",
       email: data.email ?? cleanEmail,
       ...(data.token ? { token: data.token } : {}),
     };
   } catch {
     const ok =
-      cleanEmail === "admin@bymoorcoffee.com" && cleanPassword === "BymoorAdmin@2026";
+      cleanEmail === "admin@brewandbunch.com" && cleanPassword === "BrewBunchAdmin@2026";
     return ok
-      ? { authorized: true, adminName: "Bymoor Store Admin", email: cleanEmail }
+      ? { authorized: true, adminName: "Brew and Bunch Admin", email: cleanEmail }
       : { authorized: false, message: "Invalid admin credentials." };
   }
 }

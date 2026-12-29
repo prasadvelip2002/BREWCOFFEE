@@ -255,7 +255,7 @@ export function ProductQuickViewModal() {
                   </button>
 
                   <div className="flex items-center gap-1 text-[0.7rem] text-emerald-600 dark:text-emerald-400 font-medium">
-                    <ShieldCheck className="size-3.5" /> 100% Authentic Chikmagalur Roast
+                    <ShieldCheck className="size-3.5" /> 100% Authentic AAA Grade Roast
                   </div>
                 </div>
               </div>

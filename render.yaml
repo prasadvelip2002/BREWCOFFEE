@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: bymoor-coffee-api
+    name: brew-coffee-api
     runtime: docker
     rootDir: backend
     dockerfilePath: ./Dockerfile

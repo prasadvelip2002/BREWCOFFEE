@@ -54,7 +54,7 @@ export function WishlistDrawer() {
                 </div>
                 <h3 className="font-display text-xl">Your wishlist is empty</h3>
                 <p className="text-sm text-muted-foreground max-w-xs mx-auto">
-                  Explore our Chikmagalur single estate coffees and tap the heart icon to save your favorites!
+                  Explore Brew and Bunch filter coffee blends and tap the heart icon to save your favorites!
                 </p>
               </div>
             ) : (

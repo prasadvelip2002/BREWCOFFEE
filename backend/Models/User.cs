@@ -2,7 +2,7 @@ using System;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace BymoorCoffee.Api.Models
+namespace BrewCoffee.Api.Models
 {
     [Table("users")]
     public class User

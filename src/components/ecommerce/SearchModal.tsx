@@ -63,7 +63,7 @@ export function SearchModal() {
             <input
               ref={inputRef}
               type="text"
-              placeholder="Search Chikmagalur coffees, roast, tasting notes..."
+              placeholder="Search Estate Aroma, Classic 70:30, Iyer, Dip Bags..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               className="flex-1 bg-transparent px-4 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
@@ -93,12 +93,12 @@ export function SearchModal() {
                 </span>
                 <div className="flex flex-wrap gap-2">
                   {[
-                    "80:20 Filter Coffee",
+                    "Estate Aroma 80:20",
+                    "Classic 70:30",
+                    "Iyer Blend",
+                    "Black Coffee Dip Bags",
                     "100% Pure Arabica",
-                    "Mysore Nuggets Extra Bold",
-                    "Dark Roast",
                     "Brass Filter Combo",
-                    "Single Estate",
                   ].map((tag) => (
                     <button
                       key={tag}
@@ -152,7 +152,7 @@ export function SearchModal() {
                 <Coffee className="size-10 text-muted-foreground mx-auto stroke-1" />
                 <h4 className="font-display text-base">No coffees found</h4>
                 <p className="text-xs text-muted-foreground">
-                  Try searching for "Arabica", "Filter", "80:20", or "Nuggets"
+                  Try searching for "Estate Aroma", "Classic", "Iyer", or "Dip Bag"
                 </p>
               </div>
             ) : (

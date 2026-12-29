@@ -4,13 +4,13 @@ import { useShop } from "@/context/ShopContext";
 import { PRODUCTS } from "@/data/products";
 import { fetchProductsFromApi } from "@/lib/api";
 import type { Product, GrindType } from "@/types/ecommerce";
-import bymoorPouchStudio from "@/assets/customer/bymoor-pouch-studio.jpg";
-import bymoorPairStudio from "@/assets/products/bymoor-pair-studio.jpg";
-import bymoorTrioStudio from "@/assets/products/bymoor-trio-studio.jpg";
+import estateAromaHills from "@/assets/customer/estate-aroma-hills.jpg";
+import brewBunchClassicStudio from "@/assets/products/brew-bunch-classic-studio.jpg";
+import brewBunchDipBags from "@/assets/products/brew-bunch-dip-bags.jpg";
+import brewBunchTrioStudio from "@/assets/products/brew-bunch-trio-studio.jpg";
 import instantJarStudio from "@/assets/products/instant-jar-studio.jpg";
-import coldBrewStudio from "@/assets/products/cold-brew-studio.jpg";
 import brassFilterStudio from "@/assets/products/brass-filter-studio.jpg";
-import { Reveal } from "@/components/bymoor/Reveal";
+import { Reveal } from "@/components/BrewCoffee/Reveal";
 import {
   Heart,
   ShoppingBag,
@@ -39,11 +39,11 @@ const CATEGORY_TABS: Array<{
   subtitle: string;
   image: string;
 }> = [
-  { id: "all", title: "All Blends", subtitle: "Complete Range", image: bymoorTrioStudio },
-  { id: "signature", title: "Filter", subtitle: "Coffee", image: bymoorPouchStudio },
-  { id: "pure-arabica", title: "Pure Arabica", subtitle: "Estate", image: bymoorPairStudio },
+  { id: "all", title: "All Blends", subtitle: "Complete Range", image: brewBunchTrioStudio },
+  { id: "signature", title: "Filter", subtitle: "Coffee", image: brewBunchClassicStudio },
+  { id: "pure-arabica", title: "Estate Aroma", subtitle: "AAA Seeds", image: estateAromaHills },
   { id: "instant", title: "Instant", subtitle: "Coffee", image: instantJarStudio },
-  { id: "cold-brew", title: "Cold", subtitle: "Coffee", image: coldBrewStudio },
+  { id: "cold-brew", title: "Dip", subtitle: "Bags", image: brewBunchDipBags },
   { id: "combos", title: "Brass", subtitle: "& Combos", image: brassFilterStudio },
 ];
 

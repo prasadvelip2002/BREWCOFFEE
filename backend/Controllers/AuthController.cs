@@ -4,12 +4,12 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
-using BymoorCoffee.Api.Data;
-using BymoorCoffee.Api.Dtos;
-using BymoorCoffee.Api.Models;
-using BymoorCoffee.Api.Services;
+using BrewCoffee.Api.Data;
+using BrewCoffee.Api.Dtos;
+using BrewCoffee.Api.Models;
+using BrewCoffee.Api.Services;
 
-namespace BymoorCoffee.Api.Controllers
+namespace BrewCoffee.Api.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
@@ -42,14 +42,14 @@ namespace BymoorCoffee.Api.Controllers
         [HttpPost("admin-verify")]
         public IActionResult VerifyAdminCredentials([FromBody] AdminVerifyRequest req)
         {
-            var expectedEmail = (_config["Admin:Email"] ?? "admin@bymoorcoffee.com").Trim().ToLowerInvariant();
-            var expectedPassword = _config["Admin:Password"] ?? "BymoorAdmin@2026";
+            var expectedEmail = (_config["Admin:Email"] ?? "admin@brewandbunch.com").Trim().ToLowerInvariant();
+            var expectedPassword = _config["Admin:Password"] ?? "BrewBunchAdmin@2026";
             var emailMatch = !string.IsNullOrWhiteSpace(req.Email) && req.Email.Trim().ToLowerInvariant() == expectedEmail;
             var passwordMatch = !string.IsNullOrWhiteSpace(req.Password) && req.Password.Trim() == expectedPassword;
 
             if (emailMatch && passwordMatch)
             {
-                var adminName = "Bymoor Store Admin";
+                var adminName = "Brew and Bunch Store Admin";
                 var token = _adminAuth.IssueToken(expectedEmail, adminName);
                 return Ok(new
                 {
@@ -106,7 +106,7 @@ namespace BymoorCoffee.Api.Controllers
                 email = user.Email,
                 phone = user.Phone,
                 role = user.Role,
-                token = $"bymoor_{user.Id}_{DateTimeOffset.UtcNow.ToUnixTimeSeconds()}"
+                token = $"brewandbunch_{user.Id}_{DateTimeOffset.UtcNow.ToUnixTimeSeconds()}"
             });
         }
 

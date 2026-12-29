@@ -22,12 +22,12 @@ export function OrderSuccessModal() {
   };
 
   const whatsappMessage = encodeURIComponent(
-    `Hello Bymoor Coffee! I have placed an order.\n\nOrder Number: ${activeOrder.orderNumber}\nAmount: ₹${activeOrder.total} (${activeOrder.paymentMethod.toUpperCase()})\nItems:\n${activeOrder.items
+    `Hello Brew and Bunch! I have placed an order.\n\nOrder Number: ${activeOrder.orderNumber}\nAmount: ₹${activeOrder.total} (${activeOrder.paymentMethod.toUpperCase()})\nItems:\n${activeOrder.items
       .map((i) => `• ${i.name} (${i.weight}, ${i.grind}) x ${i.quantity}`)
       .join("\n")}\n\nDeliver to: ${activeOrder.shippingAddress.fullName}, ${activeOrder.shippingAddress.city} - ${activeOrder.shippingAddress.pincode}.\nPlease share dispatch updates!`
   );
 
-  const whatsappUrl = `https://wa.me/919108553083?text=${whatsappMessage}`;
+  const whatsappUrl = `https://wa.me/919739691331?text=${whatsappMessage}`;
 
   const statusLower = activeOrder.status.toLowerCase();
   const activeStepIdx = statusLower.includes("delivered")
@@ -205,7 +205,7 @@ export function OrderSuccessModal() {
                     {activeOrder.paymentMethod === "razorpay"
                       ? "Razorpay Online Gateway"
                       : activeOrder.paymentMethod === "razorpay_link"
-                      ? "Bymoor Verified UPI Link"
+                      ? "Brew and Bunch Verified UPI Link"
                       : "Cash on Delivery"}
                   </strong>
                   {activeOrder.razorpayPaymentId && (
@@ -227,7 +227,7 @@ export function OrderSuccessModal() {
                     rel="noreferrer"
                     className="text-primary underline font-semibold hover:opacity-80"
                   >
-                    Open Bymoor UPI Link ↗
+                    Open Brew and Bunch UPI Link ↗
                   </a>
                 </div>
               )}

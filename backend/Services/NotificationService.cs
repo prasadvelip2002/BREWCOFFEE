@@ -3,9 +3,9 @@ using System.Net;
 using System.Net.Mail;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Configuration;
-using BymoorCoffee.Api.Models;
+using BrewCoffee.Api.Models;
 
-namespace BymoorCoffee.Api.Services
+namespace BrewCoffee.Api.Services
 {
     public interface INotificationService
     {
@@ -29,7 +29,7 @@ namespace BymoorCoffee.Api.Services
             _port = int.TryParse(config["Smtp:Port"], out var p) ? p : 587;
             _user = config["Smtp:User"];
             _pass = config["Smtp:Pass"];
-            _from = config["Smtp:From"] ?? "orders@bymoorcoffee.com";
+            _from = config["Smtp:From"] ?? "orders@brewandbunch.com";
         }
 
         public bool IsEmailConfigured =>
@@ -40,12 +40,12 @@ namespace BymoorCoffee.Api.Services
         public Task SendOrderConfirmationAsync(Order order)
         {
             if (string.IsNullOrWhiteSpace(order.CustomerEmail)) return Task.CompletedTask;
-            var subject = $"Bymoor Coffee Order Confirmed: #{order.OrderNumber}";
+            var subject = $"Brew and Bunch Order Confirmed: #{order.OrderNumber}";
             var body =
                 $"Namaskara {order.CustomerName},\n\n" +
                 $"Thank you for your order #{order.OrderNumber} totaling ₹{order.Total:N0} ({order.PaymentMethod.ToUpperInvariant()}).\n" +
                 $"Status: {order.OrderStatus}\nEstimated Delivery: {order.EstimatedDeliveryDate}\n\n" +
-                "Freshly roasted in Chikmagalur estates.\n— Team Bymoor Coffee";
+                "Sip the brew, taste the bunch!\n— Team Brew and Bunch";
             return SendEmailInternalAsync(order.CustomerEmail, subject, body);
         }
 
@@ -58,18 +58,18 @@ namespace BymoorCoffee.Api.Services
                 : $"\nCourier: {order.CourierPartner ?? "Express Partner"} · Tracking: {order.TrackingNumber}";
             var body =
                 $"Namaskara {order.CustomerName},\n\n" +
-                $"Your Bymoor Coffee order #{order.OrderNumber} is now: {order.OrderStatus}.{trackingNote}\n" +
-                $"Estimated Delivery: {order.EstimatedDeliveryDate}\n\n— Team Bymoor Coffee";
+                $"Your Brew and Bunch order #{order.OrderNumber} is now: {order.OrderStatus}.{trackingNote}\n" +
+                $"Estimated Delivery: {order.EstimatedDeliveryDate}\n\n— Team Brew and Bunch";
             return SendEmailInternalAsync(order.CustomerEmail, subject, body);
         }
 
         public Task SendPasswordResetCodeAsync(string email, string name, string code)
         {
-            var subject = "Bymoor Coffee — Password Reset Verification Code";
+            var subject = "Brew and Bunch — Password Reset Verification Code";
             var body =
                 $"Namaskara {name},\n\n" +
                 $"Your 6-digit password reset code is: {code}\n" +
-                "This code expires in 15 minutes. If you did not request this, you can safely ignore this email.\n\n— Team Bymoor Coffee";
+                "This code expires in 15 minutes. If you did not request this, you can safely ignore this email.\n\n— Team Brew and Bunch";
             return SendEmailInternalAsync(email, subject, body);
         }
 

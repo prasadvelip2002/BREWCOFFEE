@@ -1,12 +1,12 @@
-# Bymoor Coffee — Developer Onboarding Guide
+# Brew and Bunch (BrewCoffee) — Developer Onboarding Guide
 
-Welcome to the **Bymoor Coffee (Chikkamagaluru)** project! This document gives you a complete overview of the **project goal**, **tech stack**, **architecture**, and **how to run it locally**.
+Welcome to the **Brew and Bunch** project! This document gives you a complete overview of the **project goal**, **tech stack**, **architecture**, and **how to run it locally**.
 
 ---
 
 ## 1. Project Goal
 
-**Bymoor Coffee** is a full-stack **D2C E-Commerce Website & Operations Application** for an authentic South Indian filter coffee brand from **Chikkamagaluru, Karnataka**.
+**Brew and Bunch** is a full-stack **D2C E-Commerce Website & Operations Application** for a South Indian filter coffee brand offering Estate Aroma (80:20), Classic (70:30), Iyer Blend, and Black Coffee Dip Bags with Same-Day Delivery in Bangalore.
 
 It combines three proven business models into one unified platform:
 1. **D2C E-Commerce Storefront (inspired by `levista.in`):**
@@ -41,7 +41,7 @@ It combines three proven business models into one unified platform:
 | :--- | :--- |
 | **C# / .NET 10 (ASP.NET Core Web API)** | REST API (`backend/`) serving products, orders, payments, reviews, outlets, and inquiries |
 | **Entity Framework Core 10 + Npgsql** | ORM and PostgreSQL database driver |
-| **PostgreSQL** | Primary relational database (`bymoor_coffee`) |
+| **PostgreSQL** | Primary relational database (`brew_and_bunch`) |
 | **BCrypt.Net-Next** | Password hashing for customer accounts |
 | **Razorpay (.NET & Checkout JS)** | Order creation, HMAC SHA256 signature verification, and UPI/Card checkout |
 
@@ -54,7 +54,7 @@ ChikkamangaluruCoffeE-Commerce/
 ├── src/
 │   ├── routes/                 # File-based pages (/, /shop, /products/$slug, /recipes, /franchise, /wholesale, /orders, /admin, /policies)
 │   ├── components/
-│   │   ├── bymoor/             # Layout shell, SiteNav, Hero carousel, sections, Footer
+│   │   ├── BrewCoffee/         # Layout shell, SiteNav, Hero carousel, sections, Footer
 │   │   ├── ecommerce/          # ProductsSection, CartDrawer, CheckoutModal, AuthModal, SearchModal
 │   │   └── ui/                 # Reusable Radix/shadcn UI primitives
 │   ├── context/ShopContext.tsx # Global cart, wishlist, orders, user & theme state
@@ -77,7 +77,7 @@ ChikkamangaluruCoffeE-Commerce/
 ### Prerequisites
 * **Node.js 20+** (or **Bun**)
 * **.NET 10 SDK**
-* **PostgreSQL** running on `localhost:5432` (database: `bymoor_coffee`)
+* **PostgreSQL** running on `localhost:5432` (database: `brew_and_bunch`)
 
 ### 1. Start the Backend API (Port `5050`)
 ```bash

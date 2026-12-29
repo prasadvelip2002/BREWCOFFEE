@@ -7,9 +7,9 @@ using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Configuration;
-using BymoorCoffee.Api.Models;
+using BrewCoffee.Api.Models;
 
-namespace BymoorCoffee.Api.Services
+namespace BrewCoffee.Api.Services
 {
     public record ShipmentBookingResult(
         bool CourierAutoBooked,
@@ -52,7 +52,7 @@ namespace BymoorCoffee.Api.Services
         {
             var awb = trackingNumber?.Trim();
             var fallbackBase = string.IsNullOrWhiteSpace(frontendBaseUrl)
-                ? "https://bymoorcoffee.com"
+                ? "https://brewandbunch.com"
                 : frontendBaseUrl.TrimEnd('/');
 
             if (string.IsNullOrWhiteSpace(awb))
@@ -150,7 +150,7 @@ namespace BymoorCoffee.Api.Services
                     billing_pincode = addr.Pincode,
                     billing_state = addr.State,
                     billing_country = "India",
-                    billing_email = string.IsNullOrWhiteSpace(order.CustomerEmail) ? "orders@bymoorcoffee.com" : order.CustomerEmail,
+                    billing_email = string.IsNullOrWhiteSpace(order.CustomerEmail) ? "orders@brewandbunch.com" : order.CustomerEmail,
                     billing_phone = order.CustomerPhone.Length >= 10 ? order.CustomerPhone[^10..] : order.CustomerPhone,
                     shipping_is_billing = true,
                     order_items = order.Items.Select(i => new
@@ -212,7 +212,7 @@ namespace BymoorCoffee.Api.Services
                 {
                     pickup_location = new
                     {
-                        name = _config["Shipping:DelhiveryPickupLocation"] ?? "Bymoor Chikmagalur Roastery"
+                        name = _config["Shipping:DelhiveryPickupLocation"] ?? "Brew and Bunch Bangalore Hub"
                     },
                     shipments = new[]
                     {
@@ -302,7 +302,7 @@ namespace BymoorCoffee.Api.Services
 
             var messageText =
                 $"Namaskara {order.CustomerName}! ☕\n\n" +
-                $"Your Bymoor Coffee order *#{order.OrderNumber}* (₹{order.Total:N0}) has been *{order.OrderStatus}* from Chikmagalur!" +
+                $"Your Brew and Bunch order *#{order.OrderNumber}* (₹{order.Total:N0}) has been *{order.OrderStatus}*!" +
                 courierLine +
                 awbLine +
                 $"\nEstimated Delivery: {order.EstimatedDeliveryDate}" +

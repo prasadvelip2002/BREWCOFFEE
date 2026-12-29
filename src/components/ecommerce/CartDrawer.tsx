@@ -136,7 +136,7 @@ export function CartDrawer() {
                 </div>
                 <h3 className="font-display text-xl">Your cart is empty</h3>
                 <p className="text-sm text-muted-foreground max-w-xs mx-auto">
-                  Bring the authentic aroma of Chikmagalur to your home. Explore our master-roasted filter coffees.
+                  Bring the rich aroma of Brew and Bunch to your home. Explore our AAA grade filter coffee powders.
                 </p>
                 <button
                   onClick={() => setIsCartOpen(false)}

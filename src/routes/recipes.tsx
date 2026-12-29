@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { PageShell } from "@/components/bymoor/PageShell";
+import { PageShell } from "@/components/BrewCoffee/PageShell";
 import {
   BREW_RECIPES,
   BLEND_RATIO_GUIDE,
@@ -24,11 +24,11 @@ import {
 export const Route = createFileRoute("/recipes")({
   head: () => ({
     meta: [
-      { title: "Blogs, Coffee History & Brewing Recipes | Bymoor Coffee" },
+      { title: "Blogs, Coffee Guides & Brewing Recipes | Brew and Bunch" },
       {
         name: "description",
         content:
-          "Read Chikkamagaluru coffee history, South Indian filter coffee guides, coffee-to-chicory ratio comparisons, and home brewing recipes.",
+          "Read Brew and Bunch coffee stories, South Indian filter coffee guides, 80:20 vs 70:30 ratio comparisons, Black Coffee Dip Bag tips, and home recipes.",
       },
     ],
   }),
@@ -61,8 +61,8 @@ const COFFEE_TIMELINE = [
   },
   {
     era: "Today",
-    title: "Bymoor Fresh-Roasted Dispatch",
-    text: "Small-batch roasted in Chikkamagaluru and nitrogen-sealed for 24-hour pan-India delivery.",
+    title: "Brew and Bunch Fresh Dispatch",
+    text: "Small-batch AAA grade filter coffee roasted and delivered same-day across Bangalore and within 24 hours pan-India.",
   },
 ];
 
@@ -87,10 +87,10 @@ function RecipesPage() {
             <BookOpen className="size-3.5" /> BLOGS &amp; BREWING GUIDES
           </span>
           <h1 className="mt-3 font-display text-3xl sm:text-5xl font-bold">
-            Our Blogs &amp; Chikkamagaluru Coffee Stories
+            Our Blogs &amp; Filter Coffee Guides
           </h1>
           <p className="mt-3 max-w-2xl mx-auto text-xs sm:text-base text-white/80">
-            Explore the 350-year history of Indian coffee in Chikkamagaluru, master traditional brass filter decoctions, and discover café-style home recipes.
+            Explore why AAA grade seeds matter, compare Estate Aroma 80:20 vs Classic 70:30 vs Iyer, master brass filter decoctions, and brew 3-minute Black Coffee Dip Bags.
           </p>
         </div>
       </section>

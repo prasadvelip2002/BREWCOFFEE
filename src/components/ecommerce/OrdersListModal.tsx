@@ -75,7 +75,7 @@ export function OrdersListModal({
             {isOrdersLoading && orders.length === 0 ? (
               <div className="py-12 text-center space-y-3">
                 <RefreshCw className="size-8 mx-auto animate-spin text-accent" />
-                <p className="text-xs text-muted-foreground">Fetching your orders from Bymoor...</p>
+                <p className="text-xs text-muted-foreground">Fetching your orders from Brew and Bunch...</p>
               </div>
             ) : orders.length === 0 ? (
               <div className="py-12 text-center space-y-3">
@@ -84,7 +84,7 @@ export function OrdersListModal({
                 </div>
                 <h4 className="font-display text-lg">No orders yet</h4>
                 <p className="text-xs text-muted-foreground max-w-xs mx-auto">
-                  When you place an order with Bymoor Coffee, your receipt and real-time tracking will appear here.
+                  When you place an order with Brew and Bunch, your receipt and real-time tracking will appear here.
                 </p>
               </div>
             ) : (

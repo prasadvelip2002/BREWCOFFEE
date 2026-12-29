@@ -17,7 +17,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { useShop } from "@/context/ShopContext";
-import logoLight from "@/assets/customer/logo-light.jpeg";
+import brewBunchLogo from "@/assets/customer/brew-bunch-logo.jpg";
 
 const navItems = [
   { label: "Home", route: "/" as const },
@@ -28,10 +28,10 @@ const navItems = [
 ] as const;
 
 const ANNOUNCEMENTS = [
-  "Hand-Picked Shade-Grown Arabica · Chikkamagaluru, Karnataka",
-  "Free Pan-India Shipping Above ₹499 · Dispatched in 24 Hrs",
-  "Festive Offer: Flat 35% OFF + Extra 15% with code FIRSTSIP",
-  "Monthly Estate Refill Plan: Save an Extra 10% on Every Pack",
+  "Sip the Brew, Taste the Bunch · Same-Day Delivery in Bangalore",
+  "Buy 2 Packs & Get Black Coffee Dip Bags Worth ₹50 FREE!",
+  "AAA Grade Seeds · Estate Aroma 80:20, Classic 70:30 & Iyer Blends",
+  "Use code FIRSTSIP for 15% OFF · Free Shipping Above ₹499",
 ];
 
 export function SiteNav({ onOpenOrders }: { onOpenOrders?: () => void }) {
@@ -78,7 +78,7 @@ export function SiteNav({ onOpenOrders }: { onOpenOrders?: () => void }) {
 
           <div className="hidden sm:flex items-center gap-4 shrink-0 text-muted-foreground">
             <span className="hidden md:inline-flex items-center gap-1">
-              <MapPin className="size-3 text-primary dark:text-gold shrink-0" /> Chikkamagaluru
+              <MapPin className="size-3 text-primary dark:text-gold shrink-0" /> Bangalore · Same-Day Delivery
             </span>
             <span className="hidden md:inline opacity-35">•</span>
             <Link
@@ -89,11 +89,11 @@ export function SiteNav({ onOpenOrders }: { onOpenOrders?: () => void }) {
             </Link>
             <span className="hidden sm:inline opacity-35">•</span>
             <a
-              href="tel:+919108553083"
+              href="tel:+919739691331"
               className="flex items-center gap-1.5 hover:text-primary transition-colors font-medium"
             >
               <Phone className="size-3 text-primary dark:text-gold" />
-              <span>+91 91085 53083</span>
+              <span>+91 97396 91331</span>
             </a>
           </div>
         </div>
@@ -109,16 +109,16 @@ export function SiteNav({ onOpenOrders }: { onOpenOrders?: () => void }) {
           {/* Brand Logo */}
           <Link to="/" className="flex items-center gap-3 group shrink-0">
             <img
-              src={logoLight}
-              alt="Bymoor Coffee Logo"
+              src={brewBunchLogo}
+              alt="Brew and Bunch Logo"
               className="size-10 rounded-full bg-white p-0.5 object-contain ring-2 ring-gold/75 shadow-sm transition-transform group-hover:scale-105"
             />
             <span className="leading-tight">
               <span className="block font-display text-lg sm:text-xl tracking-wider text-foreground font-bold uppercase">
-                Bymoor Coffee
+                Brew and Bunch
               </span>
               <span className="block text-[0.58rem] font-semibold text-muted-foreground tracking-[0.22em] uppercase">
-                — Chikkamagaluru Estate —
+                — Sip the Brew, Taste the Bunch —
               </span>
             </span>
           </Link>
@@ -180,10 +180,15 @@ export function SiteNav({ onOpenOrders }: { onOpenOrders?: () => void }) {
             <button
               onClick={() => setIsAuthModalOpen(true)}
               aria-label="Account profile"
-              className="hidden md:flex size-9 items-center justify-center rounded-full text-foreground/80 hover:text-primary hover:bg-muted transition-colors"
+              className={`hidden md:flex h-9 items-center justify-center gap-1.5 rounded-full transition-colors ${
+                user
+                  ? "bg-muted px-3 text-xs font-semibold text-foreground hover:bg-muted/80"
+                  : "px-3 text-xs font-semibold text-foreground/85 hover:text-primary hover:bg-muted"
+              }`}
               title={user ? `Signed in as ${user.name}` : "Sign In"}
             >
-              <User className="size-4" />
+              <User className="size-4 shrink-0" />
+              <span>{user ? user.name.split(" ")[0] : "Sign In"}</span>
             </button>
 
             <button

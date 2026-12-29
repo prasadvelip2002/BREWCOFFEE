@@ -6,7 +6,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
 using Razorpay.Api;
 
-namespace BymoorCoffee.Api.Services
+namespace BrewCoffee.Api.Services
 {
     public interface IRazorpayService
     {

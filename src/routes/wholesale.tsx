@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { PageShell } from "@/components/bymoor/PageShell";
+import { PageShell } from "@/components/BrewCoffee/PageShell";
 import { ESTATE_INFRASTRUCTURE_STATS } from "@/data/brandContent";
 import { submitInquiryToApi } from "@/lib/api";
 import { toast } from "sonner";
@@ -9,11 +9,11 @@ import { Award, Building, Factory, Globe, Leaf, PackageCheck } from "lucide-reac
 export const Route = createFileRoute("/wholesale")({
   head: () => ({
     meta: [
-      { title: "B2B Wholesale, HORECA & Estate Coffee Supply | Bymoor Coffee" },
+      { title: "B2B Wholesale, HORECA & Café Supply | Brew and Bunch" },
       {
         name: "description",
         content:
-          "Berry-to-Cup Chikmagalur coffee supply for hotels, restaurants, cafes, corporate offices, and green bean exporters.",
+          "AAA grade filter coffee powder and dip bag supply for Bangalore cafés, hotels, corporate offices, and retailers.",
       },
     ],
   }),
@@ -77,7 +77,7 @@ function WholesalePage() {
             B2B Wholesale &amp; <span className="text-gold-gradient">HORECA Supply</span>
           </h1>
           <p className="mt-3 max-w-2xl mx-auto text-sm sm:text-base text-cream/75">
-            Direct from Chikmagalur plantations to hotels, cafes, offices, and global buyers—engineered for cup-to-cup consistency at scale.
+            Direct from AAA grade estates to Bangalore cafés, hotels, offices, and distributors—engineered for cup-to-cup consistency at scale.
           </p>
 
           <div className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4">

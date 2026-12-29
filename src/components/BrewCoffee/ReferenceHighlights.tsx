@@ -4,7 +4,7 @@ import {
   MARKETPLACE_PARTNERS,
   SHOP_CATEGORIES,
 } from "@/data/brandContent";
-import { Reveal } from "@/components/bymoor/Reveal";
+import { Reveal } from "@/components/BrewCoffee/Reveal";
 import {
   ArrowRight,
   Award,
@@ -97,10 +97,10 @@ export function BlendRatioGuide() {
               <Coffee className="size-3.5" /> South Indian Degree &amp; Filter Guide
             </span>
             <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-foreground">
-              Choose Your Signature Coffee-Chicory Ratio
+              Choose Your Signature Filter Coffee Ratio
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-              From purist 100% single-estate Arabica to velvety 60:40 temple-town degree kaapi, pick the roast ratio tailored to your morning ritual.
+              From aromatic 80:20 Estate Aroma and bold 70:30 Classic to traditional Iyer filter kaapi and 100% pure Black Coffee Dip Bags, pick the brew made for your day.
             </p>
           </div>
           <Link
@@ -156,7 +156,7 @@ export function MarketplaceBadges() {
           Also Available Across Leading Platforms
         </h3>
         <p className="mt-1.5 text-xs sm:text-sm text-muted-foreground">
-          Order direct from our Chikmagalur estate for the Festive 35% OFF &amp; fresh-roast guarantee, or find Bymoor packs on:
+          Order direct for Same-Day Delivery in Bangalore &amp; complimentary Dip Bag offers, or find Brew and Bunch packs on:
         </p>
 
         <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
@@ -203,10 +203,10 @@ export function PartnerShowcaseBanner() {
                 <Store className="size-3.5" /> Franchise &amp; Outlets
               </span>
               <h3 className="mt-3 font-display text-3xl font-bold">
-                Own a Bymoor Degree Kaapi Cafe
+                Own a Brew and Bunch Kaapi Café
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-cream/75">
-                Partner with an authentic Chikmagalur filter coffee brand. Low-capex Kiosk, Express Cafe, and Flagship Lounge models with complete training and zero-compromise estate supply.
+                Partner with an authentic Bangalore filter coffee brand. Low-capex Kiosk, Express Café, and Flagship Lounge models with complete training and fresh AAA grade roast supply.
               </p>
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -235,7 +235,7 @@ export function PartnerShowcaseBanner() {
                 Bulk Estates, Hotels &amp; Corporate Supply
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                Direct farm-gate sourcing from Bababudangiri &amp; Mullayanagiri slopes. Custom roast profiles, 5kg/25kg bulk packs, green beans, and private-label instant or filter coffee for hospitality and exports.
+                Direct highland sourcing with AAA grade coffee seeds. Custom 80:20, 70:30, and Iyer roast profiles, 5kg/25kg bulk packs, and Black Coffee Dip Bags for cafés, offices, and hotels.
               </p>
             </div>
             <div className="mt-8 flex flex-wrap gap-3">

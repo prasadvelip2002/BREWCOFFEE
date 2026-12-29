@@ -1,14 +1,13 @@
-import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { PageShell } from "@/components/bymoor/PageShell";
+import { PageShell } from "@/components/BrewCoffee/PageShell";
 import chikmagalurEstate from "@/assets/estate/chikmagalur-misty-estate.jpg";
-import singlePack1 from "@/assets/customer/single-pack1.png";
-import logoDark from "@/assets/customer/logo-dark.jpeg";
-import logoLight from "@/assets/customer/logo-light.jpeg";
-import teamBymoor from "@/assets/customer/team-bymoor.jpeg";
-import packHills from "@/assets/customer/pack-hills.jpeg";
-import packCloseup from "@/assets/customer/pack-closeup.jpeg";
-import popupStall from "@/assets/customer/popup-stall.jpeg";
+import estateAromaHills from "@/assets/customer/estate-aroma-hills.jpg";
+import brewBunchLogo from "@/assets/customer/brew-bunch-logo.jpg";
+import brewBunchCafeStore from "@/assets/customer/brew-bunch-cafe-store.jpg";
+import brewBunchNatureBanner from "@/assets/customer/brew-bunch-nature-banner.jpg";
+import brewBunchClassicStudio from "@/assets/products/brew-bunch-classic-studio.jpg";
+import brewBunchIyerStudio from "@/assets/products/brew-bunch-iyer-studio.jpg";
+import brewBunchDipBags from "@/assets/products/brew-bunch-dip-bags.jpg";
 import {
   ArrowRight,
   Award,
@@ -18,7 +17,6 @@ import {
   HeartHandshake,
   Leaf,
   Mountain,
-  Play,
   ShoppingBag,
   Sparkles,
   Users,
@@ -27,11 +25,11 @@ import {
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Bymoor Coffee | Our Chikkamagaluru Heritage, People & Process" },
+      { title: "About Brew and Bunch | Sip the Brew, Taste the Bunch" },
       {
         name: "description",
         content:
-          "Discover Bymoor Coffee's Chikkamagaluru estate roots, our 5-step Grown-to-Crafted process, estate video showcase, and the roasters behind every cup.",
+          "Discover Brew and Bunch — Bangalore's filter coffee brand crafting Estate Aroma 80:20, Classic 70:30, Iyer Blend, and Black Coffee Dip Bags from AAA grade seeds.",
       },
     ],
   }),
@@ -41,58 +39,58 @@ export const Route = createFileRoute("/about")({
 const TIMELINE_MILESTONES = [
   {
     step: "01",
-    era: "Estate Roots",
-    title: "Bababudangiri & Mullayanagiri",
-    desc: "Sourced from high-altitude family-tended coffee gardens between 3,900 and 4,600 ft in Chikkamagaluru, Karnataka.",
+    era: "AAA Seeds",
+    title: "High-Elevation Sourcing",
+    desc: "Sourced from shade-grown Karnataka coffee gardens using uniform AAA grade seeds for pure, clean aroma.",
   },
   {
     step: "02",
-    era: "Shade Canopy",
-    title: "100% Shade-Grown Cherries",
-    desc: "Grown beneath native silver oak, pepper vines, and cardamom trees so cherries mature slowly and retain natural sweetness.",
+    era: "Signature Ratios",
+    title: "80:20, 70:30 & Iyer",
+    desc: "Crafted into three signature filter coffee ratios—Estate Aroma, Classic, and Iyer—plus 100% Pure Arabica.",
   },
   {
     step: "03",
-    era: "Craft Roasting",
-    title: "Small-Batch Precision",
-    desc: "Roasted daily in controlled batches and blended with Jamnagar chicory into 100%, 80:20, 70:30, and 60:40 recipes.",
+    era: "Dip & Sip",
+    title: "Black Coffee Dip Bags",
+    desc: "Freshly ground coffee sealed in single-serve sachets so you can enjoy real black coffee anywhere in 3 minutes.",
   },
   {
     step: "04",
-    era: "Fresh Dispatch",
-    title: "24-Hour Aroma-Lock Delivery",
-    desc: "Nitrogen-flushed pouches with one-way aroma valves shipped pan-India within 24 hours of roasting.",
+    era: "Bangalore Fast",
+    title: "Same-Day Door Delivery",
+    desc: "Freshly packed royal-navy zip pouches dispatched same-day in Bangalore and within 24 hours across India.",
   },
 ];
 
-const LEADERSHIP_AND_TEAM = [
+const BRAND_PILLARS_CARDS = [
   {
-    name: "Team Bymoor Estate Crew",
-    role: "Founders & Sourcing Partners",
-    location: "Chikkamagaluru & Bengaluru",
-    bio: "Working directly with Western Ghats growers and leading daily small-batch filter coffee production under the Bymoor crest.",
-    image: teamBymoor,
+    name: "Estate Aroma (80:20)",
+    role: "AAA Grade Seeds Flagship",
+    location: "80% Coffee + 20% Chicory",
+    bio: "Rich mountain aroma and thick golden decoction for your everyday home filter kaapi ritual.",
+    image: estateAromaHills,
   },
   {
-    name: "Live Tasting & Pop-Up Baristas",
-    role: "Community Experience Team",
-    location: "Bengaluru Events & Exhibitions",
-    bio: "Serving authentic brass davara-tumbler filter kaapi at weekend pop-ups—connecting souls and creating memories.",
-    image: popupStall,
+    name: "Classic Filter (70:30)",
+    role: "Bold Morning Wake-Up",
+    location: "70% Coffee + 30% Chicory · ₹350",
+    bio: "Designed to start your day and say bye-bye to sleep with a strong, velvety hotel-style cup.",
+    image: brewBunchClassicStudio,
   },
   {
-    name: "Chikkamagaluru Estate Craft",
-    role: "Single-Origin Quality Promise",
-    location: "Bababudangiri Ranges (4,200+ ft)",
-    bio: "Every green & gold 500g pouch is small-batch roasted and aroma-lock sealed for rich golden decoction and zero harshness.",
-    image: singlePack1,
+    name: "Iyer Heritage Blend",
+    role: "Traditional South Indian",
+    location: "Rich & Strong Filter Coffee · ₹450",
+    bio: "Crafted for brass davara-tumbler froth and nostalgic pairings with warm buns and crisp rusks.",
+    image: brewBunchIyerStudio,
   },
   {
-    name: "The Bymoor Heritage Seal",
-    role: "Pure · Premium · Timeless",
-    location: "Official Brand Emblem",
-    bio: "Rooted in warmth, togetherness, and authentic South Indian filter coffee heritage crafted for homes and cafés.",
-    image: logoDark,
+    name: "Black Coffee Dip Bags",
+    role: "Single-Serve Convenience",
+    location: "100% Pure Roasted Coffee",
+    bio: "Clean, bold black coffee in 3 minutes—no machine required, complimentary on 2-pack festive orders.",
+    image: brewBunchDipBags,
   },
 ];
 
@@ -100,152 +98,124 @@ const FIVE_STEP_PROCESS = [
   {
     step: "01",
     title: "GROWN",
-    desc: "Nurtured in mineral-rich volcanic soil at 4,200+ ft under misty Western Ghats shade canopies.",
+    desc: "Nurtured in mineral-rich highland soil under misty South Indian shade canopies.",
     icon: Leaf,
   },
   {
     step: "02",
     title: "HAND-PICKED",
-    desc: "Only peak-ripe crimson coffee cherries are selectively hand-harvested across multiple winter passes.",
+    desc: "Only peak-ripe crimson coffee cherries are selectively harvested for AAA grade quality.",
     icon: HeartHandshake,
   },
   {
     step: "03",
     title: "PROCESSED",
-    desc: "Washed in pure mountain spring water and sun-dried slowly on raised estate drying patios.",
+    desc: "Washed in pure mountain spring water and sun-dried slowly on clean estate patios.",
     icon: Mountain,
   },
   {
     step: "04",
     title: "GRADED",
-    desc: "Sorted by bean size (Plantation A & Grade AAA) and cupped for aroma, body, and clean cocoa finish.",
+    desc: "Sorted as AAA grade seeds and cupped for rich aroma, body, and clean cocoa finish.",
     icon: Award,
   },
   {
     step: "05",
     title: "CRAFTED",
-    desc: "Small-batch roasted, ground to order, and aroma-lock sealed for a soulful cup every morning.",
+    desc: "Small-batch roasted, ground fresh, and sealed in royal-blue pouches for same-day Bangalore dispatch.",
     icon: Flame,
   },
 ];
 
 function AboutPage() {
-  const [playVideo, setPlayVideo] = useState(false);
-
   return (
     <PageShell topPadding>
       {/* Hero Banner */}
       <section className="relative overflow-hidden bg-espresso py-16 sm:py-24 text-white">
         <img
           src={chikmagalurEstate}
-          alt="Bymoor Coffee misty Chikkamagaluru estate hills"
+          alt="Brew and Bunch misty coffee estate hills"
           className="absolute inset-0 size-full object-cover opacity-30"
         />
         <div className="relative mx-auto max-w-5xl px-4 sm:px-6 text-center">
           <span className="eyebrow inline-flex items-center gap-2 text-gold">
-            <Sparkles className="size-3.5" /> PURE · PREMIUM · TIMELESS
+            <Sparkles className="size-3.5" /> SIP THE BREW · TASTE THE BUNCH
           </span>
           <h1 className="mt-4 font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight">
-            A Premium Coffee Brand With Rich Chikkamagaluru Heritage
+            A Filter Coffee Brand Built to Start Your Day Right
           </h1>
           <p className="mt-4 max-w-2xl mx-auto text-sm sm:text-base text-white/85 leading-relaxed">
-            Born in the birthplace of Indian coffee. Every pouch of Bymoor carries the warmth of shade-grown hills, master small-batch roasting, and timeless South Indian hospitality.
+            Say bye-bye to sleep! Brew and Bunch crafts authentic South Indian filter coffee powders and Black Coffee Dip Bags from AAA grade seeds—delivered same-day across Bangalore.
           </p>
         </div>
       </section>
 
-      {/* Estate Story + Video Film Showcase */}
+      {/* Brand Story + Café Showcase */}
       <section className="py-14 sm:py-20 bg-background">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <div className="grid gap-10 lg:grid-cols-2 items-center">
             <div className="space-y-5">
               <span className="eyebrow text-primary">
-                CHIKKAMAGALURU: WHERE OUR STORY IS WRITTEN
+                @BREW.BUNCH · BANGALORE'S FILTER COFFEE BRAND
               </span>
               <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground leading-tight">
-                From Misty Mountain Estates to Your Morning Davara
+                Unlimited Hot Beverages, Time to Sip!
               </h2>
               <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                In the misty valleys of Chikkamagaluru—where Baba Budan planted India's very first seven coffee seeds in the 17th century—coffee is not merely a crop; it is a rhythm of life.
+                Real filter coffee should never sit stale on supermarket shelves. At Brew and Bunch, we roast AAA grade seeds in small batches and pack them in our signature royal-navy zip-lock pouches so every decoction pours rich, fragrant, and full of body.
               </p>
               <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                At Bymoor Coffee, we work hand-in-hand with local estate growers, slow-roast our beans in small batches, and seal every pack within hours so the rich, soulful aroma fills your home the moment you tear open the pouch.
+                Whether you prefer our balanced Estate Aroma (80:20), bold Classic (70:30), traditional Iyer Blend, or 3-minute Black Coffee Dip Bags, we bring café-grade filter coffee directly to your home—with Same-Day Delivery in Bangalore.
               </p>
 
               <div className="grid grid-cols-2 gap-4 pt-2">
                 <div className="rounded-2xl border border-border bg-muted p-4">
                   <p className="font-display text-2xl sm:text-3xl font-bold text-primary">
-                    4,200+ ft
+                    AAA Grade
                   </p>
                   <p className="text-xs text-muted-foreground mt-1">
-                    Western Ghats Estate Elevation
+                    Extra-Bold Selected Coffee Seeds
                   </p>
                 </div>
                 <div className="rounded-2xl border border-border bg-muted p-4">
                   <p className="font-display text-2xl sm:text-3xl font-bold text-primary">
-                    100%
+                    Same-Day
                   </p>
                   <p className="text-xs text-muted-foreground mt-1">
-                    Shade-Grown &amp; Traceable Lots
+                    Doorstep Delivery in Bangalore
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Interactive Estate & Roasting Video Showcase */}
             <div className="rounded-3xl overflow-hidden border border-border bg-card shadow-xl">
               <div className="relative aspect-video bg-espresso">
-                {playVideo ? (
-                  <video
-                    controls
-                    autoPlay
-                    playsInline
-                    poster={packHills}
-                    className="size-full object-cover"
-                  >
-                    <source
-                      src="/videos/bymoor-live.mp4"
-                      type="video/mp4"
-                    />
-                  </video>
-                ) : (
-                  <>
-                    <img
-                      src={packHills}
-                      alt="Bymoor Coffee Premium Chikkamagaluru Filter Coffee & Pop-Up Film"
-                      className="size-full object-cover"
-                    />
-                    <div className="absolute inset-0 bg-black/40 flex flex-col items-center justify-center p-6 text-center text-white">
-                      <button
-                        type="button"
-                        onClick={() => setPlayVideo(true)}
-                        aria-label="Play estate story video"
-                        className="flex size-16 sm:size-20 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-2xl border-2 border-white/40 hover:scale-110 transition-transform"
-                      >
-                        <Play className="size-7 sm:size-8 fill-white ml-1" />
-                      </button>
-                      <p className="mt-4 font-display text-lg sm:text-xl font-bold">
-                        Watch Bymoor Live Showcase
-                      </p>
-                      <p className="text-xs text-white/80 mt-1">
-                        Chikkamagaluru Filter Coffee &amp; Live Pop-Up Moments
-                      </p>
-                    </div>
-                  </>
-                )}
+                <img
+                  src={brewBunchCafeStore}
+                  alt="Brew and Bunch Estate Aroma Filter Coffee featured at café counter"
+                  className="size-full object-cover"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-espresso/95 via-espresso/60 to-transparent p-6 text-white">
+                  <p className="font-display text-lg sm:text-xl font-bold">
+                    Now Available: Estate Aroma, Classic &amp; Iyer
+                  </p>
+                  <p className="text-xs text-white/80 mt-1">
+                    Loved by filter coffee drinkers across Bengaluru &amp; beyond
+                  </p>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* A Timeline of Excellence */}
+      {/* Timeline */}
       <section className="bg-cream dark:bg-card py-14 sm:py-20 border-y border-border">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-2xl mx-auto">
-            <span className="eyebrow text-primary">A TIMELINE OF EXCELLENCE</span>
+            <span className="eyebrow text-primary">HOW WE CRAFT YOUR CUP</span>
             <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-foreground">
-              The Chikkamagaluru Connection
+              The Brew and Bunch Standard
             </h2>
           </div>
 
@@ -275,47 +245,47 @@ function AboutPage() {
         </div>
       </section>
 
-      {/* People Behind Bymoor (Leadership, Roasters & Growers) */}
+      {/* Signature Blends Showcase */}
       <section className="py-14 sm:py-20 bg-background">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-2xl mx-auto">
             <span className="eyebrow inline-flex items-center gap-1.5 text-primary">
-              <Users className="size-3.5" /> THE PEOPLE BEHIND EVERY CUP
+              <Users className="size-3.5" /> SIGNATURE RANGE
             </span>
             <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-foreground">
-              Meet Our Founders, Roasters &amp; Growers
+              Every Blend Crafted for Real Filter Kaapi Lovers
             </h2>
             <p className="mt-2 text-xs sm:text-sm text-muted-foreground">
-              Passionate coffee people dedicated to preserving authentic Chikkamagaluru craftsmanship.
+              From morning strong 70:30 to aromatic 80:20, Iyer heritage, and quick Black Dip Bags.
             </p>
           </div>
 
           <div className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            {LEADERSHIP_AND_TEAM.map((person) => (
+            {BRAND_PILLARS_CARDS.map((card) => (
               <article
-                key={person.name}
+                key={card.name}
                 className="group rounded-2xl border border-border bg-card overflow-hidden flex flex-col transition-all hover:-translate-y-1 hover:shadow-lg"
               >
                 <div className="aspect-[4/4] overflow-hidden bg-muted">
                   <img
-                    src={person.image}
-                    alt={person.name}
+                    src={card.image}
+                    alt={card.name}
                     loading="lazy"
-                    className="size-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
                 <div className="p-4 sm:p-5 flex-1 flex flex-col">
                   <h3 className="font-display text-sm sm:text-lg font-bold text-foreground">
-                    {person.name}
+                    {card.name}
                   </h3>
                   <p className="text-[0.7rem] sm:text-xs font-semibold text-primary mt-0.5">
-                    {person.role}
+                    {card.role}
                   </p>
                   <p className="text-[0.65rem] text-muted-foreground mt-0.5">
-                    {person.location}
+                    {card.location}
                   </p>
                   <p className="hidden sm:block mt-3 text-xs text-muted-foreground leading-relaxed">
-                    {person.bio}
+                    {card.bio}
                   </p>
                 </div>
               </article>
@@ -324,11 +294,11 @@ function AboutPage() {
         </div>
       </section>
 
-      {/* The 5-Step Bymoor Process (GROWN -> HAND-PICKED -> PROCESSED -> GRADED -> CRAFTED) */}
+      {/* The 5-Step Process */}
       <section className="bg-muted dark:bg-card py-14 sm:py-20 border-y border-border">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-2xl mx-auto">
-            <span className="eyebrow text-primary">THE BYMOOR PROCESS</span>
+            <span className="eyebrow text-primary">THE BREW AND BUNCH PROCESS</span>
             <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-foreground">
               From Estate Cherry to Golden Decoction
             </h2>
@@ -362,19 +332,19 @@ function AboutPage() {
         </div>
       </section>
 
-      {/* Visual Estate Gallery & Explore CTA */}
+      {/* Visual Gallery & Explore CTA */}
       <section className="py-14 sm:py-20 bg-background">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4 mb-10">
-            {[singlePack1, packHills, popupStall, teamBymoor, packCloseup, logoLight].map(
+            {[estateAromaHills, brewBunchClassicStudio, brewBunchIyerStudio, brewBunchDipBags, brewBunchNatureBanner, brewBunchLogo].map(
               (img, idx) => (
                 <div
                   key={idx}
-                  className="aspect-square overflow-hidden rounded-2xl border border-border"
+                  className="aspect-square overflow-hidden rounded-2xl border border-border bg-card"
                 >
                   <img
                     src={img}
-                    alt={`Bymoor Coffee Estate & Craft ${idx + 1}`}
+                    alt={`Brew and Bunch Showcase ${idx + 1}`}
                     loading="lazy"
                     className="size-full object-cover hover:scale-105 transition-transform duration-500"
                   />
@@ -389,10 +359,10 @@ function AboutPage() {
                 <CheckCircle2 className="size-4" /> Fresh-Roasted &amp; Ready to Brew
               </span>
               <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold">
-                Taste Chikkamagaluru in Every Morning Cup
+                Sip the Brew, Taste the Bunch Every Morning
               </h2>
               <p className="mt-1 text-xs sm:text-sm text-white/80">
-                Enjoy Flat 35% Festive OFF + Free Pan-India Shipping above ₹499.
+                Same-Day Delivery in Bangalore + Buy 2 Packs &amp; Get Black Coffee Dip Bags Free!
               </p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">

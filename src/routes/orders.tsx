@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { PageShell } from "@/components/bymoor/PageShell";
+import { PageShell } from "@/components/BrewCoffee/PageShell";
 import { useShop } from "@/context/ShopContext";
 import { PRODUCTS } from "@/data/products";
 import { getCourierTrackingUrl } from "@/lib/tracking";
@@ -21,11 +21,11 @@ import {
   RefreshCw,
   ExternalLink,
 } from "lucide-react";
-import { waLink } from "@/components/bymoor/WhatsAppFloat";
+import { waLink } from "@/components/BrewCoffee/WhatsAppFloat";
 
 export const Route = createFileRoute("/orders")({
   head: () => ({
-    meta: [{ title: "Track Orders & Shipment History | Bymoor Coffee" }],
+    meta: [{ title: "Track Orders & Shipment History | Brew and Bunch" }],
   }),
   component: OrdersPage,
 });
@@ -33,7 +33,7 @@ export const Route = createFileRoute("/orders")({
 const ORDER_STEPS = [
   "Order Confirmed",
   "Roasting & Packing",
-  "Dispatched from Chikmagalur",
+  "Dispatched from Bangalore",
   "Delivered",
 ];
 
@@ -110,7 +110,7 @@ function OrdersPage() {
                 type="text"
                 value={lookupQuery}
                 onChange={(e) => setLookupQuery(e.target.value)}
-                placeholder="Enter Order ID (BYM-...) or Email address"
+                placeholder="Enter Order ID (BNB-...) or Email address"
                 className="w-full rounded-full border border-accent/30 bg-cream/10 py-3 pl-11 pr-4 text-sm text-cream placeholder:text-cream/45 focus:border-accent focus:outline-none"
               />
             </div>
@@ -200,7 +200,7 @@ function OrdersPage() {
               </div>
               <h2 className="font-display text-2xl font-bold">No Orders Placed Yet</h2>
               <p className="text-sm text-muted-foreground max-w-md mx-auto">
-                Explore our Chikmagalur single-origin filter blends, instant coffee, and brassware combos to place your first order.
+                Explore Estate Aroma 80:20, Classic 70:30, Iyer Blend, Black Coffee Dip Bags, and brassware combos to place your first order.
               </p>
               <Link
                 to="/shop"
@@ -318,7 +318,7 @@ function OrdersPage() {
                           View Receipt
                         </button>
                         <a
-                          href={waLink(`Hi Bymoor Coffee! Checking status for Order ${order.orderNumber}.`)}
+                          href={waLink(`Hi Brew and Bunch! Checking status for Order ${order.orderNumber}.`)}
                           target="_blank"
                           rel="noreferrer"
                           className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-4 py-2 font-semibold text-white hover:bg-emerald-700"

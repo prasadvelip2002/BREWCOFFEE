@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { PageShell } from "@/components/bymoor/PageShell";
+import { PageShell } from "@/components/BrewCoffee/PageShell";
 import { useShop } from "@/context/ShopContext";
 import { PRODUCTS } from "@/data/products";
 import {
@@ -69,7 +69,7 @@ import {
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
-    meta: [{ title: "Operations & KPI Portal | Bymoor Coffee Admin" }],
+    meta: [{ title: "Operations & KPI Portal | Brew and Bunch Admin" }],
   }),
   component: AdminDashboardPage,
 });
@@ -77,7 +77,7 @@ export const Route = createFileRoute("/admin")({
 const ORDER_STATUS_OPTIONS: Order["status"][] = [
   "Order Confirmed",
   "Roasting & Packing",
-  "Dispatched from Chikmagalur",
+  "Dispatched from Bangalore",
   "Out for Delivery",
   "Delivered",
 ];
@@ -112,7 +112,7 @@ const ROAST_OPTIONS: Product["roastLevel"][] = [
   "Dark Roast",
 ];
 
-const ADMIN_SESSION_KEY = "bymoor_admin_session_v2";
+const ADMIN_SESSION_KEY = "brewandbunch_admin_session_v2";
 const CHART_COLORS = [
   "var(--gold)",
   "var(--primary)",
@@ -148,9 +148,12 @@ function slugifyName(value: string): string {
 
 function AdminDashboardPage() {
   const { orders: localOrders, updateLocalOrderStatus } = useShop();
-  const [adminSession, setAdminSession] = useState<AdminSession | null>(() =>
-    readStoredAdminSession()
-  );
+  const [adminSession, setAdminSession] = useState<AdminSession | null>(null);
+
+  useEffect(() => {
+    const stored = readStoredAdminSession();
+    if (stored) setAdminSession(stored);
+  }, []);
 
   // Admin credential sign-in state
   const [adminEmail, setAdminEmail] = useState("");
@@ -186,7 +189,7 @@ function AdminDashboardPage() {
   const [prodDescription, setProdDescription] = useState("");
   const [prodCategory, setProdCategory] = useState<Product["category"]>("signature");
   const [prodRoast, setProdRoast] = useState<Product["roastLevel"]>("Medium-Dark Roast");
-  const [prodOrigin, setProdOrigin] = useState("Chikmagalur, Karnataka");
+  const [prodOrigin, setProdOrigin] = useState("Bengaluru, Karnataka");
   const [prodElevation, setProdElevation] = useState("4,200 ft");
   const [prodBlendRatio, setProdBlendRatio] = useState("80:20 Arabica-Chicory");
   const [prodBadge, setProdBadge] = useState("Fresh Estate Launch");
@@ -274,7 +277,7 @@ function AdminDashboardPage() {
           ? "Confirmed"
           : status === "Roasting & Packing"
             ? "Roasting"
-            : status === "Dispatched from Chikmagalur"
+            : status === "Dispatched from Bangalore"
               ? "Dispatched"
               : status === "Out for Delivery"
                 ? "Out/Transit"
@@ -335,7 +338,7 @@ function AdminDashboardPage() {
     if (res.authorized) {
       const session: AdminSession = {
         email: res.email ?? adminEmail.trim().toLowerCase(),
-        adminName: res.adminName ?? "Bymoor Store Admin",
+        adminName: res.adminName ?? "Brew and Bunch Store Admin",
         ...(res.token ? { token: res.token } : {}),
       };
       sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify(session));
@@ -354,7 +357,7 @@ function AdminDashboardPage() {
   };
 
   const handleBackendOrderStatus = async (id: string, status: string) => {
-    if (status === "Dispatched from Chikmagalur") {
+    if (status === "Dispatched from Bangalore") {
       await handleDispatchAndNotify(id, status);
       return;
     }
@@ -369,7 +372,7 @@ function AdminDashboardPage() {
     }
   };
 
-  const handleDispatchAndNotify = async (id: string, targetStatus = "Dispatched from Chikmagalur") => {
+  const handleDispatchAndNotify = async (id: string, targetStatus = "Dispatched from Bangalore") => {
     const existing = backendOrders.find((o) => o.id === id);
     const courierPartner = dispatchCourierMap[id] ?? existing?.courierPartner ?? "auto";
     const trackingNumber = (dispatchAwbMap[id] ?? existing?.trackingNumber ?? "").trim();
@@ -479,11 +482,11 @@ function AdminDashboardPage() {
       subtitle: prodSubtitle.trim() || `${prodOrigin} • Freshly Roasted`,
       description:
         prodDescription.trim() ||
-        `Small-batch ${cleanName} sourced from high-altitude Chikmagalur estates and roasted fresh to order.`,
+        `Small-batch ${cleanName} crafted by Brew and Bunch from AAA grade coffee seeds and roasted fresh to order.`,
       category: prodCategory,
       roastLevel: prodRoast,
       elevation: prodElevation.trim() || "4,200 ft",
-      origin: prodOrigin.trim() || "Chikmagalur, Karnataka",
+      origin: prodOrigin.trim() || "Bengaluru, Karnataka",
       blendRatio: prodBlendRatio.trim() || "100% Arabica",
       notes: notesList.length > 0 ? notesList : ["Rich Cocoa", "Roasted Nut"],
       availableGrinds: prodGrinds,
@@ -607,7 +610,7 @@ function AdminDashboardPage() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `bymoor-orders-${new Date().toISOString().slice(0, 10)}.csv`;
+    link.download = `brewandbunch-orders-${new Date().toISOString().slice(0, 10)}.csv`;
     link.click();
     URL.revokeObjectURL(url);
     toast.success("Orders exported to CSV!");
@@ -629,10 +632,10 @@ function AdminDashboardPage() {
                 Authorized Personnel Only
               </span>
               <h1 className="font-display text-2xl font-bold text-foreground">
-                Bymoor Admin Portal
+                Brew and Bunch Admin Portal
               </h1>
               <p className="text-xs text-muted-foreground">
-                Sign in with your dedicated Bymoor administrator credentials to track revenue KPIs,
+                Sign in with your dedicated Brew and Bunch administrator credentials to track revenue KPIs,
                 fulfill orders, and publish new coffee SKUs.
               </p>
             </div>
@@ -649,7 +652,7 @@ function AdminDashboardPage() {
                     required
                     value={adminEmail}
                     onChange={(e) => setAdminEmail(e.target.value)}
-                    placeholder="admin@bymoorcoffee.com"
+                    placeholder="admin@brewandbunch.com"
                     className="w-full rounded-xl border border-border bg-background py-3 pl-10 pr-4 text-sm focus:border-accent focus:outline-none"
                   />
                 </div>
@@ -728,7 +731,7 @@ function AdminDashboardPage() {
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <span className="eyebrow inline-flex items-center gap-1.5 text-accent">
-                <ShieldCheck className="size-3.5" /> Bymoor Operations Console
+                <ShieldCheck className="size-3.5" /> Brew and Bunch Operations Console
               </span>
               <span className="rounded-full bg-cream/10 px-2.5 py-0.5 text-[0.65rem] font-medium text-cream/85">
                 Signed in as {adminSession.email}
@@ -738,7 +741,7 @@ function AdminDashboardPage() {
               Executive KPI &amp; Store Management
             </h1>
             <p className="mt-1 text-xs sm:text-sm text-cream/75">
-              Track live revenue performance, dispatch customer orders, follow up leads, and publish new Chikmagalur blends.
+              Track live revenue performance, dispatch customer orders, follow up leads, and publish new Brew and Bunch blends.
             </p>
           </div>
 
@@ -931,7 +934,7 @@ function AdminDashboardPage() {
                       <ResponsiveContainer width="100%" height="100%">
                         <AreaChart data={kpis.revenueTrend}>
                           <defs>
-                            <linearGradient id="bymoorGoldFill" x1="0" y1="0" x2="0" y2="1">
+                            <linearGradient id="brewBunchGoldFill" x1="0" y1="0" x2="0" y2="1">
                               <stop offset="5%" stopColor="var(--gold)" stopOpacity={0.35} />
                               <stop offset="95%" stopColor="var(--gold)" stopOpacity={0.02} />
                             </linearGradient>
@@ -948,7 +951,7 @@ function AdminDashboardPage() {
                             stroke="var(--gold)"
                             strokeWidth={2.5}
                             fillOpacity={1}
-                            fill="url(#bymoorGoldFill)"
+                            fill="url(#brewBunchGoldFill)"
                           />
                         </AreaChart>
                       </ResponsiveContainer>

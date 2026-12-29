@@ -162,14 +162,14 @@ export function CheckoutModal() {
     setIsProcessing(true);
 
     if (paymentMethod === "razorpay") {
-      const tempOrderNumber = `BYM-${Date.now().toString().slice(-6)}`;
+      const tempOrderNumber = `BNB-${Date.now().toString().slice(-6)}`;
       const rzpOrder = await createRazorpayOrderOnApi(total, tempOrderNumber);
 
       await processRazorpayPayment({
         orderNumber: tempOrderNumber,
         amount: total,
         customerName: formData.fullName,
-        customerEmail: formData.email || "customer@bymoorcoffee.com",
+        customerEmail: formData.email || "orders@brewandbunch.com",
         customerPhone: formData.phone,
         razorpayOrderId: rzpOrder?.orderId,
         keyId: rzpOrder?.keyId,
@@ -251,7 +251,7 @@ export function CheckoutModal() {
               <div>
                 <h3 className="font-display text-lg font-bold">Secure Checkout</h3>
                 <p className="text-xs text-muted-foreground">
-                  Bymoor Chikmagalur Coffee pan-India fulfillment
+                  Brew and Bunch · Same-Day Bangalore &amp; Pan-India Delivery
                 </p>
               </div>
             </div>
@@ -762,7 +762,7 @@ export function CheckoutModal() {
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-sm text-foreground flex items-center gap-1.5">
                         <Smartphone className="size-4 text-accent" />
-                        Bymoor Verified UPI Payment Link
+                        Brew and Bunch Verified UPI Payment Link
                       </span>
                       <span className="rounded bg-emerald-500/10 px-2 py-0.5 text-[0.65rem] font-bold text-emerald-600 dark:text-emerald-400 uppercase">
                         KYC Verified
@@ -841,7 +841,7 @@ export function CheckoutModal() {
                     </>
                   ) : paymentMethod === "razorpay_link" ? (
                     <>
-                      <span>Pay ₹{total} via Bymoor UPI Link</span>
+                      <span>Pay ₹{total} via Brew and Bunch UPI Link</span>
                       <ExternalLink className="size-4" />
                     </>
                   ) : (

@@ -4,11 +4,11 @@ using System.Text.Json;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using BymoorCoffee.Api.Data;
-using BymoorCoffee.Api.Dtos;
-using BymoorCoffee.Api.Services;
+using BrewCoffee.Api.Data;
+using BrewCoffee.Api.Dtos;
+using BrewCoffee.Api.Services;
 
-namespace BymoorCoffee.Api.Controllers
+namespace BrewCoffee.Api.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]

@@ -1,9 +1,10 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Microsoft.EntityFrameworkCore;
-using BymoorCoffee.Api.Models;
+using BrewCoffee.Api.Models;
 
-namespace BymoorCoffee.Api.Data
+namespace BrewCoffee.Api.Data
 {
     public class AppDbContext : DbContext
     {
@@ -87,126 +88,124 @@ namespace BymoorCoffee.Api.Data
                 db.ProductReviews.AddRange(
                     new ProductReview
                     {
-                        ProductSlug = "bymoor-royal-reserve-filter-coffee",
+                        ProductSlug = "brew-bunch-estate-aroma-80-20",
                         ReviewerName = "Ananya Deshpande",
                         ReviewerCity = "Bengaluru",
                         Rating = 5,
-                        Title = "Authentic Chikmagalur aroma every morning",
-                        Comment = "The 80:20 decoction is thick, golden, and smells just like traditional Chikmagalur estate coffee. Zero bitterness even on the second press.",
+                        Title = "Authentic estate aroma and same-day Bangalore delivery!",
+                        Comment = "Ordered Estate Aroma 80:20 in the morning and received it the very same day in Indiranagar. The decoction is thick, golden, and smells heavenly.",
                         VerifiedPurchase = true
                     },
                     new ProductReview
                     {
-                        ProductSlug = "bymoor-royal-reserve-filter-coffee",
+                        ProductSlug = "brew-bunch-estate-aroma-80-20",
                         ReviewerName = "Raghavendra Kulkarni",
                         ReviewerCity = "Mysuru",
                         Rating = 5,
-                        Title = "Thick froth with brass davara set",
-                        Comment = "Switched from store brands to Bymoor Royal Reserve 500g. The aroma-lock zipper pouch keeps it fresh for weeks.",
+                        Title = "AAA Grade Seeds make a noticeable difference",
+                        Comment = "Smooth finish with zero bitterness even on the second press. The royal blue zip pouch keeps the coffee powder fresh for weeks.",
                         VerifiedPurchase = true
                     },
                     new ProductReview
                     {
-                        ProductSlug = "bymoor-estate-pure-arabica",
-                        ReviewerName = "Vikramaditya Hegde",
-                        ReviewerCity = "Mumbai",
+                        ProductSlug = "brew-bunch-classic-70-30",
+                        ReviewerName = "Karthik Subramanian",
+                        ReviewerCity = "Bengaluru",
                         Rating = 5,
-                        Title = "Clean cocoa notes for black coffee",
-                        Comment = "Brewed in a French press—super smooth, naturally sweet finish with zero chicory.",
+                        Title = "Best ₹350 Classic 70:30 filter powder",
+                        Comment = "Strong morning wake-up cup! Thick hotel-style froth with full-cream milk. Really lives up to saying bye-bye to sleep.",
                         VerifiedPurchase = true
                     },
                     new ProductReview
                     {
-                        ProductSlug = "bymoor-estate-instant-coffee",
+                        ProductSlug = "brew-bunch-black-coffee-dip-bags",
                         ReviewerName = "Sneha Nair",
-                        ReviewerCity = "Chennai",
+                        ReviewerCity = "Bengaluru",
                         Rating = 5,
-                        Title = "Best instant coffee for busy workdays",
-                        Comment = "Dissolves instantly in hot milk or cold water without losing real roasted coffee flavor.",
+                        Title = "Super convenient for office black coffee",
+                        Comment = "Got the Black Coffee Dip Bags free with my 2-pack order and immediately ordered a full box. Tastes like real brewed coffee in 3 minutes!",
                         VerifiedPurchase = true
                     }
                 );
                 db.SaveChanges();
             }
+
             if (!db.StoreOutlets.Any())
             {
                 db.StoreOutlets.AddRange(
                     new StoreOutlet
                     {
-                        Name = "Bymoor Coffee Roastery & Flagship Lounge",
+                        Name = "Brew and Bunch Flagship Roastery & Café",
                         OutletType = "Roastery Flagship",
-                        City = "Chikkamagaluru",
-                        State = "Karnataka",
-                        Address = "MG Road, Near Azad Park, Chikkamagaluru 577101",
-                        Phone = "+91 91085 53083",
-                        Hours = "7:00 AM – 9:30 PM"
-                    },
-                    new StoreOutlet
-                    {
-                        Name = "Bymoor Degree Kaapi Experience Bar",
-                        OutletType = "Experience Cafe",
                         City = "Bengaluru",
                         State = "Karnataka",
                         Address = "100 Feet Road, Indiranagar, Bengaluru 560038",
-                        Phone = "+91 96320 62109",
+                        Phone = "+91 97396 91331",
                         Hours = "6:30 AM – 10:00 PM"
                     },
                     new StoreOutlet
                     {
-                        Name = "Bymoor Heritage Filter House",
+                        Name = "Brew and Bunch Same-Day Dispatch Hub",
+                        OutletType = "Experience Cafe",
+                        City = "Bengaluru",
+                        State = "Karnataka",
+                        Address = "4th Block, Jayanagar, Bengaluru 560011",
+                        Phone = "+91 97396 91331",
+                        Hours = "7:00 AM – 9:30 PM"
+                    },
+                    new StoreOutlet
+                    {
+                        Name = "Brew and Bunch Heritage Filter House",
                         OutletType = "Experience Cafe",
                         City = "Mysuru",
                         State = "Karnataka",
                         Address = "D Devaraj Urs Road, Mysuru 570001",
-                        Phone = "+91 91085 53083",
+                        Phone = "+91 97396 91331",
                         Hours = "7:00 AM – 9:00 PM"
                     },
                     new StoreOutlet
                     {
-                        Name = "Bymoor Coastal Roasts & Stockist",
+                        Name = "Brew and Bunch Highland Sourcing Desk",
                         OutletType = "Retail Stockist",
-                        City = "Mangaluru",
+                        City = "Chikkamagaluru",
                         State = "Karnataka",
-                        Address = "Balmatta Road, Hampankatta, Mangaluru 575001",
-                        Phone = "+91 96320 62109",
-                        Hours = "8:30 AM – 8:30 PM"
+                        Address = "MG Road, Near Azad Park, Chikkamagaluru 577101",
+                        Phone = "+91 97396 91331",
+                        Hours = "7:30 AM – 8:30 PM"
                     },
                     new StoreOutlet
                     {
-                        Name = "Bymoor Mylapore Filter Counter",
+                        Name = "Brew and Bunch Mylapore Filter Counter",
                         OutletType = "Experience Cafe",
                         City = "Chennai",
                         State = "Tamil Nadu",
                         Address = "Luz Church Road, Mylapore, Chennai 600004",
-                        Phone = "+91 91085 53083",
+                        Phone = "+91 97396 91331",
                         Hours = "6:30 AM – 9:30 PM"
                     },
                     new StoreOutlet
                     {
-                        Name = "Bymoor Jubilee Roasts Partner Store",
+                        Name = "Brew and Bunch Jubilee Hills Partner Store",
                         OutletType = "Retail Stockist",
                         City = "Hyderabad",
                         State = "Telangana",
                         Address = "Road No. 36, Jubilee Hills, Hyderabad 500033",
-                        Phone = "+91 96320 62109",
+                        Phone = "+91 97396 91331",
                         Hours = "8:00 AM – 9:30 PM"
                     }
                 );
                 db.SaveChanges();
             }
 
-            var royal = db.Products.Include(p => p.Variants)
-                .FirstOrDefault(p => p.Slug == "bymoor-royal-reserve-filter-coffee");
-            if (royal != null && !royal.Variants.Any(v => v.Weight == "20 g Trial"))
+            var legacyOutlets = db.StoreOutlets
+                .Where(o => o.Phone != "+91 97396 91331")
+                .ToList();
+            if (legacyOutlets.Count > 0)
             {
-                royal.Variants.Add(new ProductVariant
+                foreach (var outlet in legacyOutlets)
                 {
-                    ProductId = royal.Id,
-                    Weight = "20 g Trial",
-                    Price = 10,
-                    Mrp = 20,
-                    Sku = "BYM-8020-20G-TRIAL"
-                });
+                    outlet.Phone = "+91 97396 91331";
+                }
                 db.SaveChanges();
             }
 
@@ -222,223 +221,224 @@ namespace BymoorCoffee.Api.Data
 
             var p1 = new Product
             {
-                Name = "Bymoor Royal Reserve Filter Coffee",
-                Slug = "bymoor-royal-reserve-filter-coffee",
-                Subtitle = "80% Arabica + 20% Chicory · The Timeless Chikmagalur Cup",
-                Description = "Our most beloved flagship blend, hand-crafted from sun-dried, shade-grown Arabica beans from the misty Bababudangiri hills of Chikmagalur. Blended with 20% high-grade roasted French chicory for an intensely aromatic, thick golden decoction with zero harshness.",
+                Name = "Brew and Bunch Estate Aroma Filter Coffee",
+                Slug = "brew-bunch-estate-aroma-80-20",
+                Subtitle = "Coffee 80% + Chicory 20% · AAA Grade Seeds",
+                Description = "Our signature royal-blue pouch blend crafted from AAA grade seeds harvested in misty highland coffee gardens. Blended at 80% coffee and 20% roasted chicory for an unmistakable estate aroma and thick golden decoction.",
                 Category = "signature",
                 RoastLevel = "Medium-Dark Roast",
-                Elevation = "3,900 - 4,400 ft",
-                Origin = "Bababudangiri Estate, Chikmagalur",
-                BlendRatio = "80% Arabica, 20% Jamnagar Chicory",
-                Notes = new List<string> { "Dark Chocolate", "Nutty Caramel", "Toasted Almond" },
+                Elevation = "4,000 - 4,500 ft",
+                Origin = "Karnataka Highlands · Roasted for Bangalore",
+                BlendRatio = "Coffee 80% + Chicory 20%",
+                Notes = new List<string> { "Dark Chocolate", "Roasted Almond", "Velvet Caramel" },
                 AvailableGrinds = defaultGrinds,
-                ImageUrl = "/assets/product-hero.jpg",
-                Badge = "Festive 35% OFF",
+                ImageUrl = "/assets/estate-aroma.jpg",
+                Badge = "AAA Grade Seeds",
                 Rating = 4.9m,
                 ReviewsCount = 248,
                 Variants = new List<ProductVariant>
                 {
-                    new() { Weight = "250 g", Price = 210, Mrp = 320, Sku = "BYM-8020-250G" },
-                    new() { Weight = "500 g", Price = 390, Mrp = 600, Sku = "BYM-8020-500G" },
-                    new() { Weight = "1 kg", Price = 740, Mrp = 1180, Sku = "BYM-8020-1KG" },
-                    new() { Weight = "20 g Trial", Price = 10, Mrp = 20, Sku = "BYM-8020-20G-TRIAL" }
+                    new() { Weight = "250 g", Price = 210, Mrp = 310, Sku = "BNB-EA-250G" },
+                    new() { Weight = "500 g", Price = 390, Mrp = 560, Sku = "BNB-EA-500G" },
+                    new() { Weight = "1 kg", Price = 740, Mrp = 1080, Sku = "BNB-EA-1KG" },
+                    new() { Weight = "20 g Trial", Price = 10, Mrp = 20, Sku = "BNB-EA-20G-TRIAL" }
                 }
             };
 
             var p2 = new Product
             {
-                Name = "Bymoor Single Estate 100% Pure Arabica",
-                Slug = "bymoor-estate-pure-arabica",
-                Subtitle = "100% Arabica · Zero Chicory · Estate Reserve",
-                Description = "Crafted for true coffee purists. Sourced exclusively from single-origin shade trees under native silver oaks in Chikmagalur. Clean, balanced, and velvety with delicate floral aromatics and a naturally sweet cocoa finish.",
-                Category = "pure-arabica",
-                RoastLevel = "Medium Roast",
-                Elevation = "4,200 - 4,600 ft",
-                Origin = "Mullayanagiri Slopes, Chikmagalur",
-                BlendRatio = "100% Plantation AAA Arabica",
-                Notes = new List<string> { "Cacao Nibs", "Ripe Plum", "Honey Sweetness" },
+                Name = "Brew and Bunch Classic Filter Coffee Powder",
+                Slug = "brew-bunch-classic-70-30",
+                Subtitle = "Coffee 70% + Chicory 30% · Rich & Strong Filter Coffee",
+                Description = "Crafted for true South Indian filter coffee lovers who want a bold morning wake-up cup and say bye-bye to sleep.",
+                Category = "signature",
+                RoastLevel = "Dark Roast",
+                Elevation = "3,800 - 4,200 ft",
+                Origin = "South India Estates · Same-Day Bangalore",
+                BlendRatio = "Coffee 70% + Chicory 30%",
+                Notes = new List<string> { "Bold Roast", "Caramelized Sugar", "Rich Aroma" },
                 AvailableGrinds = defaultGrinds,
-                ImageUrl = "/assets/bymoor-product.jpg",
-                Badge = "Pure Estate Harvest",
+                ImageUrl = "/assets/classic-7030.jpg",
+                Badge = "Bestseller · ₹350",
                 Rating = 4.9m,
-                ReviewsCount = 182,
+                ReviewsCount = 312,
                 Variants = new List<ProductVariant>
                 {
-                    new() { Weight = "250 g", Price = 260, Mrp = 390, Sku = "BYM-ARAB-250G" },
-                    new() { Weight = "500 g", Price = 480, Mrp = 740, Sku = "BYM-ARAB-500G" },
-                    new() { Weight = "1 kg", Price = 890, Mrp = 1420, Sku = "BYM-ARAB-1KG" }
+                    new() { Weight = "500 g", Price = 350, Mrp = 499, Sku = "BNB-CL-500G" },
+                    new() { Weight = "250 g", Price = 190, Mrp = 270, Sku = "BNB-CL-250G" },
+                    new() { Weight = "1 kg", Price = 660, Mrp = 950, Sku = "BNB-CL-1KG" }
                 }
             };
 
             var p3 = new Product
             {
-                Name = "Bymoor Mysore Nuggets Extra Bold (Grade AAA)",
-                Slug = "bymoor-mysore-nuggets-aaa",
-                Subtitle = "The Gold Standard of Indian Specialty Arabica",
-                Description = "Recognized worldwide as the premier specialty bean of South India. Extra bold, screen 19 beans roasted to highlight deep baker's chocolate and toasted pecan notes.",
-                Category = "specialty",
+                Name = "Brew and Bunch Iyer Filter Coffee Powder",
+                Slug = "brew-bunch-iyer-blend",
+                Subtitle = "Traditional South Indian Temple-Style Reserve",
+                Description = "Our heritage Iyer roast crafted for authentic brass-filter decoctions with deep roasted sweetness and rich body.",
+                Category = "signature",
                 RoastLevel = "Medium-Dark Roast",
-                Elevation = "4,400 ft",
-                Origin = "High Bababudan Ranges, Chikmagalur",
-                BlendRatio = "100% Hand-Sorted Nuggets Extra Bold",
-                Notes = new List<string> { "Dark Cocoa", "Spiced Maple", "Roasted Pecans" },
+                Elevation = "4,200 ft",
+                Origin = "Highland Estate Reserve, Karnataka",
+                BlendRatio = "Signature Traditional Iyer Roast",
+                Notes = new List<string> { "Toasted Cocoa", "Spiced Jaggery", "Silky Crema" },
                 AvailableGrinds = defaultGrinds,
-                ImageUrl = "/assets/gallery-roasting.jpg",
-                Badge = "Specialty Grade AAA",
+                ImageUrl = "/assets/iyer-blend.jpg",
+                Badge = "Heritage Reserve",
                 Rating = 5.0m,
-                ReviewsCount = 96,
+                ReviewsCount = 186,
                 Variants = new List<ProductVariant>
                 {
-                    new() { Weight = "250 g", Price = 290, Mrp = 440, Sku = "BYM-MNAAA-250G" },
-                    new() { Weight = "500 g", Price = 540, Mrp = 820, Sku = "BYM-MNAAA-500G" },
-                    new() { Weight = "1 kg", Price = 990, Mrp = 1590, Sku = "BYM-MNAAA-1KG" }
+                    new() { Weight = "500 g", Price = 450, Mrp = 620, Sku = "BNB-IY-500G" },
+                    new() { Weight = "250 g", Price = 240, Mrp = 340, Sku = "BNB-IY-250G" },
+                    new() { Weight = "1 kg", Price = 860, Mrp = 1190, Sku = "BNB-IY-1KG" }
                 }
             };
 
             var p4 = new Product
             {
-                Name = "Bymoor Classic Traditional 70:30",
-                Slug = "bymoor-classic-traditional-70-30",
-                Subtitle = "70% Coffee + 30% Chicory · Strong Morning Kick",
-                Description = "Crafted for lovers of the robust, thick Hotel-Style South Indian filter kaapi.",
-                Category = "signature",
-                RoastLevel = "Dark Roast",
-                Elevation = "3,800 ft",
-                Origin = "Chikmagalur Foothills",
-                BlendRatio = "70% Coffee, 30% Chicory",
-                Notes = new List<string> { "Bold Roast", "Caramelized Sugar", "Molasses" },
-                AvailableGrinds = defaultGrinds,
-                ImageUrl = "/assets/story-harvest.jpg",
-                Badge = "Strong & Bold",
-                Rating = 4.8m,
-                ReviewsCount = 134,
+                Name = "Brew and Bunch Black Coffee Dip Bags",
+                Slug = "brew-bunch-black-coffee-dip-bags",
+                Subtitle = "Single-Serve Steep Sachets · Steep in 3 Mins, Zero Machine",
+                Description = "Freshly ground 100% pure coffee sealed in convenient single-serve dip bags.",
+                Category = "cold-brew",
+                RoastLevel = "Medium Roast",
+                Elevation = "4,200 ft",
+                Origin = "Single-Origin Estate Lots",
+                BlendRatio = "100% Pure Roasted Coffee",
+                Notes = new List<string> { "Dark Cocoa", "Clean Finish", "Zero Bitterness" },
+                AvailableGrinds = new List<string> { "French Press / Cold Brew (Coarse)" },
+                ImageUrl = "/assets/dip-bags.jpg",
+                Badge = "Dip & Sip",
+                Rating = 4.9m,
+                ReviewsCount = 142,
                 Variants = new List<ProductVariant>
                 {
-                    new() { Weight = "250 g", Price = 180, Mrp = 280, Sku = "BYM-7030-250G" },
-                    new() { Weight = "500 g", Price = 330, Mrp = 520, Sku = "BYM-7030-500G" },
-                    new() { Weight = "1 kg", Price = 620, Mrp = 990, Sku = "BYM-7030-1KG" }
+                    new() { Weight = "Box of 10 Bags", Price = 199, Mrp = 280, Sku = "BNB-DIP-10" },
+                    new() { Weight = "Box of 20 Bags", Price = 375, Mrp = 520, Sku = "BNB-DIP-20" },
+                    new() { Weight = "Trial Pack (2 Bags)", Price = 50, Mrp = 80, Sku = "BNB-DIP-2" }
                 }
             };
 
             var p5 = new Product
             {
-                Name = "Bymoor Togetherness Family Mega Pack",
-                Slug = "bymoor-togetherness-family-pack",
-                Subtitle = "1 KG (2 × 500g Fresh-Sealed Zip Pouches)",
-                Description = "Our best value offering designed for daily coffee loving households.",
-                Category = "signature",
-                RoastLevel = "Medium-Dark Roast",
-                Elevation = "4,000 ft",
-                Origin = "Chikmagalur Valley",
-                BlendRatio = "80% Arabica, 20% Chicory",
-                Notes = new List<string> { "Dark Chocolate", "Smooth Cream", "Roasted Nut" },
+                Name = "Brew and Bunch 100% Pure Arabica Estate",
+                Slug = "brew-bunch-pure-arabica",
+                Subtitle = "100% Pure Arabica · Zero Chicory · Shade-Grown",
+                Description = "Crafted for coffee purists who love clean black coffee, French Press, Moka Pot, or delicate milk brews.",
+                Category = "pure-arabica",
+                RoastLevel = "Medium Roast",
+                Elevation = "4,300 - 4,600 ft",
+                Origin = "Western Ghats Shade Estates",
+                BlendRatio = "100% Pure AAA Arabica",
+                Notes = new List<string> { "Cacao Nibs", "Roasted Hazelnut", "Honey Finish" },
                 AvailableGrinds = defaultGrinds,
-                ImageUrl = "/assets/product-hero.jpg",
-                Badge = "Best Value Pack",
-                Rating = 5.0m,
-                ReviewsCount = 312,
+                ImageUrl = "/assets/trio-studio.jpg",
+                Badge = "100% Pure Coffee",
+                Rating = 4.9m,
+                ReviewsCount = 164,
                 Variants = new List<ProductVariant>
                 {
-                    new() { Weight = "1 kg (2 × 500g)", Price = 720, Mrp = 1190, Sku = "BYM-FAM-1KG" },
-                    new() { Weight = "2 kg (4 × 500g)", Price = 1390, Mrp = 2350, Sku = "BYM-FAM-2KG" }
+                    new() { Weight = "250 g", Price = 260, Mrp = 380, Sku = "BNB-ARAB-250G" },
+                    new() { Weight = "500 g", Price = 480, Mrp = 699, Sku = "BNB-ARAB-500G" },
+                    new() { Weight = "1 kg", Price = 890, Mrp = 1320, Sku = "BNB-ARAB-1KG" }
                 }
             };
 
             var p6 = new Product
             {
-                Name = "Chikmagalur Heritage Brass Filter & Dabarah Set + 500g Coffee",
-                Slug = "heritage-brass-filter-set-combo",
-                Subtitle = "Authentic Pure Brass Brewing Set + Royal Reserve 500g",
-                Description = "Heavy-gauge pure polished brass traditional South Indian drip filter, brass dabarah & tumbler + 500g Royal Reserve.",
-                Category = "combos",
+                Name = "Brew and Bunch AAA Grade Specialty Nuggets",
+                Slug = "brew-bunch-aaa-specialty-nuggets",
+                Subtitle = "Extra Bold Screen 19 Beans · Master Roaster Selection",
+                Description = "Uniform extra-bold AAA coffee seeds slow-roasted to highlight baker's chocolate and roasted pecans.",
+                Category = "specialty",
                 RoastLevel = "Medium-Dark Roast",
-                Elevation = "4,100 ft",
-                Origin = "Chikmagalur Heritage Craft",
-                BlendRatio = "Brass Kit + 80:20 Blend",
-                Notes = new List<string> { "Traditional Heritage", "Long-Lasting Heavy Brass", "Festive Gifting" },
-                AvailableGrinds = new List<string> { "South Indian Filter (Medium-Fine)", "Whole Beans" },
-                ImageUrl = "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80",
-                Badge = "Heritage Gift Box",
-                Rating = 4.9m,
-                ReviewsCount = 78,
+                Elevation = "4,400 ft",
+                Origin = "High-Altitude Karnataka Estates",
+                BlendRatio = "100% Hand-Sorted AAA Grade Seeds",
+                Notes = new List<string> { "Dark Cocoa", "Spiced Maple", "Roasted Pecans" },
+                AvailableGrinds = defaultGrinds,
+                ImageUrl = "/assets/nature-banner.jpg",
+                Badge = "Specialty Grade AAA",
+                Rating = 5.0m,
+                ReviewsCount = 96,
                 Variants = new List<ProductVariant>
                 {
-                    new() { Weight = "Kit + 500g Coffee", Price = 1290, Mrp = 1899, Sku = "BYM-BRASS-500G" },
-                    new() { Weight = "Kit + 1kg Coffee", Price = 1590, Mrp = 2399, Sku = "BYM-BRASS-1KG" }
+                    new() { Weight = "250 g", Price = 290, Mrp = 420, Sku = "BNB-AAA-250G" },
+                    new() { Weight = "500 g", Price = 540, Mrp = 790, Sku = "BNB-AAA-500G" },
+                    new() { Weight = "1 kg", Price = 990, Mrp = 1490, Sku = "BNB-AAA-1KG" }
                 }
             };
 
             var p7 = new Product
             {
-                Name = "Bymoor Degree Heritage 60:40 Filter Blend",
-                Slug = "bymoor-degree-heritage-60-40",
-                Subtitle = "60% Coffee + 40% Chicory · Velvety Smooth Temple-Town Style",
-                Description = "Balanced 60:40 roast-and-ground blend crafted for thick, syrupy decoction.",
-                Category = "signature",
+                Name = "Brew and Bunch Buy-2 Family Pack + Dip Bags",
+                Slug = "brew-bunch-trio-combo-pack",
+                Subtitle = "2 × 500g Pouches + Complimentary Black Coffee Dip Bags",
+                Description = "Includes two 500g nitrogen-flushed aroma-lock pouches (Estate Aroma 80:20 + Classic 70:30) plus complimentary Black Coffee Dip Bags worth ₹50.",
+                Category = "combos",
                 RoastLevel = "Medium-Dark Roast",
-                Elevation = "3,700 ft",
-                Origin = "Chikmagalur & Hassan Estates",
-                BlendRatio = "60% Coffee, 40% Roasted Chicory",
-                Notes = new List<string> { "Sweet Caramel", "Creamy Malt", "Warm Spice" },
+                Elevation = "4,000 ft",
+                Origin = "Karnataka Highlands · Bangalore Dispatch",
+                BlendRatio = "80:20 Estate Aroma + 70:30 Classic",
+                Notes = new List<string> { "Dark Chocolate", "Smooth Cream", "Roasted Nut" },
                 AvailableGrinds = defaultGrinds,
-                ImageUrl = "/assets/story-harvest.jpg",
-                Badge = "Degree Classic",
-                Rating = 4.8m,
-                ReviewsCount = 164,
+                ImageUrl = "/assets/trio-studio.jpg",
+                Badge = "Free Dip Bags Inside",
+                Rating = 5.0m,
+                ReviewsCount = 224,
                 Variants = new List<ProductVariant>
                 {
-                    new() { Weight = "250 g", Price = 165, Mrp = 250, Sku = "BYM-6040-250G" },
-                    new() { Weight = "500 g", Price = 299, Mrp = 470, Sku = "BYM-6040-500G" },
-                    new() { Weight = "1 kg", Price = 560, Mrp = 890, Sku = "BYM-6040-1KG" }
+                    new() { Weight = "1 kg (2 × 500g + Gift)", Price = 710, Mrp = 1099, Sku = "BNB-FAM-1KG" },
+                    new() { Weight = "2 kg (4 × 500g + Gift)", Price = 1360, Mrp = 2150, Sku = "BNB-FAM-2KG" }
                 }
             };
 
             var p8 = new Product
             {
-                Name = "Bymoor Estate Freeze-Dried Instant Coffee",
-                Slug = "bymoor-estate-instant-coffee",
-                Subtitle = "100% Pure Chikmagalur Arabica Crystals · Ready in 10 Seconds",
-                Description = "Micro-ground freeze-dried crystals crafted from shade-grown Chikmagalur Arabica.",
-                Category = "instant",
-                RoastLevel = "Medium Roast",
+                Name = "Brew and Bunch Brass Filter & Davara Set + 500g Coffee",
+                Slug = "brew-bunch-brass-filter-set-combo",
+                Subtitle = "Authentic Pure Brass Brewing Set + Estate Aroma 500g",
+                Description = "Heavy-gauge pure polished brass traditional South Indian drip filter, brass davara & tumbler + 500g Estate Aroma 80:20.",
+                Category = "combos",
+                RoastLevel = "Medium-Dark Roast",
                 Elevation = "4,100 ft",
-                Origin = "Chikmagalur Estate Reserve",
-                BlendRatio = "100% Pure Freeze-Dried Arabica",
-                Notes = new List<string> { "Velvet Cocoa", "Roasted Hazelnut", "Clean Finish" },
-                AvailableGrinds = new List<string> { "Whole Beans" },
-                ImageUrl = "/assets/bymoor-product.jpg",
-                Badge = "Instant Gold",
-                Rating = 4.8m,
-                ReviewsCount = 118,
+                Origin = "Bangalore & Karnataka Craft",
+                BlendRatio = "Brass Kit + 80:20 Blend",
+                Notes = new List<string> { "Traditional Heritage", "Pure Heavy Brass", "Gift Ready" },
+                AvailableGrinds = new List<string> { "South Indian Filter (Medium-Fine)", "Whole Beans" },
+                ImageUrl = "/assets/brass-filter.jpg",
+                Badge = "Heritage Gift Box",
+                Rating = 4.9m,
+                ReviewsCount = 78,
                 Variants = new List<ProductVariant>
                 {
-                    new() { Weight = "100 g Glass Jar", Price = 285, Mrp = 420, Sku = "BYM-INST-100G" },
-                    new() { Weight = "200 g Refill Pouch", Price = 495, Mrp = 750, Sku = "BYM-INST-200G" }
+                    new() { Weight = "Kit + 500g Coffee", Price = 1290, Mrp = 1899, Sku = "BNB-BRASS-500G" },
+                    new() { Weight = "Kit + 1kg Coffee", Price = 1590, Mrp = 2399, Sku = "BNB-BRASS-1KG" }
                 }
             };
 
             var p9 = new Product
             {
-                Name = "Bymoor Misty Hills Cold Brew Steep Bags",
-                Slug = "bymoor-misty-hills-cold-brew",
-                Subtitle = "12 Nitro-Sealed Steep Pouches · Zero Bitterness",
-                Description = "Coarse-ground 100% Chikmagalur Arabica packed in biodegradable steep bags.",
-                Category = "cold-brew",
-                RoastLevel = "Light-Medium Roast",
-                Elevation = "4,300 ft",
-                Origin = "Mullayanagiri Shade Lots",
-                BlendRatio = "100% Single Origin Arabica",
-                Notes = new List<string> { "Dark Berry", "Milk Chocolate", "Citrus Zest" },
-                AvailableGrinds = new List<string> { "French Press / Cold Brew (Coarse)" },
-                ImageUrl = "/assets/gallery-roasting.jpg",
-                Badge = "Summer Favorite",
-                Rating = 4.9m,
-                ReviewsCount = 89,
+                Name = "Brew and Bunch Freeze-Dried Instant Coffee",
+                Slug = "brew-bunch-instant-coffee",
+                Subtitle = "100% Pure Arabica Crystals · Ready in 10 Seconds",
+                Description = "Micro-ground freeze-dried crystals crafted from shade-grown Arabica.",
+                Category = "instant",
+                RoastLevel = "Medium Roast",
+                Elevation = "4,100 ft",
+                Origin = "Karnataka Estate Reserve",
+                BlendRatio = "100% Pure Freeze-Dried Arabica",
+                Notes = new List<string> { "Velvet Cocoa", "Roasted Hazelnut", "Clean Finish" },
+                AvailableGrinds = new List<string> { "Whole Beans" },
+                ImageUrl = "/assets/instant-jar.jpg",
+                Badge = "Instant Gold",
+                Rating = 4.8m,
+                ReviewsCount = 118,
                 Variants = new List<ProductVariant>
                 {
-                    new() { Weight = "Box of 12 Bags", Price = 340, Mrp = 499, Sku = "BYM-CB-12" },
-                    new() { Weight = "Box of 24 Bags", Price = 640, Mrp = 950, Sku = "BYM-CB-24" }
+                    new() { Weight = "100 g Glass Jar", Price = 285, Mrp = 420, Sku = "BNB-INST-100G" },
+                    new() { Weight = "200 g Refill Pouch", Price = 495, Mrp = 750, Sku = "BNB-INST-200G" }
                 }
             };
 

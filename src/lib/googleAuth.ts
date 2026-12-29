@@ -57,6 +57,11 @@ export function loadGoogleGisScript(): Promise<boolean> {
   });
 }
 
+export function isGoogleSignInConfigured(): boolean {
+  const clientId = import.meta.env["VITE_GOOGLE_CLIENT_ID"] as string | undefined;
+  return Boolean(clientId && !clientId.includes("xxxxxxxx"));
+}
+
 export async function triggerGoogleSignIn(
   onSuccess: (user: GoogleUserPayload) => void,
   onFallbackDemo: () => void

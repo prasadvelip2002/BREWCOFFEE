@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useShop } from "@/context/ShopContext";
-import { triggerGoogleSignIn } from "@/lib/googleAuth";
+import { isGoogleSignInConfigured, triggerGoogleSignIn } from "@/lib/googleAuth";
 import {
   authenticateWithApi,
   requestPasswordResetOnApi,
@@ -48,17 +48,26 @@ export function AuthModal() {
   const [devCodeHint, setDevCodeHint] = useState<string | null>(null);
 
   const [submitting, setSubmitting] = useState(false);
+  const [authError, setAuthError] = useState<string | null>(null);
+  const [showGoogleFallback, setShowGoogleFallback] = useState(false);
+  const [googleDemoEmail, setGoogleDemoEmail] = useState("testuser@gmail.com");
+  const [googleDemoName, setGoogleDemoName] = useState("Brew & Bunch Tester");
 
   if (!isAuthModalOpen) return null;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setAuthError(null);
     if (!email.trim()) {
-      toast.error("Please enter a valid email address");
+      const msg = "Please enter a valid email address";
+      setAuthError(msg);
+      toast.error(msg);
       return;
     }
     if (!password.trim() || password.length < 6) {
-      toast.error("Password must be at least 6 characters");
+      const msg = "Password must be at least 6 characters";
+      setAuthError(msg);
+      toast.error(msg);
       return;
     }
 
@@ -91,12 +100,14 @@ export function AuthModal() {
       setSubmitting(false);
       if (resetRes.ok) {
         toast.success(resetRes.message);
+        setAuthError(null);
         setTab("signin");
         setResetSent(false);
         setResetCode("");
         setPassword("");
         setDevCodeHint(null);
       } else {
+        setAuthError(resetRes.message);
         toast.error(resetRes.message);
       }
       return;
@@ -114,30 +125,55 @@ export function AuthModal() {
     setSubmitting(false);
 
     if (result.ok && result.user) {
+      setAuthError(null);
       login(
         result.user.email || email,
         result.user.name || name,
-        result.user.phone || phone
+        result.user.phone || phone,
+        {
+          ...(result.user.id ? { id: result.user.id } : {}),
+          skipApiSync: true,
+        }
       );
       setPassword("");
     } else if (result.offline) {
       // Offline fallback if backend is unreachable in local static mode
-      login(email, name, phone);
+      setAuthError(null);
+      login(email, name, phone, { skipApiSync: true });
       setPassword("");
     } else {
-      toast.error(result.error || "Invalid credentials");
+      const errMsg = result.error || "Invalid credentials";
+      setAuthError(errMsg);
+      toast.error(errMsg);
     }
   };
 
   const handleGoogleSignIn = () => {
+    setAuthError(null);
+    if (!isGoogleSignInConfigured()) {
+      setShowGoogleFallback((prev) => !prev);
+      return;
+    }
     void triggerGoogleSignIn(
       (gUser) => {
         login(gUser.email, gUser.name);
       },
       () => {
-        toast.info("Google Sign-In is loading—please enter your email below or retry.");
+        setShowGoogleFallback(true);
       }
     );
+  };
+
+  const handleGoogleDemoSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const cleanEmail = googleDemoEmail.trim().toLowerCase();
+    if (!cleanEmail || !cleanEmail.includes("@")) {
+      setAuthError("Please enter a valid Google email address.");
+      return;
+    }
+    setAuthError(null);
+    setShowGoogleFallback(false);
+    login(cleanEmail, googleDemoName.trim() || cleanEmail.split("@")[0]);
   };
 
   return (
@@ -158,10 +194,10 @@ export function AuthModal() {
               </span>
               <div>
                 <h3 className="font-display text-base font-bold text-foreground">
-                  {user ? "My Coffee Account" : "Welcome to Bymoor Coffee"}
+                  {user ? "My Coffee Account" : "Welcome to Brew and Bunch"}
                 </h3>
                 <p className="text-xs text-muted-foreground">
-                  Chikmagalur Single Origin Estate Club
+                  Sip the Brew, Taste the Bunch · Bangalore
                 </p>
               </div>
             </div>
@@ -339,6 +375,50 @@ export function AuthModal() {
                 <span>Continue with Google</span>
               </button>
 
+              {showGoogleFallback && (
+                <form
+                  onSubmit={handleGoogleDemoSubmit}
+                  className="rounded-2xl border border-accent/40 bg-accent/8 p-3.5 space-y-2.5 text-xs"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-bold text-foreground">
+                      Google Test Sign-In (Dev Mode)
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setShowGoogleFallback(false)}
+                      className="text-muted-foreground hover:text-foreground"
+                    >
+                      Close
+                    </button>
+                  </div>
+                  <p className="text-[0.7rem] text-muted-foreground">
+                    Live Google OAuth activates automatically once <code className="font-mono">VITE_GOOGLE_CLIENT_ID</code> is set in <code className="font-mono">.env</code>. Enter any Gmail below to test Google sign-in with your Neon DB:
+                  </p>
+                  <input
+                    type="email"
+                    required
+                    value={googleDemoEmail}
+                    onChange={(e) => setGoogleDemoEmail(e.target.value)}
+                    placeholder="yourname@gmail.com"
+                    className="w-full rounded-xl border border-border bg-background py-2 px-3 text-xs focus:border-accent focus:outline-none"
+                  />
+                  <input
+                    type="text"
+                    value={googleDemoName}
+                    onChange={(e) => setGoogleDemoName(e.target.value)}
+                    placeholder="Display Name"
+                    className="w-full rounded-xl border border-border bg-background py-2 px-3 text-xs focus:border-accent focus:outline-none"
+                  />
+                  <button
+                    type="submit"
+                    className="w-full rounded-full bg-primary py-2 px-4 text-xs font-bold text-primary-foreground hover:opacity-90"
+                  >
+                    Sign In with Google Test Account →
+                  </button>
+                </form>
+              )}
+
               <div className="relative flex items-center py-1">
                 <div className="grow border-t border-border" />
                 <span className="mx-3 shrink text-[0.68rem] uppercase tracking-wider text-muted-foreground font-semibold">
@@ -354,6 +434,7 @@ export function AuthModal() {
                   onClick={() => {
                     setTab("signin");
                     setResetSent(false);
+                    setAuthError(null);
                   }}
                   className={`py-2 rounded-xl transition-all ${
                     tab === "signin" || tab === "forgot"
@@ -368,6 +449,7 @@ export function AuthModal() {
                   onClick={() => {
                     setTab("register");
                     setResetSent(false);
+                    setAuthError(null);
                   }}
                   className={`py-2 rounded-xl transition-all ${
                     tab === "register"
@@ -378,6 +460,27 @@ export function AuthModal() {
                   Create Account
                 </button>
               </div>
+
+              {authError && (
+                <div
+                  role="alert"
+                  className="rounded-xl border border-destructive/40 bg-destructive/10 px-3.5 py-2.5 text-xs text-destructive space-y-1.5"
+                >
+                  <p className="font-semibold">{authError}</p>
+                  {tab === "signin" && authError.toLowerCase().includes("create an account") && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setTab("register");
+                        setAuthError(null);
+                      }}
+                      className="inline-flex items-center gap-1 font-bold underline hover:opacity-80"
+                    >
+                      Create an account with this email →
+                    </button>
+                  )}
+                </div>
+              )}
 
               <form onSubmit={handleSubmit} className="space-y-3.5">
                 {tab === "register" && (

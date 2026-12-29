@@ -4,8 +4,8 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using BymoorCoffee.Api.Data;
-using BymoorCoffee.Api.Services;
+using BrewCoffee.Api.Data;
+using BrewCoffee.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -118,7 +118,7 @@ app.MapControllers();
 app.MapGet("/", () => Results.Ok(new
 {
     status = "healthy",
-    service = "Bymoor Coffee Chikmagalur .NET Core API",
+    service = "Brew and Bunch .NET Core API",
     version = "1.0.0",
     time = DateTime.UtcNow
 }));
