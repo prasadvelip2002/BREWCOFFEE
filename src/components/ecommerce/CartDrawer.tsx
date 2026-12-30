@@ -12,8 +12,9 @@ import {
   Check,
   Truck,
   Gift,
+  PlusCircle,
 } from "lucide-react";
-import { AVAILABLE_COUPONS } from "@/data/products";
+import { AVAILABLE_COUPONS, PRODUCTS } from "@/data/products";
 import { PincodeChecker } from "@/components/BrewCoffee/PincodeChecker";
 
 export function CartDrawer() {
@@ -23,8 +24,12 @@ export function CartDrawer() {
     selectedItemsCount,
     qualifyingPacksCount,
     hasFreeDipBagsGift,
+    selectedGiftOption,
+    setSelectedGiftOption,
     isCartOpen,
     setIsCartOpen,
+    catalogProducts,
+    addToCart,
     updateQuantity,
     removeFromCart,
     toggleCartItemSelected,
@@ -121,20 +126,45 @@ export function CartDrawer() {
                 />
               </div>
 
-              {/* Buy 2 Packs -> Free Black Coffee Dip Bags Promo */}
+              {/* Buy 2 Packs -> Free Black Coffee Dip Bags Promo + Gift Selector */}
               <div
-                className={`mt-2.5 flex items-center gap-2 rounded-xl px-3 py-2 text-[0.72rem] border ${
+                className={`mt-2.5 rounded-xl px-3 py-2 text-[0.72rem] border space-y-2 ${
                   hasFreeDipBagsGift
                     ? "border-emerald-500/35 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-semibold"
                     : "border-accent/35 bg-accent/10 text-foreground"
                 }`}
               >
-                <Gift className="size-4 shrink-0 text-accent" />
-                <span>
-                  {hasFreeDipBagsGift
-                    ? "Unlocked: FREE Black Coffee Dip Bags (Worth ₹50) added to your order!"
-                    : `Add ${Math.max(1, 2 - qualifyingPacksCount)} more pack to get Black Coffee Dip Bags Worth ₹50 FREE!`}
-                </span>
+                <div className="flex items-center gap-2">
+                  <Gift className="size-4 shrink-0 text-accent" />
+                  <span>
+                    {hasFreeDipBagsGift
+                      ? `Unlocked FREE Gift: ${selectedGiftOption}!`
+                      : `Add ${Math.max(1, 2 - qualifyingPacksCount)} more pack to get Black Coffee Dip Bags Worth ₹50 FREE!`}
+                  </span>
+                </div>
+                {hasFreeDipBagsGift && (
+                  <div className="flex flex-wrap gap-1.5 pt-0.5">
+                    {(
+                      [
+                        "Black Coffee Dip Bags (Worth ₹50)",
+                        "Festive Gift Box",
+                      ] as const
+                    ).map((opt) => (
+                      <button
+                        key={opt}
+                        type="button"
+                        onClick={() => setSelectedGiftOption(opt)}
+                        className={`rounded-full px-2.5 py-0.5 text-[0.65rem] font-bold transition-colors border ${
+                          selectedGiftOption === opt
+                            ? "bg-emerald-600 text-white border-emerald-600"
+                            : "bg-background/80 text-foreground border-border hover:border-emerald-500"
+                        }`}
+                      >
+                        {opt}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
           )}
@@ -315,6 +345,66 @@ export function CartDrawer() {
                     </div>
                   )}
                 </div>
+
+                {/* Quick Add Pairings / Trial Upsells */}
+                {(() => {
+                  const pool = catalogProducts.length > 0 ? catalogProducts : PRODUCTS;
+                  const dipProd = pool.find((p) => p.slug === "brew-bunch-black-coffee-dip-bags");
+                  const aromaProd = pool.find((p) => p.slug === "brew-bunch-estate-aroma-80-20");
+                  const upsells = [
+                    dipProd
+                      ? {
+                          product: dipProd,
+                          weight: dipProd.variants.find((v) => v.price === 50)?.weight ?? "Trial Pack (2 Bags)",
+                          price: 50,
+                          label: "Dip Bags Trial (₹50)",
+                        }
+                      : null,
+                    aromaProd
+                      ? {
+                          product: aromaProd,
+                          weight: aromaProd.variants.find((v) => v.weight.includes("Trial"))?.weight ?? "20 g Trial",
+                          price: 10,
+                          label: "Estate Aroma 20g (₹10)",
+                        }
+                      : null,
+                  ].filter(Boolean) as Array<{
+                    product: (typeof pool)[number];
+                    weight: string;
+                    price: number;
+                    label: string;
+                  }>;
+
+                  if (upsells.length === 0) return null;
+                  return (
+                    <div className="rounded-2xl border border-dashed border-accent/45 bg-accent/5 p-3 space-y-2">
+                      <p className="text-[0.7rem] font-bold uppercase tracking-wider text-foreground">
+                        Quick Add Trial &amp; Pairings
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {upsells.map((u) => (
+                          <button
+                            key={u.label}
+                            type="button"
+                            onClick={() =>
+                              addToCart(
+                                u.product,
+                                u.weight,
+                                u.product.availableGrinds[0] ?? "South Indian Filter (Medium-Fine)",
+                                1,
+                                false
+                              )
+                            }
+                            className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-[0.7rem] font-semibold text-foreground hover:border-primary hover:text-primary transition-colors"
+                          >
+                            <PlusCircle className="size-3.5 text-accent" />
+                            <span>+ {u.label}</span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })()}
 
                 {/* Bangalore Same-Day Pincode Checker */}
                 <PincodeChecker compact />

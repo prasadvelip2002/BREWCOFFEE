@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/BrewCoffee/PageShell";
+import { DecoctionCalculator } from "@/components/BrewCoffee/DecoctionCalculator";
 import {
   BREW_RECIPES,
   BLEND_RATIO_GUIDE,
@@ -222,6 +223,8 @@ function RecipesPage() {
       {/* Step-by-Step Brewing Recipes */}
       <section className="py-14 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 space-y-12">
+          <DecoctionCalculator />
+
           <div>
             <span className="eyebrow inline-flex items-center gap-1.5 text-primary">
               <Coffee className="size-3.5" /> Home Brewing Guides

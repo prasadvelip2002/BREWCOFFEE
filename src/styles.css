@@ -493,3 +493,32 @@
     transparent 100%
   );
 }
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  #printable-order-receipt,
+  #printable-order-receipt * {
+    visibility: visible !important;
+  }
+
+  #printable-order-receipt {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #0e234e !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}

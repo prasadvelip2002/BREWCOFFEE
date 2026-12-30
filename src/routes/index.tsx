@@ -13,6 +13,8 @@ import {
 } from "@/components/BrewCoffee/ReferenceHighlights";
 import { ExperienceShowcase } from "@/components/BrewCoffee/ExperienceShowcase";
 import { SipOfHeavenBanner } from "@/components/BrewCoffee/SipOfHeavenBanner";
+import { BrewFinderQuiz } from "@/components/BrewCoffee/BrewFinderQuiz";
+import { InstagramOffersStrip } from "@/components/BrewCoffee/InstagramOffersStrip";
 import { ProductsSection } from "@/components/ecommerce/ProductsSection";
 import { TrustBadges } from "@/components/ecommerce/TrustBadges";
 
@@ -64,8 +66,10 @@ function Index() {
       <Hero />
       <TrustBadges />
       <ProductsSection limit={5} showExploreAll />
+      <BrewFinderQuiz />
       <SipOfHeavenBanner />
       <BlendRatioGuide />
+      <InstagramOffersStrip />
       <About />
       <ExperienceShowcase />
       <PartnerShowcaseBanner />

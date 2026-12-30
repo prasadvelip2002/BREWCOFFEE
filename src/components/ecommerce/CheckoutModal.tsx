@@ -60,6 +60,7 @@ export function CheckoutModal() {
     selectedCartItems,
     selectedItemsCount,
     hasFreeDipBagsGift,
+    selectedGiftOption,
     isCheckoutOpen,
     setIsCheckoutOpen,
     savedAddress,
@@ -641,7 +642,7 @@ export function CheckoutModal() {
                 <div className="flex items-center justify-between gap-2 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-3.5 py-2.5 text-xs text-emerald-700 dark:text-emerald-300">
                   <span className="inline-flex items-center gap-2 font-semibold">
                     <Gift className="size-4 shrink-0 text-accent" />
-                    Brew and Bunch Black Coffee Dip Bags (Bonus Gift)
+                    {selectedGiftOption} (Bonus Gift)
                   </span>
                   <span className="font-bold">
                     <span className="line-through opacity-60 mr-1.5">₹50</span>FREE

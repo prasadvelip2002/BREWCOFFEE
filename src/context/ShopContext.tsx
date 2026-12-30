@@ -87,6 +87,8 @@ interface ShopContextType {
   selectedItemsCount: number;
   qualifyingPacksCount: number;
   hasFreeDipBagsGift: boolean;
+  selectedGiftOption: "Black Coffee Dip Bags (Worth ₹50)" | "Festive Gift Box";
+  setSelectedGiftOption: (gift: "Black Coffee Dip Bags (Worth ₹50)" | "Festive Gift Box") => void;
   subtotal: number;
   mrpTotal: number;
   discount: number;
@@ -161,6 +163,9 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const [appliedCoupon, setAppliedCoupon] = useState<Coupon | null>(null);
+  const [selectedGiftOption, setSelectedGiftOption] = useState<
+    "Black Coffee Dip Bags (Worth ₹50)" | "Festive Gift Box"
+  >("Black Coffee Dip Bags (Worth ₹50)");
   const [catalogProducts, setCatalogProducts] = useState<Product[]>(PRODUCTS);
   const [isOrdersLoading, setIsOrdersLoading] = useState(false);
   const [isCartOpen, setIsCartOpen] = useState(false);
@@ -796,6 +801,8 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
         selectedItemsCount,
         qualifyingPacksCount,
         hasFreeDipBagsGift,
+        selectedGiftOption,
+        setSelectedGiftOption,
         subtotal,
         mrpTotal,
         discount,

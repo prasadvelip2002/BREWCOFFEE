@@ -451,5 +451,159 @@ namespace BrewCoffee.Api.Data
                 db.SaveChanges();
             }
         }
+
+        public static void SeedDemoAnalytics(AppDbContext db)
+        {
+            if (db.Orders.Count() <= 1)
+            {
+                var now = DateTime.UtcNow;
+                var demoOrders = new List<Order>
+                {
+                    new()
+                    {
+                        OrderNumber = "BNB-104218",
+                        CustomerName = "Ananya Deshpande",
+                        CustomerEmail = "ananya.blr@example.com",
+                        CustomerPhone = "9845011223",
+                        ShippingAddressJson = "{\"fullName\":\"Ananya Deshpande\",\"city\":\"Bengaluru\",\"state\":\"Karnataka\",\"pincode\":\"560038\",\"flatHouse\":\"14 Indiranagar\",\"streetArea\":\"100 Feet Road\"}",
+                        Subtotal = 740,
+                        Discount = 110,
+                        ShippingFee = 0,
+                        CouponCode = "FIRSTSIP",
+                        Total = 630,
+                        PaymentMethod = "razorpay",
+                        PaymentStatus = "Paid",
+                        RazorpayPaymentId = "pay_demo_104218",
+                        OrderStatus = "Delivered",
+                        CourierPartner = "Bangalore Same-Day",
+                        EstimatedDeliveryDate = "Today (Same-Day Bangalore Delivery)",
+                        CreatedAt = now.AddDays(-4),
+                        Items = new List<OrderItem>
+                        {
+                            new() { Name = "Brew and Bunch Estate Aroma Filter Coffee", Weight = "500 g", Grind = "South Indian Filter (Medium-Fine)", Price = 390, Mrp = 560, Quantity = 1, ImageUrl = "/assets/estate-aroma.jpg" },
+                            new() { Name = "Brew and Bunch Classic Filter Coffee Powder", Weight = "500 g", Grind = "South Indian Filter (Medium-Fine)", Price = 350, Mrp = 499, Quantity = 1, ImageUrl = "/assets/classic-7030.jpg" }
+                        }
+                    },
+                    new()
+                    {
+                        OrderNumber = "BNB-104255",
+                        CustomerName = "Karthik Subramanian",
+                        CustomerEmail = "karthik.s@example.com",
+                        CustomerPhone = "9880144556",
+                        ShippingAddressJson = "{\"fullName\":\"Karthik Subramanian\",\"city\":\"Bengaluru\",\"state\":\"Karnataka\",\"pincode\":\"560011\",\"flatHouse\":\"22B Jayanagar\",\"streetArea\":\"4th Block\"}",
+                        Subtotal = 900,
+                        Discount = 170,
+                        ShippingFee = 0,
+                        Total = 900,
+                        PaymentMethod = "razorpay",
+                        PaymentStatus = "Paid",
+                        RazorpayPaymentId = "pay_demo_104255",
+                        OrderStatus = "Dispatched from Bangalore",
+                        CourierPartner = "Delhivery",
+                        TrackingNumber = "DLV992817412",
+                        EstimatedDeliveryDate = "Today (Same-Day Bangalore Delivery)",
+                        CreatedAt = now.AddDays(-3),
+                        Items = new List<OrderItem>
+                        {
+                            new() { Name = "Brew and Bunch Iyer Filter Coffee Powder", Weight = "500 g", Grind = "South Indian Filter (Medium-Fine)", Price = 450, Mrp = 620, Quantity = 2, ImageUrl = "/assets/iyer-blend.jpg" }
+                        }
+                    },
+                    new()
+                    {
+                        OrderNumber = "BNB-104289",
+                        CustomerName = "Meenakshi Iyer",
+                        CustomerEmail = "meenakshi.chn@example.com",
+                        CustomerPhone = "9840177889",
+                        ShippingAddressJson = "{\"fullName\":\"Meenakshi Iyer\",\"city\":\"Chennai\",\"state\":\"Tamil Nadu\",\"pincode\":\"600004\",\"flatHouse\":\"9 Luz Corner\",\"streetArea\":\"Mylapore\"}",
+                        Subtotal = 1290,
+                        Discount = 609,
+                        ShippingFee = 0,
+                        Total = 1290,
+                        PaymentMethod = "razorpay",
+                        PaymentStatus = "Paid",
+                        RazorpayPaymentId = "pay_demo_104289",
+                        OrderStatus = "Out for Delivery",
+                        CourierPartner = "Shiprocket",
+                        TrackingNumber = "SR774829104",
+                        EstimatedDeliveryDate = "2–3 Business Days",
+                        CreatedAt = now.AddDays(-2),
+                        Items = new List<OrderItem>
+                        {
+                            new() { Name = "Brew and Bunch Brass Filter & Davara Set + 500g Coffee", Weight = "Kit + 500g Coffee", Grind = "South Indian Filter (Medium-Fine)", Price = 1290, Mrp = 1899, Quantity = 1, ImageUrl = "/assets/brass-filter.jpg" }
+                        }
+                    },
+                    new()
+                    {
+                        OrderNumber = "BNB-104312",
+                        CustomerName = "Raghavendra Kulkarni",
+                        CustomerEmail = "raghav.mys@example.com",
+                        CustomerPhone = "9900233445",
+                        ShippingAddressJson = "{\"fullName\":\"Raghavendra Kulkarni\",\"city\":\"Mysuru\",\"state\":\"Karnataka\",\"pincode\":\"570001\",\"flatHouse\":\"18 Saraswathipuram\",\"streetArea\":\"Main Road\"}",
+                        Subtotal = 549,
+                        Discount = 150,
+                        ShippingFee = 0,
+                        Total = 549,
+                        PaymentMethod = "cod",
+                        PaymentStatus = "Pending",
+                        OrderStatus = "Roasting & Packing",
+                        EstimatedDeliveryDate = "2–4 Business Days",
+                        CreatedAt = now.AddDays(-1),
+                        Items = new List<OrderItem>
+                        {
+                            new() { Name = "Brew and Bunch Classic Filter Coffee Powder", Weight = "500 g", Grind = "South Indian Filter (Medium-Fine)", Price = 350, Mrp = 499, Quantity = 1, ImageUrl = "/assets/classic-7030.jpg" },
+                            new() { Name = "Brew and Bunch Black Coffee Dip Bags", Weight = "Box of 10 Bags", Grind = "French Press / Cold Brew (Coarse)", Price = 199, Mrp = 280, Quantity = 1, ImageUrl = "/assets/dip-bags.jpg" }
+                        }
+                    }
+                };
+                db.Orders.AddRange(demoOrders);
+                db.SaveChanges();
+            }
+
+            if (!db.Inquiries.Any())
+            {
+                db.Inquiries.AddRange(
+                    new Inquiry
+                    {
+                        Type = "franchise",
+                        FullName = "Arjun Gowda",
+                        Email = "arjun.gowda@example.com",
+                        Phone = "9739691331",
+                        CompanyOrCity = "Bengaluru (HSR Layout)",
+                        State = "Karnataka",
+                        PlanOrVolume = "Brew and Bunch Express Café (₹9.5L – ₹13L)",
+                        Message = "Interested in opening an Express Café near HSR Sector 2 commercial hub.",
+                        Status = "New",
+                        CreatedAt = DateTime.UtcNow.AddDays(-2)
+                    },
+                    new Inquiry
+                    {
+                        Type = "wholesale",
+                        FullName = "Neha Bhat",
+                        Email = "procurement@techcafe-blr.example.com",
+                        Phone = "9886011224",
+                        CompanyOrCity = "Koramangala Tech Park Pantry",
+                        State = "Karnataka",
+                        PlanOrVolume = "50 – 200 kg / month",
+                        Message = "Looking for weekly Estate Aroma 80:20 & Black Coffee Dip Bags supply for 400 employees.",
+                        Status = "Contacted",
+                        CreatedAt = DateTime.UtcNow.AddDays(-1)
+                    },
+                    new Inquiry
+                    {
+                        Type = "contact",
+                        FullName = "Vikram Rao",
+                        Email = "vikram.rao@example.com",
+                        Phone = "9980155667",
+                        CompanyOrCity = "Bengaluru",
+                        State = "Karnataka",
+                        PlanOrVolume = "Corporate Diwali/New Year Hampers",
+                        Message = "Need 50 gift hampers with Estate Aroma 500g + Black Coffee Dip Bags.",
+                        Status = "New",
+                        CreatedAt = DateTime.UtcNow.AddHours(-6)
+                    }
+                );
+                db.SaveChanges();
+            }
+        }
     }
 }

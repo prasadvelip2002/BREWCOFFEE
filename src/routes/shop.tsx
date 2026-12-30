@@ -10,6 +10,7 @@ import {
   MarketplaceBadges,
 } from "@/components/BrewCoffee/ReferenceHighlights";
 import { TrustBadges } from "@/components/ecommerce/TrustBadges";
+import { BrewFinderQuiz } from "@/components/BrewCoffee/BrewFinderQuiz";
 import estateAromaHills from "@/assets/customer/estate-aroma-hills.jpg";
 import brewBunchCafeStore from "@/assets/customer/brew-bunch-cafe-store.jpg";
 import brewBunchTrioStudio from "@/assets/products/brew-bunch-trio-studio.jpg";
@@ -275,6 +276,7 @@ function ShopPage() {
 
       <TrustBadges />
       <ProductsSection initialCategory={selectedCategory} />
+      <BrewFinderQuiz />
       <BlendRatioGuide />
       <MarketplaceBadges />
     </PageShell>

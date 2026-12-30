@@ -1,5 +1,6 @@
 import React from "react";
 import { useShop } from "@/context/ShopContext";
+import brewBunchLogo from "@/assets/customer/brew-bunch-logo.jpg";
 import {
   CheckCircle,
   Truck,
@@ -57,25 +58,35 @@ export function OrderSuccessModal() {
       />
 
       <div className="flex min-h-full items-center justify-center p-3 sm:p-6">
-        <div className="relative w-full max-w-2xl max-h-[92vh] flex flex-col transform overflow-hidden rounded-3xl bg-card text-left shadow-2xl transition-all border border-border">
+        <div
+          id="printable-order-receipt"
+          className="relative w-full max-w-2xl max-h-[92vh] flex flex-col transform overflow-hidden rounded-3xl bg-card text-left shadow-2xl transition-all border border-border"
+        >
           {/* Header */}
           <div className="shrink-0 bg-espresso text-cream p-5 sm:p-6 text-center relative overflow-hidden">
             <button
               onClick={() => setActiveOrder(null)}
-              className="absolute right-4 top-4 rounded-full p-2 text-cream/70 hover:bg-cream/10 hover:text-cream transition-colors"
+              className="no-print absolute right-4 top-4 rounded-full p-2 text-cream/70 hover:bg-cream/10 hover:text-cream transition-colors"
             >
               <X className="size-5" />
             </button>
 
-            <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-accent/20 text-accent mb-3 ring-8 ring-accent/10">
-              <CheckCircle className="size-10" />
+            <div className="mx-auto flex items-center justify-center gap-3 mb-3">
+              <img
+                src={brewBunchLogo}
+                alt="Brew and Bunch"
+                className="size-11 rounded-full bg-white p-0.5 object-contain border border-gold/60"
+              />
+              <div className="flex size-12 items-center justify-center rounded-full bg-accent/20 text-accent ring-4 ring-accent/10">
+                <CheckCircle className="size-7" />
+              </div>
             </div>
-            <span className="eyebrow text-accent">Order Confirmed!</span>
+            <span className="eyebrow text-accent">Brew and Bunch · Order Confirmed!</span>
             <h2 className="font-display text-2xl font-bold mt-1 text-cream">
               Thank You for Your Order
             </h2>
             <p className="text-sm text-cream/80 mt-1">
-              Order ID: <span className="font-mono font-bold text-accent">{activeOrder.orderNumber}</span>
+              Invoice / Order ID: <span className="font-mono font-bold text-accent">{activeOrder.orderNumber}</span>
             </p>
           </div>
 
@@ -196,8 +207,12 @@ export function OrderSuccessModal() {
               {/* Price Breakdown */}
               <div className="pt-3 border-t border-border space-y-1.5 text-xs">
                 <div className="flex justify-between text-muted-foreground">
-                  <span>Items Subtotal</span>
+                  <span>Items Subtotal (incl. 5% GST)</span>
                   <span>₹{activeOrder.subtotal}</span>
+                </div>
+                <div className="flex justify-between text-muted-foreground">
+                  <span>Estimated GST Included (5%)</span>
+                  <span>₹{Math.round(activeOrder.total - activeOrder.total / 1.05)}</span>
                 </div>
                 <div className="flex justify-between text-muted-foreground">
                   <span>Shipping</span>
@@ -271,7 +286,7 @@ export function OrderSuccessModal() {
             </div>
 
             {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row gap-3 pt-2">
+            <div className="no-print flex flex-col sm:flex-row gap-3 pt-2">
               <a
                 href={whatsappUrl}
                 target="_blank"

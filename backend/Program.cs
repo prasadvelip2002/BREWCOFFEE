@@ -98,6 +98,10 @@ using (var scope = app.Services.CreateScope())
     {
         AppDbContext.EnsureSchema(db);
         AppDbContext.SeedData(db);
+        if (app.Environment.IsDevelopment())
+        {
+            AppDbContext.SeedDemoAnalytics(db);
+        }
     }
     catch (Exception ex)
     {
